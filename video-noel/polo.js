@@ -172,8 +172,10 @@ diffuseColor.rgb = C;`)
     // étrier fixe (ne tourne pas avec la roue)
     const cal = M(new THREE.Mesh(RoundedBoxGeometry ? new RoundedBoxGeometry(.09, .15, .065, 2, .015) : new THREE.BoxGeometry(.09, .15, .065), calM));
     cal.position.set(x + (ai ? -.11 : .11), RW + .07, s * .685); cal.rotation.z = ai ? .55 : -.55; car.add(cal);
-    const liner = M(new THREE.Mesh(new THREE.CylinderGeometry(RA - .004, RA - .004, .34, 48, 1, true, -Math.PI / 2 - 1.45, 2.9), new THREE.MeshStandardMaterial({ color: '#050506', roughness: 1, side: THREE.DoubleSide })));
-    liner.rotation.x = Math.PI / 2; liner.position.set(x, RW, s * .72); car.add(liner); }
+    const liner = M(new THREE.Mesh(new THREE.CylinderGeometry(RA - .004, RA - .004, .34, 48, 1, true, Math.PI - 1.5, 3.0), new THREE.MeshStandardMaterial({ color: '#050506', roughness: 1, side: THREE.DoubleSide })));
+    liner.rotation.x = Math.PI / 2; liner.position.set(x, RW, s * .72); car.add(liner);
+    const back = new THREE.Mesh(new THREE.CircleGeometry(RA, 40, 0, Math.PI), new THREE.MeshStandardMaterial({ color: '#050506', roughness: 1, side: THREE.DoubleSide })); back.position.set(x, RW, s * .55); car.add(back);
+    const back2 = new THREE.Mesh(new THREE.PlaneGeometry(2 * RA, RW - .12), back.material); back2.position.set(x, (RW + .12) / 2, s * .55); car.add(back2); }
 
   // ---- logos
   // logo VW (dessin plat 2019) : anneau + V + W aux traits parallèles, découpés dans le cercle

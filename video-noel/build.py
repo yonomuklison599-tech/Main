@@ -18,6 +18,7 @@ h0 = next(i for i, l in enumerate(pb) if l.startswith('function pill2')); h1 = n
 helpers = '\n'.join(pb[h0:h1])
 k0 = next(i for i, l in enumerate(pb) if l.startswith('let CH = []')); k1 = next(i for i, l in enumerate(pb) if l.startswith('// ---------------------------------------------------------------- rendu'))
 caps = '\n'.join(pb[k0:k1])
+caps = 'const wr = i => CAP[Math.min(i, CAP.length - 1)].t + VO, wer = i => CAP[Math.min(i, CAP.length - 1)].e + VO;\n' + caps.replace('we(', 'wer(').replace('w(', 'wr(')
 r0 = k1; r1 = next(i for i, l in enumerate(pb) if l.startswith('window.__dbg'))
 rend = '\n'.join(pb[r0:r1]).replace('grade.uniforms.sep.value = SEPIA;', '').replace('camera.near = .03;', 'camera.near = .03; camera.far = 9000;').replace('camLight.intensity = 5 * clamp(fd / 5, .2, 1);', 'camLight.intensity = CAMI_ * clamp(fd / 5, .2, 1);')
 out = '\n'.join([base, core, polo, rooms, open('noel.js').read(), helpers, open('noel_c.js').read(), caps, rend, 'window.ready = Promise.resolve().then(() => { window.__ready = true; });', 'window.__loaded = true;'])

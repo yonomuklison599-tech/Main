@@ -11,8 +11,8 @@ for bi, blk in enumerate(AL):
         gap = Wb[i]['t'] - Wb[i-1]['e']; prev = Wb[i-1]['w']
         keep = .48 if prev.endswith('...') or prev.endswith('…') else .34 if prev[-1:] in '.?!' else .16 if prev[-1:] in ',:;' else .10
         if gap > keep + .05:
-            c0 = Wb[i-1]['e'] + .06; segs_.append((cur, c0, o)); o += c0 - cur + max(0, keep - .12); cur = Wb[i]['t'] - .06
-    endb = min(blk['dur'], Wb[-1]['e'] + .25); segs_.append((cur, endb, o)); o += endb - cur
+            c0 = Wb[i-1]['e'] + min(.2, gap * .45); segs_.append((cur, c0, o)); o += c0 - cur + max(0, keep - .2); cur = Wb[i]['t'] - min(.08, gap * .3)
+    endb = min(blk['dur'], Wb[-1]['e'] + .45); segs_.append((cur, endb, o)); o += endb - cur
     def mp(t):
         for s0, s1, oo in segs_:
             if t <= s1 + 1e-6: return (oo + max(0, t - s0)) / 1.06
@@ -25,7 +25,11 @@ for w in W:
     else: mm.append(dict(w))
 script = [x for x in txt.replace('«', '').replace('»', '').split()]
 def n(s): s = unicodedata.normalize('NFD', s.lower()); return re.sub(r'[^a-z0-9]', '', ''.join(c for c in s if unicodedata.category(c) != 'Mn'))
-script = [x for x in script if n(x)]
+sc2 = []
+for x in script:
+    if not n(x) and sc2: sc2[-1] += x
+    else: sc2.append(x)
+script = [x for x in sc2 if n(x)]
 mm = [x for x in mm if n(x['w'])]
 sm = difflib.SequenceMatcher(None, [n(x['w']) for x in mm], [n(x) for x in script], autojunk=False)
 out = []

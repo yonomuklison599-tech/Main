@@ -3,7 +3,8 @@ import json, subprocess, os, wave
 import numpy as np
 SR, VO = 44100, 0.15
 CAP = json.load(open('timing.json'))['captions']
-w = lambda i: CAP[i]['t'] + VO
+OFF = 7
+w = lambda i: CAP[i + OFF]['t'] + VO
 DUR = CAP[-1]['e'] + VO + 1.6
 N = int(DUR * SR) + SR
 def decode(p, af=None):
@@ -36,10 +37,11 @@ def fx(n, t, g=-6, r=1.0, d=None):
     if d: x = cut(x, d)
     put(sfx, x, t, db(g))
 def pouf(t, g=-4, r=1.0): fx('pop', t, g, r); fx('whoosh2', t - .05, g - 8, 1.3 * r, .5)
-we = lambda i: CAP[i]['e'] + VO
+we = lambda i: CAP[i + OFF]['e'] + VO
 def bip(t0, g_=-10):
     n = int(.13 * SR); tt = np.arange(n) / SR; x = np.sin(2 * np.pi * 1050 * tt) * np.minimum(1, np.minimum(tt / .005, (.13 - tt) / .02)); put(sfx, x * .9, t0, db(g_))
-for i in range(5): fx('vibre', .3 + i * .55, -14, 1, .5); fx('notif', .32 + i * .55, -12, 1 + i * .04)
+fx('cloches', .05, -12); fx('pop', .15, -8); fx('pop', CAP[2]['t'] + VO, -8, 1.1)
+for i in range(6): fx('vibre', w(0) + .2 + i * .45, -14, 1, .45); fx('notif', w(0) + .22 + i * .45, -12, 1 + i * .04)
 fx('pop', w(14) + .3, -8); fx('pop', w(21), -12, 1.2); fx('papier', w(24), -10); fx('papier', w(27), -12, 1.1)
 for i in [30, 32, 36]: fx('pop', w(i), -8, 1 + (i - 30) * .03)
 fx('impact', w(39), -16, 1.3, .4); fx('whoosh2', w(44), -16, 1.4, .5)

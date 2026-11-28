@@ -17,9 +17,9 @@ for bi, blk in enumerate(AL):
         elif prev[-1:] in ',:;': keep = .16
         else: keep = .10
         if gap > keep + .05:
-            cut0 = W[i-1]['e'] + .06; out.append(a[int(cur*SR):int(cut0*SR)])
-            out.append(np.zeros(int(max(.0, keep - .12) * SR), np.float32)); cur = W[i]['t'] - .06
-    out.append(a[int(cur*SR):int(min(len(a)/SR, W[-1]['e'] + .25)*SR)])
+            cut0 = W[i-1]['e'] + min(.2, gap * .45); out.append(a[int(cur*SR):int(cut0*SR)])
+            out.append(np.zeros(int(max(.0, keep - .2) * SR), np.float32)); cur = W[i]['t'] - min(.08, gap * .3)
+    out.append(a[int(cur*SR):int(min(len(a)/SR, W[-1]['e'] + .45)*SR)])
     if bi < len(AL) - 1: out.append(np.zeros(int(.3 * SR), np.float32))
 y = np.concatenate(out)
 f = int(.004 * SR)

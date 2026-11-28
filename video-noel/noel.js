@@ -43,8 +43,8 @@ function billMesh() { const m = new THREE.Mesh(billGeo, billMat); m.castShadow =
 function rainBills(n, seed) { const im = new THREE.InstancedMesh(billGeo, billMat, n); im.frustumCulled = false; im.userData.seeds = []; const r = rng(seed); for (let i = 0; i < n; i++) im.userData.seeds.push([r(), r(), r(), r(), r()]); scene.add(im); im.visible = false; return im; }
 const DM = new THREE.Object3D();
 function animRain(im, t0, t, c, sx, sz, top, speed = 3.2, floor = 0) { im.visible = true; im.userData.seeds.forEach((s, i) => { const tt = t - t0 - s[3] * 1.2; const y = top - Math.max(0, tt) * speed * (.8 + s[4] * .5);
-    DM.position.set(c.x + (s[0] - .5) * sx + Math.sin(tt * 2 + i) * .6, Math.max(floor + .02, y), c.z + (s[1] - .5) * sz); DM.rotation.set(tt * 3 * (s[2] - .5) + (y <= floor + .03 ? -Math.PI / 2 : 0), tt * 2 + i, Math.sin(tt * 4 + i) * .8);
-    if (y <= floor + .03) DM.rotation.set(-Math.PI / 2, 0, i); DM.scale.setScalar(tt < -0 ? 0 : 1); DM.updateMatrix(); im.setMatrixAt(i, DM.matrix); }); im.instanceMatrix.needsUpdate = true; }
+    DM.position.set(c.x + (s[0] - .5) * sx + Math.sin(tt * 2 + i) * .6, Math.max(floor + .06, y), c.z + (s[1] - .5) * sz); DM.rotation.set(tt * 3 * (s[2] - .5) + (y <= floor + .03 ? -Math.PI / 2 : 0), tt * 2 + i, Math.sin(tt * 4 + i) * .8);
+    if (y <= floor + .07) { DM.rotation.set(-Math.PI / 2, 0, i); DM.position.y = floor + .06 + (i % 7) * .004; } DM.scale.setScalar(tt < -0 ? 0 : 1); DM.updateMatrix(); im.setMatrixAt(i, DM.matrix); }); im.instanceMatrix.needsUpdate = true; }
 const confGeo = new THREE.PlaneGeometry(.18, .26);
 function confetti(n, seed) { const im = new THREE.InstancedMesh(confGeo, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false }), n); im.frustumCulled = false; const r = rng(seed); const pal = ['#ffd23f', '#e8333a', '#2fbf71', '#3a8dff', '#ffffff', '#ff6fa8'];
   im.userData.seeds = []; for (let i = 0; i < n; i++) { im.userData.seeds.push([r(), r(), r(), r()]); im.setColorAt(i, new THREE.Color(pal[i % pal.length])); } scene.add(im); im.visible = false; return im; }
@@ -70,11 +70,11 @@ const moiCase = attach(moi, 1, suitcaseMesh(), -1.3, .15, 0);
 const moiPen = attach(moi, 1, box(.06, .5, .06, mat('#1c4fd6')), -.45, .3, -.9);
 const moiNoz = attach(moi, 1, (() => { const g_ = new THREE.Group(); const h = box(.22, .5, .3, mat('#1d6a3a', { roughness: .4 }), .06); g_.add(h); const sp = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .7, 10), mat('#aaa', { metalness: .8 })); sp.rotation.x = Math.PI / 2; sp.position.set(0, .15, .45); g_.add(sp); return g_; })(), -.4, .3, 0);
 function drawPhone(t, n) { const c = phoneCtx; c.fillStyle = '#0f1424'; c.fillRect(0, 0, 256, 512); c.fillStyle = '#fff'; c.font = "800 34px 'Inter Display'"; c.textAlign = 'center'; c.fillText('20:47', 128, 60);
-  for (let i = 0; i < n; i++) { const y = 100 + i * 78; c.fillStyle = 'rgba(255,255,255,.92)'; c.beginPath(); c.roundRect(14, y, 228, 66, 14); c.fill(); c.fillStyle = '#2fbf71'; c.beginPath(); c.arc(42, y + 33, 16, 0, 7); c.fill(); c.fillStyle = '#111'; c.textAlign = 'left'; c.font = "800 17px 'Inter Display'"; c.fillText(['Maman', 'Mamie', 'Tata', 'Papi', 'Tonton'][i % 5], 66, y + 26); c.font = "600 15px 'Inter Display'"; c.fillText('Tu veux quoi pour Noël ?', 66, y + 48); }
+  for (let i = 0; i < n; i++) { const y = 84 + i * 70; c.fillStyle = 'rgba(255,255,255,.92)'; c.beginPath(); c.roundRect(14, y, 228, 62, 14); c.fill(); c.fillStyle = '#2fbf71'; c.beginPath(); c.arc(42, y + 33, 16, 0, 7); c.fill(); c.fillStyle = '#111'; c.textAlign = 'left'; c.font = "800 17px 'Inter Display'"; c.fillText(['Maman', 'Mamie', 'Morgane', 'Tata', 'Papi', 'Tonton'][i % 6], 66, y + 26); c.font = "600 15px 'Inter Display'"; c.fillText('Tu veux quoi pour Noël ?', 66, y + 48); }
   phoneScr.needsUpdate = true; }
 
 // ---------------------------------------------------------------- 1) CHAMBRE (soir de décembre)
-const ROOM = V(900, 0, 0); const listeTex = canvasTex(512, 640, () => {}); let deskLamp;
+const ROOM = V(1100, 0, 0); const listeTex = canvasTex(512, 640, () => {}); let deskLamp;
 { const r = room('chambre', ROOM.x, ROOM.z, { w_: 16, d: 12, h: 6.5, wall: '#c9d6e6', floor: '#9a6e4a', ceil: '#eef2f6' });
   windowPane(r, -2.2, 3.6, -5.84, 3, 2.2, '#2a3a7a', true);
   // lit
@@ -98,7 +98,7 @@ const ROOM = V(900, 0, 0); const listeTex = canvasTex(512, 640, () => {}); let d
   const bc = ['#ff4040', '#ffd23f', '#40a0ff', '#ffffff']; for (let i = 0; i < 22; i++) { const a = i * 2.4, h = .8 + (i / 22) * 2.7, rad = 1.2 - (h - .8) * .36; const bl = new THREE.Mesh(new THREE.SphereGeometry(.08, 8, 6), new THREE.MeshBasicMaterial({ color: bc[i % 4], toneMapped: false })); bl.position.set(Math.cos(a) * rad, h, Math.sin(a) * rad); tree.add(bl); }
   const tl = new THREE.PointLight(0xffc070, 4, 7, 1.6); tl.position.set(0, 2.2, .8); tree.add(tl);
   for (let i = 0; i < 26; i++) { const x = -7.5 + i * .6; const bl = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), new THREE.MeshBasicMaterial({ color: bc[i % 4], toneMapped: false })); bl.position.set(x, 5.7 - Math.abs(Math.sin(i * .5)) * .35, -5.8); r.add(bl); }
-  const rug = new THREE.Mesh(new THREE.CircleGeometry(2.4, 40), mat('#d8c8a8', { roughness: 1 })); rug.rotation.x = -Math.PI / 2; rug.position.set(-1.5, .01, -.8); r.add(rug);
+  const rug = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, .05, 48), mat('#d8c8a8', { roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); rug.position.set(-1.5, .025, -.8); rug.receiveShadow = true; r.add(rug);
   ceilingLamp(r, 0, 0, 6.5, 0xffe2b8, 10, 16); }
 
 // ---------------------------------------------------------------- 2) PLATEAU TÉLÉ « LE CADEAU IDÉAL »
@@ -150,8 +150,8 @@ let oilStream, drainPan;
   const door = box(8, 5.4, .2, mat('#e8e8e8', { map: canvasTex(64, 256, (c) => { c.fillStyle = '#e8e8e8'; c.fillRect(0, 0, 64, 256); c.fillStyle = '#c8c8c8'; for (let y = 0; y < 256; y += 32) c.fillRect(0, y, 64, 4); }) })); door.position.set(-6, 2.7, -6.8); r.add(door); door.position.set(0, 2.7, -6.75); door.scale.set(.9, 1, 1);
   for (const x of [-4, 4]) ceilingLamp(r, x, -1, 7, 0xf4f8ff, 14, 18);
   const wreath = new THREE.Mesh(new THREE.TorusGeometry(.5, .16, 8, 24), mat('#1f6b3a')); wreath.position.set(8, 4.2, -6.75); r.add(wreath); const bow = box(.3, .2, .1, mat('#c22')); bow.position.set(8, 3.7, -6.6); r.add(bow);
-  drainPan = new THREE.Mesh(new THREE.CylinderGeometry(.75, .65, .2, 24), mat('#2a2a2e', { metalness: .5 })); drainPan.position.set(1.5, .1, -.3); r.add(drainPan); const oil = new THREE.Mesh(new THREE.CircleGeometry(.62, 24), mat('#1a1206', { roughness: .1, metalness: .3 })); oil.rotation.x = -Math.PI / 2; oil.position.set(1.5, .19, -.3); r.add(oil);
-  oilStream = new THREE.Mesh(new THREE.CylinderGeometry(.035, .045, .2, 10), mat('#2a1a06', { roughness: .1, metalness: .2 })); oilStream.position.set(1.5, .27, -.42); r.add(oilStream);
+  drainPan = new THREE.Mesh(new THREE.CylinderGeometry(.75, .65, .2, 24), mat('#2a2a2e', { metalness: .5 })); drainPan.position.set(2.15, .1, -.15); r.add(drainPan); const oil = new THREE.Mesh(new THREE.CircleGeometry(.62, 24), mat('#1a1206', { roughness: .1, metalness: .3 })); oil.rotation.x = -Math.PI / 2; oil.position.set(2.15, .21, -.15); r.add(oil);
+  oilStream = new THREE.Mesh(new THREE.CylinderGeometry(.035, .045, .2, 10), mat('#2a1a06', { roughness: .1, metalness: .2 })); oilStream.position.set(2.15, .27, -.32); r.add(oilStream);
   const creeper = box(1.0, .12, 2.2, mat('#c22'), .05); creeper.position.set(-4, .3, 3); r.add(creeper); }
 
 // ---------------------------------------------------------------- 4) CIEL (avion)
@@ -214,7 +214,7 @@ const billsA = rainBills(70, 3), billsB = rainBills(18, 8), billsC = rainBills(2
 const flyBill = billMesh(); scene.add(flyBill); flyBill.visible = false;
 
 // ---------------------------------------------------------------- chronologie
-const w = i => CAP[Math.min(i, CAP.length - 1)].t + VO, we = i => CAP[Math.min(i, CAP.length - 1)].e + VO;
+const OFF = 7; const w = i => CAP[Math.min(i + OFF, CAP.length - 1)].t + VO, we = i => CAP[Math.min(i + OFF, CAP.length - 1)].e + VO;
 let CAMI_ = 5;
 function update(t) {
   ALL2.forEach(c => { c.visible = false; c.scale.setScalar(1); c.userData.badge.visible = false; }); PROPS.forEach(p => p.visible = false);
@@ -222,7 +222,8 @@ function update(t) {
   polo.userData.glow && (polo.userData.glow.value = 1); polo.rotation.set(0, 0, 0);
   const S = (a, b) => t >= w(a) - .05 && t < w(b) - .05; CAMI_ = 5;
   // A. chambre : le téléphone n'arrête pas de vibrer
-  if (t < w(19) - .05) { const R_ = ROOM; place2(moi, R_.x - 4.3, .78, R_.z - 1.4, .35); pose3(moi, 'sitPhone', t); moiPhone.visible = true; const n = Math.min(5, 1 + Math.floor(Math.max(0, t - .3) / .55)); drawPhone(t, n);
+  if (t < w(0) - .05) { const R_ = ROOM; place2(moi, R_.x - 1.6, 0, R_.z - 1.2, .1); pose3(moi, 'wave', t); setFace2(moi, 'happy', true, t); }
+  else if (t < w(19) - .05) { const R_ = ROOM; place2(moi, R_.x - 4.3, .78, R_.z - 1.4, .35); pose3(moi, 'sitPhone', t); moiPhone.visible = true; const n = Math.min(6, 1 + Math.floor(Math.max(0, t - w(0) - .2) / .45)); drawPhone(t, n);
     moiPhone.rotation.z = Math.sin(t * 60) * .04 * (t % 1.1 < .3 ? 1 : 0); setFace2(moi, t > w(14) ? 'shock' : t > w(9) ? 'sad' : 'neutral', false, t); }
   // B. bureau : il se creuse la tête, la liste vide, il prend la télécommande
   if (S(19, 48)) { const R_ = ROOM; place2(moi, R_.x + 3.6, .78, R_.z - 4.0, 0); const writing = t > w(29) && t < w(38); pose3(moi, writing ? 'sitWrite' : t > w(41) && t < w(47) ? 'sitPhone' : t > w(47) - .2 ? 'pointArm' : 'think', t); if (t > w(47) - .2) { moi.position.y = .78; pose3(moi, 'sit', t); const { arms, elbows } = moi.userData; arms[1].rotation.set(-1.5, 0, 0); elbows[1].rotation.x = -.1; moiRemote.visible = true; }
@@ -241,7 +242,7 @@ function update(t) {
       if (t > w(214)) { cheque.visible = true; cheque.position.set(T_.x - 1.5, 2.3 + Math.sin(t * 2) * .05, T_.z + .1); cheque.rotation.set(0, .2, .08); cheque.scale.setScalar(easeBack(seg(t, w(215), w(215) + .35)) * .6); } } }
   // D. garage : vidange, bougies, bobines
   if (S(93, 133)) { const G_ = GAR; polo.visible = true; polo.position.set(G_.x - .5, 0, G_.z - 1.6);
-    if (t < w(100)) { flyBill.visible = true; const k = seg(t, w(93) - .05, w(96)); flyBill.position.set(G_.x + 1.5 - k * 1.2 + Math.sin(k * 9) * .4, lerp(7, 2.24 * K / 1.53 * 1.0 + .02 + 1.31, ease(k)), G_.z - 1.4 + Math.sin(k * 6) * .3); flyBill.rotation.set(k >= 1 ? -Math.PI / 2 : Math.sin(k * 12) * .8, k * 4, k >= 1 ? .3 : Math.cos(k * 10) * .5);
+    if (t < w(100)) { flyBill.visible = true; const k = seg(t, w(93) - .05, w(96)); flyBill.position.set(G_.x + 2.8 - k * 1.2 + Math.sin(k * 9) * .4 * (1 - k), lerp(7, .93 * K + .03, ease(k)), G_.z - 1.6 + Math.sin(k * 6) * .3 * (1 - k)); flyBill.rotation.set(k >= 1 ? -Math.PI / 2 : Math.sin(k * 12) * .8, k * 4, k >= 1 ? .3 : Math.cos(k * 10) * .5);
       place2(moi, G_.x - 2.8, 0, G_.z + 2.4, .6); pose3(moi, 'idle', t); setFace2(moi, 'smile', false, t); }
     else if (t < w(108)) { place2(moi, G_.x + 3.2, 0, G_.z + .6, -.5); pose3(moi, 'show', t); moiJug.visible = true; setFace2(moi, t > w(104) ? 'happy' : 'smug', false, t); oilStream.visible = t > w(103); oilStream.scale.y = 1; }
     else if (t < w(115)) { place2(moi, G_.x - 1.6, 0, G_.z + 2.0, .2); pose3(moi, 'show', t); (t < w(112) ? moiPlug : moiCoil).visible = true; setFace2(moi, 'happy', false, t); }
@@ -270,7 +271,7 @@ function buildShots() {
   const S = []; const A = (i, subj, fr, yaw = 0, part, move = 'push', dt = 0) => S.push({ t: (i < 0 ? 0 : w(i)) - .06 + dt, subj, fr, yaw, part, move });
   const R_ = ROOM, T_ = TV, G_ = GAR, P_ = PLAZA;
   // chambre
-  A(-1, 'moi', 'ms', 25, 'body'); A(4, 'moi', 'cu', -15, null, 'push'); A(9, 'moi', 'mcu', 10, null, 'static'); A(14, `@${R_.x - 2.8},2.2,${R_.z - 2.2}`, 'fs', 15, null, 'pan');
+  A(-1, 'moi', 'ms', 0, 'body', 'push'); A(0, 'moi', 'ms', 25, 'body'); A(4, 'moi', 'cu', -15, null, 'push'); A(9, 'moi', 'mcu', 10, null, 'static'); A(14, `@${R_.x - 3.8},2.0,${R_.z - 1.8}`, 'fs', 20, null, 'pan');
   // bureau
   A(19, 'moi', 'ms', 0, 'body'); A(24, 'moi', 'mcu', 20); A(29, 'moi', 'ms', -25, 'body', 'push'); A(33, 'moi', 'cu', 10, null, 'static');
   A(38, `@${R_.x + 3.75},2.05,${R_.z - 2.45}`, 'macro', 0, null, 'topPush'); A(41, `@${R_.x + 3.75},2.05,${R_.z - 2.6}`, 'macro', 0, null, 'topPush'); A(44, 'moi', 'mcu', 0, null, 'static');

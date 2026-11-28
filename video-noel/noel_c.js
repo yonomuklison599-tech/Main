@@ -8,7 +8,7 @@ function pop(t0, t, dur = .25) { return easeBack(seg(t, t0, t0 + dur)); }
 function billImg(x, y, sc, rot) { g.save(); g.translate(x, y); g.rotate(rot); g.scale(sc, sc); g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 20; g.drawImage(billTex.image, -128, -66); g.restore(); }
 function ticketImg(x, y, sc, rot) { g.save(); g.translate(x, y); g.rotate(rot); g.scale(sc, sc); card(0, 0, 520, 230, 26, '#ffffff', '#1c1c22', 6); g.fillStyle = '#e8333a'; g.fillRect(-257, -112, 120, 224); txt('BOARDING', -197, -60, 26, '#fff', 'center', 900); txt('PASS', -197, -26, 26, '#fff');
   txt('PAR', -60, -40, 64, '#1c1c22'); txt('✈', 40, -40, 54, '#e8333a', 'center', 800); txt('SIN', 150, -40, 64, '#1c1c22'); txt('PARIS', -60, 10, 22, '#666', 'center', 800); txt('SINGAPOUR', 150, 10, 22, '#666', 'center', 800); txt('PASSAGER : MOI', 40, 70, 26, '#1c1c22', 'center', 800); g.restore(); }
-function notif(i, x, y, k) { const who = ['Maman', 'Mamie', 'Tata', 'Papi', 'Tonton'][i]; g.save(); g.translate(x, y); g.scale(k, k); card(0, 0, 820, 120, 30, 'rgba(255,255,255,.97)', '#1c1c22', 0); g.fillStyle = '#2fbf71'; g.beginPath(); g.roundRect(-385, -36, 72, 72, 18); g.fill();
+function notif(i, x, y, k) { const who = ['Maman', 'Mamie', 'Morgane', 'Tata', 'Papi', 'Tonton'][i]; g.save(); g.translate(x, y); g.scale(k, k); card(0, 0, 820, 120, 30, 'rgba(255,255,255,.97)', '#1c1c22', 0); g.fillStyle = '#2fbf71'; g.beginPath(); g.roundRect(-385, -36, 72, 72, 18); g.fill();
   txt('✉', -349, 2, 40, '#fff', 'center', 800); txt(who, -290, -20, 34, '#1c1c22', 'left', 900); txt('Tu veux quoi pour Noël ?', -290, 22, 34, '#333', 'left', 800); txt('maintenant', 380, -20, 24, '#888', 'right', 800); g.restore(); }
 function worldMap(t, t0, t1) { const k = seg(t, t0, t0 + .3) * (1 - seg(t, t1 - .25, t1)); if (k <= 0) return; g.save(); g.globalAlpha = k; g.translate(540, 560); g.scale(lerp(.8, 1, easeOut(k)), lerp(.8, 1, easeOut(k)));
   card(0, 0, 920, 560, 36, '#0f2a4a', '#ffffff', 6); g.fillStyle = '#2f6a4a';
@@ -29,7 +29,8 @@ function snowglobe(x, y, k) { g.save(); g.translate(x, y); g.scale(k, k); g.fill
 function overlays(t) {
   const at = i => w(i);
   // A. notifications qui tombent
-  if (t < at(19) - .05) { const n = Math.min(5, 1 + Math.floor(Math.max(0, t - .3) / .55)); for (let i = 0; i < n; i++) { const t0 = .3 + i * .55; notif(i, 540, 230 + i * 140, pop(t0, t) * (t > at(9) ? 1 - seg(t, at(14) - .3, at(14)) : 1)); }
+  if (t < at(0) - .05) { g.save(); g.translate(540, 330); g.rotate(-.05); pill2('SALUT !', 0, 0, 90, '#ffd23f', '#1c1c22', pop(.1, t)); g.restore(); if (t > CAP[2].t + VO - .05) { g.save(); g.translate(540, 470); g.rotate(.04); pill2('MEHDI', 0, 0, 72, '#e8333a', '#fff', pop(CAP[2].t + VO, t)); g.restore(); } }
+  if (t > at(0) - .05 && t < at(19) - .05) { const n = Math.min(6, 1 + Math.floor(Math.max(0, t - at(0) - .2) / .45)); for (let i = 0; i < n; i++) { const t0 = at(0) + .2 + i * .45; notif(i, 540, 210 + i * 130, pop(t0, t) * (t > at(9) ? 1 - seg(t, at(14) - .3, at(14)) : 1)); }
     if (t > at(14)) { g.save(); g.globalAlpha = 1 - seg(t, at(19) - .4, at(19) - .05); pill2('CASSE-TÊTE DE NOËL', 540, 330, 66, '#e8333a', '#fff', pop(at(14) + .3, t)); g.restore(); } }
   // B. réflexion
   if (t > at(19) && t < at(29)) { const [x, y] = headPx(moi, 1.3); thought(clamp(x + 120, 260, 820), clamp(y - 230, 260, 900), at(21), t, () => { txt('?', -40, 0, 150, '#1c1c22'); txt('?', 50, 20, 100, '#e8333a'); }); }
