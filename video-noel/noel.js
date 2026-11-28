@@ -86,7 +86,7 @@ const ROOM = V(1100, 0, 0); const listeTex = canvasTex(512, 640, () => {}); let 
   const lap = box(1.3, .06, .9, mat('#b8bcc4', { metalness: .6, roughness: .3 }), .02); lap.position.set(2.3, 2.06, -2.9); r.add(lap); const scr = box(1.3, .85, .05, mat('#b8bcc4', { metalness: .6, roughness: .3 }), .02); scr.position.set(2.3, 2.46, -3.35); scr.rotation.x = -.15; r.add(scr);
   const lampB = box(.4, .08, .4, mat('#1c1c22')); lampB.position.set(5.3, 2.07, -3.1); r.add(lampB); const arm = box(.06, 1.0, .06, mat('#1c1c22')); arm.position.set(5.3, 2.55, -3.1); r.add(arm); const shade_ = new THREE.Mesh(new THREE.ConeGeometry(.3, .35, 16, 1, true), mat('#1c1c22', { side: THREE.DoubleSide })); shade_.position.set(5.0, 3.05, -2.9); shade_.rotation.z = .6; r.add(shade_);
   deskLamp = new THREE.PointLight(0xffd8a0, 7, 9, 1.6); deskLamp.position.set(4.8, 2.85, -2.7); r.add(deskLamp);
-  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(.95, 1.2), new THREE.MeshStandardMaterial({ map: listeTex, roughness: .9 })); sheet.rotation.x = -Math.PI / 2; sheet.position.set(3.75, 2.04, -2.45); r.add(sheet); sheet.receiveShadow = true;
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(.95, 1.2), new THREE.MeshStandardMaterial({ map: listeTex, roughness: .9, color: '#b8b4aa' })); sheet.rotation.x = -Math.PI / 2; sheet.position.set(3.75, 2.04, -2.45); r.add(sheet); sheet.receiveShadow = true;
   { const c = listeTex.image.getContext('2d'); c.fillStyle = '#fbfaf4'; c.fillRect(0, 0, 512, 640); c.strokeStyle = '#a9c4e8'; c.lineWidth = 2; for (let y = 150; y < 640; y += 44) { c.beginPath(); c.moveTo(30, y); c.lineTo(482, y); c.stroke(); } c.strokeStyle = '#e8a0a0'; c.beginPath(); c.moveTo(70, 0); c.lineTo(70, 640); c.stroke();
     c.fillStyle = '#1c3a8a'; c.font = "900 86px 'Inter Display'"; c.save(); c.translate(256, 105); c.rotate(-.04); c.textAlign = 'center'; c.fillText('LISTE', 0, 0); c.restore(); c.lineWidth = 5; c.strokeStyle = '#1c3a8a'; c.beginPath(); c.moveTo(150, 125); c.lineTo(370, 120); c.stroke(); listeTex.needsUpdate = true; }
   // boules de papier froissé
@@ -183,7 +183,7 @@ const SG = V(2600, 0, 0); let sgTable;
   for (let i = 0; i < 6; i++) { const pm = new THREE.Group(); pm.position.set(-24 + i * 9.5, 0, 2.6); gr.add(pm); const tr = new THREE.Mesh(new THREE.CylinderGeometry(.16, .24, 5, 8), mat('#8a6a4a')); tr.position.y = 2.5; tr.rotation.z = .08; pm.add(tr);
     for (let k = 0; k < 7; k++) { const lf = box(2.4, .06, .5, mat('#2f8a3a'), .02); lf.position.set(Math.cos(k * .9) * 1.0, 5.0, Math.sin(k * .9) * 1.0); lf.rotation.set(0, -k * .9, -.45); pm.add(lf); } }
   // table d'étude (café)
-  sgTable = new THREE.Group(); sgTable.position.set(8, 0, -1); gr.add(sgTable); const tt_ = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, .12, 24), mat('#f4f1ea')); tt_.position.y = 1.95; sgTable.add(tt_); const tp = box(.14, 1.9, .14, mat('#333')); tp.position.y = .95; sgTable.add(tp);
+  sgTable = new THREE.Group(); sgTable.position.set(16, 0, -1); gr.add(sgTable); const tt_ = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, .12, 24), mat('#f4f1ea')); tt_.position.y = 1.95; sgTable.add(tt_); const tp = box(.14, 1.9, .14, mat('#333')); tp.position.y = .95; sgTable.add(tp);
   for (let i = 0; i < 3; i++) { const bk = box(.9, .14, 1.2, mat(['#c22', '#1c4fd6', '#2fbf71'][i]), .03); bk.position.set(-.6, 2.08 + i * .14, .1); bk.rotation.y = i * .2; sgTable.add(bk); }
   const lap = box(1.1, .05, .75, mat('#b8bcc4', { metalness: .6 }), .02); lap.position.set(.5, 2.04, .2); sgTable.add(lap); const ls = box(1.1, .7, .04, mat('#b8bcc4', { metalness: .6 }), .02); ls.position.set(.5, 2.38, -.15); ls.rotation.x = -.2; sgTable.add(ls);
   const stool = box(1.1, .16, 1.1, mat('#333'), .05); stool.position.set(0, 1.0, 1.4); sgTable.add(stool); const sl = box(.12, 1.0, .12, mat('#333')); sl.position.set(0, .5, 1.4); sgTable.add(sl);
@@ -220,29 +220,29 @@ function update(t) {
   ALL2.forEach(c => { c.visible = false; c.scale.setScalar(1); c.userData.badge.visible = false; }); PROPS.forEach(p => p.visible = false);
   [billsA, billsB, billsC, conf, rainDrops].forEach(o => o.visible = false); snowIm.visible = false; flyBill.visible = false; cheque.visible = false; rainCloud.visible = false; polo.visible = false; plane.visible = false; oilStream.visible = false;
   polo.userData.glow && (polo.userData.glow.value = 1); polo.rotation.set(0, 0, 0);
-  const S = (a, b) => t >= w(a) - .05 && t < w(b) - .05; CAMI_ = 5;
+  const S = (a, b) => t >= w(a) && t < w(b); CAMI_ = 5;
   // A. chambre : le téléphone n'arrête pas de vibrer
-  if (t < w(0) - .05) { const R_ = ROOM; place2(moi, R_.x - 1.6, 0, R_.z - 1.2, .1); pose3(moi, 'wave', t); setFace2(moi, 'happy', true, t); }
-  else if (t < w(19) - .05) { const R_ = ROOM; place2(moi, R_.x - 4.3, .78, R_.z - 1.4, .35); pose3(moi, 'sitPhone', t); moiPhone.visible = true; const n = Math.min(6, 1 + Math.floor(Math.max(0, t - w(0) - .2) / .45)); drawPhone(t, n);
+  if (t < w(0)) { const R_ = ROOM; place2(moi, R_.x - 1.6, 0, R_.z - 1.2, .1); pose3(moi, 'wave', t); setFace2(moi, 'happy', true, t); }
+  else if (t < w(19)) { const R_ = ROOM; place2(moi, R_.x - 4.3, .78, R_.z - 1.4, .35); pose3(moi, 'sitPhone', t); moiPhone.visible = true; const n = Math.min(6, 1 + Math.floor(Math.max(0, t - w(0) - .2) / .45)); drawPhone(t, n);
     moiPhone.rotation.z = Math.sin(t * 60) * .04 * (t % 1.1 < .3 ? 1 : 0); setFace2(moi, t > w(14) ? 'shock' : t > w(9) ? 'sad' : 'neutral', false, t); }
   // B. bureau : il se creuse la tête, la liste vide, il prend la télécommande
   if (S(19, 48)) { const R_ = ROOM; place2(moi, R_.x + 3.6, .78, R_.z - 4.0, 0); const writing = t > w(29) && t < w(38); pose3(moi, writing ? 'sitWrite' : t > w(41) && t < w(47) ? 'sitPhone' : t > w(47) - .2 ? 'pointArm' : 'think', t); if (t > w(47) - .2) { moi.position.y = .78; pose3(moi, 'sit', t); const { arms, elbows } = moi.userData; arms[1].rotation.set(-1.5, 0, 0); elbows[1].rotation.x = -.1; moiRemote.visible = true; }
-    moiPen.visible = writing; setFace2(moi, t > w(47) - .2 ? 'smug' : t > w(41) ? 'smug' : t > w(38) ? 'sad' : writing ? 'focus' : 'focus', false, t); if (t > w(38) - .05) CAMI_ = 1; deskLamp.intensity = t > w(38) && t < w(41) ? (Math.sin(t * 40) > .3 ? 7 : 1.5) : 7; }
+    moiPen.visible = writing; setFace2(moi, t > w(47) - .2 ? 'smug' : t > w(41) ? 'smug' : t > w(38) ? 'sad' : writing ? 'focus' : 'focus', false, t); if (t > w(38)) CAMI_ = 1; deskLamp.intensity = t > w(38) && t < w(41) ? (Math.sin(t * 40) > .3 ? 7 : 1.5) : 7; }
   // C. plateau télé
-  if (S(48, 93) || t >= w(201) - .05) { drawWall(t); const T_ = TV; const f = t >= w(201) - .05;
+  if (S(48, 93) || t >= w(201)) { drawWall(t); const T_ = TV; const f = t >= w(201);
     place2(hote, T_.x - 4.2, 0, T_.z - 2.9, .35); setFace2(hote, t > w(78) && t < w(84) ? 'laugh' : t > w(68) && t < w(78) ? 'focus' : 'happy', !f && t < w(78) && (t < w(55) + .4 || (t > w(56) && t < w(68))), t); pose3(hote, t > w(68) && t < w(78) ? 'drum' : t > w(78) && t < w(84) ? 'cheer' : 'host', t);
     if (!f) { place2(moi, T_.x + 4.2, 0, T_.z - 2.95, -.35); const buzzing = (t > w(62) - .1 && t < w(62) + .5) || (t > w(66) - .1 && t < w(66) + .5) || (t > w(86) - .1 && t < w(86) + .5);
       pose3(moi, t > w(78) && t < w(84) ? 'cheer' : t > w(84) && t < w(92) ? 'crossed' : buzzing ? 'buzz' : t > w(68) ? 'think' : 'idle', t); setFace2(moi, t > w(78) && t < w(84) ? 'laugh' : t > w(84) ? 'smug' : t > w(68) ? 'worried' : 'smile', false, t);
       buzzerDome.material.emissiveIntensity = buzzing ? 2.5 : .4; buzzerDome.scale.y = buzzing ? .45 : .7; }
     SPOTS.forEach((b, i) => { b.rotation.z = Math.sin(t * (t > w(68) && t < w(78) ? 3 : 1) + i) * .35; });
-    if (t > w(78) - .05 && t < w(93)) { animRain(billsA, w(78), t, V(T_.x, 0, T_.z - 1), 18, 8, 10, 3.0); animConf(conf, w(78), t, V(T_.x, 0, T_.z), 16, 9); }
-    if (!f && t > w(84) - .05) { cheque.visible = true; const k = seg(t, w(86) + .2, w(89)); const p0 = V(T_.x + 3.4, 3.8, T_.z - .2), p1 = V(T_.x + 7.4, 1.0, T_.z - .6); cheque.position.lerpVectors(p0, p1, ease(k)); cheque.position.y += Math.sin(k * Math.PI) * 2.2; cheque.rotation.set(-.1 + k * 2, -.4 + k * 3, k * 4); cheque.scale.setScalar(easeBack(seg(t, w(84), w(84) + .35)) * (1 - k * .6)); if (k >= 1) cheque.visible = false; }
+    if (t > w(78) && t < w(93)) { animRain(billsA, w(78), t, V(T_.x, 0, T_.z - 1), 18, 8, 10, 3.0); animConf(conf, w(78), t, V(T_.x, 0, T_.z), 16, 9); }
+    if (!f && t > w(84)) { cheque.visible = true; const k = seg(t, w(86) + .2, w(89)); const p0 = V(T_.x + 3.4, 3.8, T_.z - .2), p1 = V(T_.x + 7.4, 1.0, T_.z - .6); cheque.position.lerpVectors(p0, p1, ease(k)); cheque.position.y += Math.sin(k * Math.PI) * 2.2; cheque.rotation.set(-.1 + k * 2, -.4 + k * 3, k * 4); cheque.scale.setScalar(easeBack(seg(t, w(84), w(84) + .35)) * (1 - k * .6)); if (k >= 1) cheque.visible = false; }
     if (f) { place2(moi, T_.x, 0, T_.z - .6, 0); pose3(moi, t > w(210) && t < w(214) ? 'cheer' : t > w(214) ? 'crossed' : 'idle', t); setFace2(moi, t > w(214) ? 'smug' : t > w(210) ? 'laugh' : 'tender', t < we(209), t); hote.visible = false;
-      animSnow(t, V(T_.x, 0, T_.z - 1), 22, 11, 10); if (t > w(210) - .05) animConf(conf, w(210), t, V(T_.x, 0, T_.z), 14, 9);
-      if (t > w(214)) { cheque.visible = true; cheque.position.set(T_.x - 1.5, 2.3 + Math.sin(t * 2) * .05, T_.z + .1); cheque.rotation.set(0, .2, .08); cheque.scale.setScalar(easeBack(seg(t, w(215), w(215) + .35)) * .6); } } }
+      animSnow(t, V(T_.x, 0, T_.z - 3.5), 22, 11, 6); if (t > w(210)) animConf(conf, w(210), t, V(T_.x, 0, T_.z), 14, 9);
+      if (t > w(214)) { cheque.visible = true; cheque.position.set(T_.x - .95, 3.35 + Math.sin(t * 2) * .05, T_.z + .2); cheque.rotation.set(0, .15, .06); cheque.scale.setScalar(easeBack(seg(t, w(215), w(215) + .35)) * .5); } } }
   // D. garage : vidange, bougies, bobines
   if (S(93, 133)) { const G_ = GAR; polo.visible = true; polo.position.set(G_.x - .5, 0, G_.z - 1.6);
-    if (t < w(100)) { flyBill.visible = true; const k = seg(t, w(93) - .05, w(96)); flyBill.position.set(G_.x + 2.8 - k * 1.2 + Math.sin(k * 9) * .4 * (1 - k), lerp(7, .93 * K + .03, ease(k)), G_.z - 1.6 + Math.sin(k * 6) * .3 * (1 - k)); flyBill.rotation.set(k >= 1 ? -Math.PI / 2 : Math.sin(k * 12) * .8, k * 4, k >= 1 ? .3 : Math.cos(k * 10) * .5);
+    if (t < w(100)) { flyBill.visible = true; const k = seg(t, w(93), w(96)); flyBill.position.set(G_.x + 2.8 - k * 1.2 + Math.sin(k * 9) * .4 * (1 - k), lerp(7, .93 * K + .03, ease(k)), G_.z - 1.6 + Math.sin(k * 6) * .3 * (1 - k)); flyBill.rotation.set(k >= 1 ? -Math.PI / 2 : Math.sin(k * 12) * .8, k * 4, k >= 1 ? .3 : Math.cos(k * 10) * .5);
       place2(moi, G_.x - 2.8, 0, G_.z + 2.4, .6); pose3(moi, 'idle', t); setFace2(moi, 'smile', false, t); }
     else if (t < w(108)) { place2(moi, G_.x + 3.2, 0, G_.z + .6, -.5); pose3(moi, 'show', t); moiJug.visible = true; setFace2(moi, t > w(104) ? 'happy' : 'smug', false, t); oilStream.visible = t > w(103); oilStream.scale.y = 1; }
     else if (t < w(115)) { place2(moi, G_.x - 1.6, 0, G_.z + 2.0, .2); pose3(moi, 'show', t); (t < w(112) ? moiPlug : moiCoil).visible = true; setFace2(moi, 'happy', false, t); }
@@ -253,11 +253,11 @@ function update(t) {
   if (S(142, 173)) { const G_ = SG;
     if (t < w(155)) { const k = seg(t, w(142), w(152)); place2(moi, G_.x - 6 + k * 7, 0, G_.z + .5, Math.PI / 2); pose3(moi, t < w(152) ? 'suitcase' : 'idle', t); moiCase.visible = true; moiCase.position.set(0, -1.3, -.25); setFace2(moi, t > w(152) ? 'shock' : 'happy', false, t); if (t > w(152)) moi.rotation.y = .3; }
     else if (t < w(161)) { place2(moi, G_.x + 2, 0, G_.z + .5, .2); pose3(moi, 'catch', t); setFace2(moi, 'laugh', false, t); animRain(billsB, w(155), t, V(G_.x + 2, 0, G_.z + .5), 4, 3, 7, 2.2); }
-    else { place2(moi, G_.x - 3, 0, G_.z + 1.2, .25); pose3(moi, 'show', t); const { arms, elbows } = moi.userData; arms[1].rotation.set(-1.7, .5, -1.0); elbows[1].rotation.x = -.25; moiPhone.visible = true; moiPhone.rotation.set(-1.2 + Math.PI, 0, 0); setFace2(moi, t > w(168) ? 'smug' : 'laugh', false, t); } }
+    else { place2(moi, G_.x - 3, 0, G_.z + 1.2, .25); pose3(moi, 'show', t); moiPhone.visible = true; moiPhone.rotation.set(-1.2, Math.PI, 0); setFace2(moi, t > w(168) ? 'smug' : 'laugh', false, t); } }
   // F. la vie
   if (S(173, 201)) {
     if (t < w(186)) { const P_ = PLAZA; const k = seg(t, w(173), w(182)); place2(moi, P_.x - 6 + k * 6, groundY(P_.x, P_.z), P_.z + 3, Math.PI / 2); pose3(moi, t < w(182) ? 'walk' : 'cheer', t); setFace2(moi, t > w(182) ? 'laugh' : 'smile', false, t);
-      if (t > w(182) - .05) AMIS.forEach((a, i) => { place2(a, P_.x + 2 + i * 1.8, groundY(P_.x, P_.z), P_.z + 2 + (i % 2), -1.3); pose3(a, 'cheer', t + i * .3); setFace2(a, 'laugh', false, t); }); if (t > w(182)) moi.rotation.y = .9; }
+      if (t > w(182)) AMIS.forEach((a, i) => { place2(a, P_.x + 2 + i * 1.8, groundY(P_.x, P_.z), P_.z + 2 + (i % 2), -1.3); pose3(a, 'cheer', t + i * .3); setFace2(a, 'laugh', false, t); }); if (t > w(182)) moi.rotation.y = .9; }
     else if (t < w(189)) { const R_ = RESTO; place2(moi, R_.x - 2.4, .78, R_.z - 1.5, Math.PI / 2); pose3(moi, 'sit', t); setFace2(moi, 'happy', false, t); place2(AMIS[1], R_.x + 2.4, .78, R_.z - 1.5, -Math.PI / 2); pose3(AMIS[1], 'sit', t); setFace2(AMIS[1], 'laugh', false, t); }
     else if (t < w(191)) { const P_ = PLAZA; place2(moi, P_.x, groundY(P_.x, P_.z), P_.z + 3, .3); pose3(moi, 'shrug', t); setFace2(moi, 'shock', false, t); rainCloud.visible = true; rainCloud.position.set(P_.x, groundY(P_.x, P_.z) + 4.6, P_.z + 3);
       rainDrops.visible = true; for (let i = 0; i < 80; i++) { const r_ = (i * 0.618) % 1, q = (i * 0.37) % 1; DM.position.set(P_.x - 1.5 + r_ * 3, groundY(P_.x, P_.z) + 4.2 - ((t * 7 + q * 4) % 4), P_.z + 3 - .8 + q * 1.6); DM.rotation.set(0, 0, 0); DM.scale.setScalar(1); DM.updateMatrix(); rainDrops.setMatrixAt(i, DM.matrix); } rainDrops.instanceMatrix.needsUpdate = true; }
@@ -268,13 +268,13 @@ function update(t) {
 const FR = { macro: [2.6, .15, 34], cu: [5.0, .25, 32], mcu: [6.6, .45, 36], ms: [8.6, 1.0, 38], fs: [13, 2.2, 40], ws: [22, 5, 44], grp: [15, 3, 40] };
 const SUBJ = { moi: () => moi, hote: () => hote, plane: () => ({ __obj: plane }), polo: () => ({ __obj: polo, dy: 1.4 }) };
 function buildShots() {
-  const S = []; const A = (i, subj, fr, yaw = 0, part, move = 'push', dt = 0) => S.push({ t: (i < 0 ? 0 : w(i)) - .06 + dt, subj, fr, yaw, part, move });
+  const S = []; const A = (i, subj, fr, yaw = 0, part, move = 'push', dt = 0) => S.push({ t: (i < 0 ? 0 : w(i)) + dt, subj, fr, yaw, part, move });
   const R_ = ROOM, T_ = TV, G_ = GAR, P_ = PLAZA;
   // chambre
   A(-1, 'moi', 'ms', 0, 'body', 'push'); A(0, 'moi', 'ms', 25, 'body'); A(4, 'moi', 'cu', -15, null, 'push'); A(9, 'moi', 'mcu', 10, null, 'static'); A(14, `@${R_.x - 3.8},2.0,${R_.z - 1.8}`, 'fs', 20, null, 'pan');
   // bureau
   A(19, 'moi', 'ms', 0, 'body'); A(24, 'moi', 'mcu', 20); A(29, 'moi', 'ms', -25, 'body', 'push'); A(33, 'moi', 'cu', 10, null, 'static');
-  A(38, `@${R_.x + 3.75},2.05,${R_.z - 2.45}`, 'macro', 0, null, 'topPush'); A(41, `@${R_.x + 3.75},2.05,${R_.z - 2.6}`, 'macro', 0, null, 'topPush'); A(44, 'moi', 'mcu', 0, null, 'static');
+  A(38, `@${R_.x + 3.75},2.05,${R_.z - 2.45}`, 'macro', 0, null, 'topPush'); A(41, `@${R_.x + 3.75},2.05,${R_.z - 2.6}`, 'macro', 0, null, 'topPush'); 
   A(47, 'moi', 'mcu', 0, null, 'push', .1);
   // plateau
   A(48, `@${T_.x},3.6,${T_.z - 7}`, 'ws', 0, null, 'push'); A(51, 'hote', 'ms', 25, 'body'); A(56, 'moi', 'ms', -25, 'body', 'push'); A(62, 'moi', 'mcu', -10, null, 'static');
