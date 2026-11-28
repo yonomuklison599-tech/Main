@@ -40,12 +40,14 @@ export function buildPolo(THREE, opts = {}) {
     return [cr(p0[0], p1[0], p2[0], p3[0]), cr(p0[1], p1[1], p2[1], p3[1])]; }
 
   // ---- matériau carrosserie : peinture noire métallisée + vitres/joints/feux/calandre dans le shader
-  const body = new THREE.MeshPhysicalMaterial({ color: '#08090c', metalness: .6, roughness: .34, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.25, side: THREE.DoubleSide });
+  const body = new THREE.MeshPhysicalMaterial({ color: '#030305', metalness: .15, roughness: .5, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.25, side: THREE.DoubleSide });
+  const glowU = { value: 1 };
   body.onBeforeCompile = (sh) => {
+    sh.uniforms.uGlow = glowU;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aT; varying float vT; varying vec3 vLoc;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvT = aT; vLoc = position;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-varying float vT; varying vec3 vLoc;
+varying float vT; varying vec3 vLoc; uniform float uGlow;
 float aaw(float v){ return fwidth(v) * .75 + 1e-5; }
 float over(float v, float a){ float w = aaw(v); return smoothstep(a - w, a + w, v); }
 float band(float v, float a, float b){ return over(v, a) * (1. - over(v, b)); }
@@ -90,7 +92,7 @@ float drl = hl * lineA(y - (.722 + (az - hlIn) * .07), .0035) * over(az, .38);
 float hlFrame = hl * (1. - band(az, hlIn + .015, hlOut - .02) * band(y, .714 + (az - hlIn) * .07, .818 - (az - hlIn) * .015));
 C = mix(C, vec3(.14, .145, .155), hl); Rg = mix(Rg, .18, hl); Mt = mix(Mt, 1., hl); C = mix(C, vec3(.01), hlFrame); Mt = mix(Mt, 0., hlFrame);
 C = mix(C, vec3(.55, .57, .6), hl * proj); Mt = mix(Mt, 1., hl * proj); Rg = mix(Rg, .12, hl * proj);
-E += vec3(1., .97, .92) * drl * 2.2;
+E += vec3(1., .97, .92) * drl * 2.2 * uGlow + vec3(.5, .52, .55) * hl * (uGlow - 1.) * .25;
 C = mix(C, vec3(.52, .02, .03), strip); Rg = mix(Rg, .3, strip); E += vec3(.25, 0., .01) * strip;
 // --- bouclier avant (face plane x = L)
 float fr = over(x, 3.9) * (1. - over(y, .62));
@@ -139,7 +141,7 @@ diffuseColor.rgb = C;`)
 
   // ---- matériaux des pièces
   const gloss = new THREE.MeshPhysicalMaterial({ color: '#050608', roughness: .12, metalness: .2, clearcoat: 1, clearcoatRoughness: .03 });
-  const paintP = new THREE.MeshPhysicalMaterial({ color: '#08090c', metalness: .6, roughness: .34, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.25 });
+  const paintP = new THREE.MeshPhysicalMaterial({ color: '#030305', metalness: .15, roughness: .5, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.25 });
   const chrome = new THREE.MeshStandardMaterial({ color: '#dfe3e8', metalness: 1, roughness: .1 });
   const black = new THREE.MeshStandardMaterial({ color: '#0b0b0d', roughness: .75 });
   const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
@@ -226,6 +228,6 @@ diffuseColor.rgb = C;`)
     const rim = M(new THREE.Mesh(new THREE.TorusGeometry(.043, .004, 8, 32), exM)); rim.rotation.y = Math.PI / 2; rim.position.set(X0 - .04, .285, dz); car.add(rim);
     const inn = new THREE.Mesh(new THREE.CircleGeometry(.04, 24), new THREE.MeshBasicMaterial({ color: '#020202' })); inn.position.set(X0 - .01, .285, dz); inn.rotation.y = -Math.PI / 2; car.add(inn); }
 
-  car.userData = { WHEELS, length: L, X0 };
+  car.userData = { WHEELS, length: L, X0, glow: glowU };
   return car;
 }
