@@ -142,7 +142,7 @@ function drawWall(t) { const c = wallCtx; const W_ = 1024, H_ = 420; const g_ = 
 // ---------------------------------------------------------------- 3) GARAGE + POLO
 const GAR = V(1500, 0, 0); const polo = buildPolo(THREE, { RoundedBoxGeometry }); polo.scale.setScalar(K); scene.add(polo); polo.traverse(o => { if (o.material) { o.material.envMap = ROOMENV; o.material.envMapIntensity = (o.material.envMapIntensity ?? 1) * .35; o.material.needsUpdate = true; } });
 let oilStream, drainPan;
-{ const r = room('garage', GAR.x, GAR.z, { w_: 20, d: 14, h: 7, wall: '#d9d6cf', floor: '#8d8f93', ceil: '#cfcfcf' });
+{ const r = room('garage', GAR.x, GAR.z, { w_: 22, d: 26, h: 7, wall: '#d9d6cf', floor: '#8d8f93', ceil: '#cfcfcf' });
   const peg = box(7, 3, .1, mat('#c89a5a', { roughness: .9 }), 0); peg.position.set(-3, 3.6, -6.8); r.add(peg);
   for (let i = 0; i < 9; i++) { const tl = box(.12, .8 + (i % 3) * .2, .06, mat(['#d33', '#333', '#999'][i % 3], { metalness: i % 3 === 2 ? .8 : 0 })); tl.position.set(-6 + i * .72, 3.7, -6.7); tl.rotation.z = (i % 2 - .5) * .2; r.add(tl); }
   const shelf = box(4, .14, 1.0, mat('#3a3a3e')); shelf.position.set(5.5, 2.4, -6.4); r.add(shelf); const shelf2 = shelf.clone(); shelf2.position.y = 3.8; r.add(shelf2);
@@ -243,7 +243,7 @@ function update(t) {
   if (S(93, 133)) { const G_ = GAR; polo.visible = true; polo.position.set(G_.x - .5, 0, G_.z - 1.6);
     if (t < w(100)) { flyBill.visible = true; const k = seg(t, w(93) - .05, w(96)); flyBill.position.set(G_.x + 1.5 - k * 1.2 + Math.sin(k * 9) * .4, lerp(7, 2.24 * K / 1.53 * 1.0 + .02 + 1.31, ease(k)), G_.z - 1.4 + Math.sin(k * 6) * .3); flyBill.rotation.set(k >= 1 ? -Math.PI / 2 : Math.sin(k * 12) * .8, k * 4, k >= 1 ? .3 : Math.cos(k * 10) * .5);
       place2(moi, G_.x - 2.8, 0, G_.z + 2.4, .6); pose3(moi, 'idle', t); setFace2(moi, 'smile', false, t); }
-    else if (t < w(108)) { place2(moi, G_.x + 2.3, 0, G_.z + .75, Math.PI - .5); pose3(moi, 'kneel', t); setFace2(moi, 'focus', false, t); oilStream.visible = t > w(103); oilStream.scale.y = 1; }
+    else if (t < w(108)) { place2(moi, G_.x + 3.2, 0, G_.z + .6, -.5); pose3(moi, 'show', t); moiJug.visible = true; setFace2(moi, t > w(104) ? 'happy' : 'smug', false, t); oilStream.visible = t > w(103); oilStream.scale.y = 1; }
     else if (t < w(115)) { place2(moi, G_.x - 1.6, 0, G_.z + 2.0, .2); pose3(moi, 'show', t); (t < w(112) ? moiPlug : moiCoil).visible = true; setFace2(moi, 'happy', false, t); }
     else if (t < w(122)) { place2(moi, G_.x - 1.6, 0, G_.z + 2.0, .2); pose3(moi, 'crossed', t); setFace2(moi, 'smug', false, t); if (polo.userData.glow) polo.userData.glow.value = 1 + 5 * Math.max(0, Math.sin((t - w(118)) * 12)) * (t > w(118) && t < w(118) + 1 ? 1 : 0); }
     else { place2(moi, G_.x + 2.3, 0, G_.z + .6, -.2); pose3(moi, 'show', t); setFace2(moi, 'happy', false, t); polo.rotation.z = Math.sin((t - w(129)) * 30) * .006 * (t > w(129) ? Math.max(0, 1 - (t - w(129)) / 1.2) : 0); } }
@@ -280,8 +280,8 @@ function buildShots() {
   A(63, 'hote', 'ms', 25, 'body', 'push'); A(66, 'moi', 'mcu', -10, null, 'static'); A(68, 'hote', 'cu', 0, null, 'push'); A(73, 'moi', 'cu', 0, null, 'push');
   A(78, `@${T_.x},3,${T_.z - 3}`, 'ws', 0, null, 'push'); A(79, 'moi', 'ms', 0, 'body', 'push'); A(84, `@${T_.x + 4},3.6,${T_.z - 1}`, 'fs', -10, null, 'static'); A(87, 'moi', 'mcu', -15, null, 'static');
   // garage
-  A(93, 'polo', 'fs', 25, null, 'push'); A(100, 'moi', 'ms', -70, 'body', 'push'); A(104, `@${G_.x + 1.5},.4,${G_.z - .3},.4`, 'mcu', 0, null, 'static');
-  A(108, 'moi', 'mcu', -10, null, 'push'); A(112, 'moi', 'mcu', 15, null, 'push'); A(115, 'polo', 'fs', 60, null, 'pan'); A(118, `@${G_.x + 4.2},1.4,${G_.z - 1.6},1.5708`, 'mcu', 25, null, 'push'); A(122, 'moi', 'fs', 10, 'body', 'push'); A(129, 'polo', 'fs', 30, null, 'static');
+  A(93, 'polo', 'fs', 25, null, 'push'); A(100, `@${G_.x + 2.1},1.0,${G_.z - .3}`, 'fs', 15, null, 'push'); A(104, `@${G_.x + 2.5},1.2,${G_.z - .1}`, 'fs', 20, null, 'static');
+  A(108, 'moi', 'mcu', -10, null, 'push'); A(112, 'moi', 'mcu', 15, null, 'push'); A(115, 'polo', 'fs', 60, null, 'pan'); A(118, `@${G_.x + 4.2},1.4,${G_.z - 1.6},1.5708`, 'mcu', 25, null, 'push'); A(122, 'moi', 'fs', 10, 'body', 'push'); A(129, 'moi', 'fs', -35, 'body', 'push');
   // avion + Singapour
   A(133, 'plane', 'ws', 55, null, 'pan'); A(138, 'plane', 'fs', 120, null, 'push');
   A(142, 'moi', 'fs', 10, 'body', 'pan'); A(152, 'moi', 'mcu', 0, null, 'static'); A(155, 'moi', 'ms', 0, 'body', 'push'); A(161, 'moi', 'ms', 10, 'body', 'push'); A(166, 'moi', 'mcu', -15, null, 'static');

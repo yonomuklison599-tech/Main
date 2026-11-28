@@ -64,7 +64,7 @@ function overlays(t) {
   if (t > at(155) && t < at(161)) { g.save(); g.translate(540, 300); pill2('CHAQUE BILLET COMPTE', 0, 0, 58, '#2fbf71', '#fff', pop(at(156), t)); g.restore(); }
   if (t > at(164) && t < at(173)) { if (t < at(164) + .25) { g.save(); g.fillStyle = `rgba(255,255,255,${1 - seg(t, at(164), at(164) + .25)})`; g.fillRect(0, 0, W, H); g.restore(); } polaroid(t, at(164) + .05); if (t > at(168)) { snowglobe(260, 900, 1.8 * pop(at(168), t)); cross2(260, 880, at(170), t); } }
   // la vie
-  [[182, 'SORTIES', '#7a5bd6'], [186, 'BON RESTO', '#e8333a'], [189, 'IMPRÉVU', '#3a8dff'], [192, "PLEIN D'ESSENCE", '#2fa04a']].forEach(([i, s, c], j, arr) => { const end = j + 1 < arr.length ? at(arr[j + 1][0]) : at(201); if (t > at(i) && t < end) { g.save(); g.translate(540, 300); g.rotate(j % 2 ? .04 : -.04); pill2(s, 0, 0, 70, c, '#fff', pop(at(i), t)); g.restore(); } });
+  [[182, 'SORTIES', '#7a5bd6'], [186, 'BON RESTO', '#e8333a'], [189, 'IMPRÉVU', '#3a8dff'], [192, "PLEIN D'ESSENCE", '#2fa04a']].forEach(([i, s, c], j, arr) => { const end = j + 1 < arr.length ? at(arr[j + 1][0]) : at(201) - .1; if (t > at(i) && t < end) { g.save(); g.translate(540, 300); g.rotate(j % 2 ? .04 : -.04); pill2(s, 0, 0, 70, c, '#fff', pop(at(i), t)); g.restore(); } });
   // final
   if (t > at(210) - .05 && t < at(214)) { const k = pop(at(210), t, .35); g.save(); g.translate(540, 470); g.scale(k, k); g.rotate(-.05); txt('JOYEUX', 0, -100, 150, '#ffffff', 'center', 900, 26); txt('NOËL !', 0, 70, 190, '#e8333a', 'center', 900, 28); txt('★', -380, -180, 80, '#ffd23f'); txt('★', 390, 150, 70, '#ffd23f'); g.restore(); }
   if (t > at(218)) { const q = project(cheque.getWorldPosition(V(0, 0, 0))); stamp('TOUJOURS REFUSÉ', q[0], q[1], at(218), t, -.2, '#e8333a', 70); }
