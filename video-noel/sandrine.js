@@ -173,6 +173,8 @@ function makeSandrine(xmas = false) { return makeChar2({ shirt: '#b3162a', pants
   const vneck = new THREE.Mesh(new THREE.ShapeGeometry((() => { const sh = new THREE.Shape(); sh.moveTo(-.26, 0); sh.lineTo(.26, 0); sh.lineTo(0, -.42); sh.closePath(); return sh; })()), S); vneck.position.set(0, 3.97, .565); root.add(vneck);
   for (const s of [-1, 1]) { const lap = box(.5, 1.95, .14, mat('#b3162a', { roughness: .8 }), .05); lap.position.set(s * .74, 3.0, .52); root.add(lap); const rev = box(.26, .9, .05, camelD, .03); rev.position.set(s * .52, 3.5, .6); rev.rotation.z = -s * .22; root.add(rev);
     const pk = box(.36, .06, .04, camelD); pk.position.set(s * .7, 2.45, .6); root.add(pk); }
+  { const st = new THREE.Shape(); for (let i = 0; i < 10; i++) { const r = i % 2 ? .07 : .17, an = Math.PI / 2 + i * Math.PI / 5; i ? st.lineTo(Math.cos(an) * r, Math.sin(an) * r) : st.moveTo(Math.cos(an) * r, Math.sin(an) * r); } st.closePath();
+    const star = new THREE.Mesh(new THREE.ShapeGeometry(st), mat('#ffffff', { roughness: .5 })); star.position.set(.74, 3.3, .596); root.add(star); }   // étoile blanche sur le torse gauche
   const blz = box(2.1, .5, 1.14, mat('#b3162a', { roughness: .8 }), .2); blz.position.set(0, 1.85, 0); root.add(blz);   // bas du blazer sur les hanches
   const belt = box(.94, .1, .05, mat('#3a2a1a')); belt.position.set(0, 2.08, .56); root.add(belt); const bk = box(.14, .1, .03, gold); bk.position.set(0, 2.08, .59); root.add(bk);
   for (const s of [0, 1]) { const cuff = box(.92, .16, .98, white, .05); cuff.position.set(0, .2, 0); hands[s].add(cuff); const ring = new THREE.Mesh(new THREE.TorusGeometry(.13, .03, 6, 16), gold); ring.rotation.x = Math.PI / 2; ring.position.set(s ? .25 : -.25, -.2, .3); hands[s].add(ring); }
