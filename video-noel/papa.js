@@ -180,10 +180,10 @@ function makePapa(withHat = true) { return makeChar2({ shirt: '#93acd6', pants: 
       c.beginPath(); c.moveTo(128, 42); c.lineTo(136, 30); c.lineTo(138, 44); c.fill(); c.restore(); }; [0, 172, 344].forEach(cow); });
   const logo = new THREE.Mesh(new THREE.PlaneGeometry(.78, .25), new THREE.MeshStandardMaterial({ map: cowsTex, transparent: true, roughness: .7 })); logo.position.set(.52, 3.48, .536); root.add(logo);
   // cheveux poivre et sel courts, front dégarni
-  const pepper = new THREE.MeshStandardMaterial({ roughness: .85, map: canvasTex(128, 128, (c) => { c.fillStyle = '#3e3b38'; c.fillRect(0, 0, 128, 128); for (let i = 0; i < 900; i++) { c.fillStyle = Math.random() > .6 ? '#a8a49e' : '#26231f'; c.fillRect(Math.random() * 128, Math.random() * 128, 1.5, 3); } }) });
+  const pepper = new THREE.MeshStandardMaterial({ roughness: .85, map: canvasTex(128, 128, (c) => { c.fillStyle = '#5e5a55'; c.fillRect(0, 0, 128, 128); for (let i = 0; i < 900; i++) { c.fillStyle = Math.random() > .5 ? '#b8b4ae' : '#3a3632'; c.fillRect(Math.random() * 128, Math.random() * 128, 1.5, 3); } }) });
   hairG.children.slice().forEach(h => hairG.remove(h));
   const top = box(1.5, .12, 1.1, pepper, .05); top.position.set(0, 1.4, -.18); hairG.add(top);
-  for (const s of [-1, 1]) { const sd = box(.07, .42, 1.15, pepper, .03); sd.position.set(s * .755, 1.0, -.1); hairG.add(sd); }
+  for (const s of [-1, 1]) { const sd = box(.035, .3, .9, pepper, .015); sd.position.set(s * .752, .98, -.2); hairG.add(sd); }
   const bk = box(1.5, .6, .08, pepper, .03); bk.position.set(0, 1.0, -.72); hairG.add(bk);
   // bonnet de Père Noël (porté de travers, pompon qui pend)
   if (withHat) { const hat = new THREE.Group(); hat.position.set(0, 1.42, -.05); hat.rotation.z = .05; head.add(hat);
