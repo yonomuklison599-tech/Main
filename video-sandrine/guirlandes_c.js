@@ -1,0 +1,38 @@
+// ---------------------------------------------------------------- habillage 2D
+function card(x, y, w_, h_, r, fill, stroke = '#1c1c22', lw = 6) { g.beginPath(); g.roundRect(x - w_ / 2, y - h_ / 2, w_, h_, r); g.fillStyle = fill; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowOffsetY = 8; g.shadowBlur = 10; g.fill(); g.shadowColor = 'transparent'; if (lw) { g.lineWidth = lw; g.strokeStyle = stroke; g.stroke(); } }
+function txt(s, x, y, size, col, align = 'center', weight = 900, stroke = 0) { g.font = `${weight} ${size}px 'Inter Display'`; g.textAlign = align; g.textBaseline = 'middle'; if (stroke) { g.lineJoin = 'round'; g.lineWidth = stroke; g.strokeStyle = '#1c1c22'; g.strokeText(s, x, y); } g.fillStyle = col; g.fillText(s, x, y); }
+function check2(x, y, t0, t, col = '#2fbf71') { const k = easeBack(seg(t, t0, t0 + .25)); if (k <= 0) return; g.save(); g.translate(x, y); g.scale(k, k); g.beginPath(); g.arc(0, 0, 50, 0, 7); g.fillStyle = col; g.fill(); g.lineWidth = 7; g.strokeStyle = '#fff'; g.stroke(); g.lineWidth = 14; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-22, 2); g.lineTo(-5, 19); g.lineTo(24, -17); g.stroke(); g.restore(); }
+function crossS(x, y, t0, t) { const k = easeBack(seg(t, t0, t0 + .25)); if (k <= 0) return; g.save(); g.translate(x, y); g.scale(k, k); g.beginPath(); g.arc(0, 0, 50, 0, 7); g.fillStyle = '#e8333a'; g.fill(); g.lineWidth = 7; g.strokeStyle = '#fff'; g.stroke(); g.lineWidth = 14; g.lineCap = 'round'; g.beginPath(); g.moveTo(-20, -20); g.lineTo(20, 20); g.moveTo(20, -20); g.lineTo(-20, 20); g.stroke(); g.restore(); }
+function stamp(s, x, y, t0, t, rot = -.18, col = '#e8333a', size = 96) { const k = seg(t, t0, t0 + .18); if (k <= 0) return; const sc = lerp(2.2, 1, easeOut(k)); g.save(); g.translate(x, y); g.rotate(rot); g.scale(sc, sc); g.globalAlpha = k; g.font = `900 ${size}px 'Inter Display'`; const tw = g.measureText(s).width + 60;
+  g.lineWidth = 12; g.strokeStyle = col; g.strokeRect(-tw / 2, -size * .75, tw, size * 1.5); g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 0, 6); g.restore(); }
+function pop(t0, t, dur = .25) { return easeBack(seg(t, t0, t0 + dur)); }
+function onoma(s, x, y, t0, t, col = '#ffd23f', size = 170, rot = -.12, dur = 1.2) { if (t < t0 || t > t0 + dur) return; const k = pop(t0, t, .18); g.save(); g.translate(x, y); g.rotate(rot + Math.sin((t - t0) * 30) * .02); g.scale(k, k); g.globalAlpha = 1 - seg(t, t0 + dur - .2, t0 + dur); txt(s, 0, 0, size, col, 'center', 900, size * .16); g.restore(); }
+function notes(t, x, y, t0, t1) { if (t < t0 || t > t1) return; for (let i = 0; i < 6; i++) { const ph = ((t - t0) * .8 + i / 6) % 1; g.save(); g.globalAlpha = Math.sin(ph * Math.PI); txt(i % 2 ? '♪' : '♫', x + Math.sin(ph * 6 + i) * 60 + (i - 3) * 30, y - ph * 260, 70, ['#ffd23f', '#ff6fa8', '#7ad8ff'][i % 3], 'center', 800, 10); g.restore(); } }
+function scoreBox(t, t0) { const k = pop(t0, t, .35); if (k <= 0) return; g.save(); g.translate(540, 470); g.scale(k, k); g.rotate(-.03); card(0, 0, 860, 380, 34, '#ffffff'); txt('SCORE FINAL', 0, -130, 52, '#1c1c22');
+  g.fillStyle = '#b3162a'; g.beginPath(); g.roundRect(-400, -80, 380, 240, 24); g.fill(); g.fillStyle = '#3a3a44'; g.beginPath(); g.roundRect(20, -80, 380, 240, 24); g.fill();
+  txt('SANDRINE', -210, -35, 46, '#fff'); txt('FARID', 210, -35, 46, '#fff'); txt(String(Math.min(14, Math.floor(seg(t, t0 + .2, t0 + 1.2) * 14))), -210, 80, 130, '#ffd23f'); txt('0', 210, 80, 130, '#aaa'); g.restore(); }
+function treeCounter(t, n, x = 540, y = 300) { g.save(); g.translate(x, y); card(0, 0, 420, 120, 30, '#1f6b3a', '#fff', 6); txt('SAPINS : ' + n, 0, 4, 62, '#fff'); g.restore(); }
+function overlays(t) {
+  const at = i => w(i);
+  if (t > at(0) + .2 && t < at(8)) { g.save(); g.translate(540, 300); g.rotate(-.04); pill2('SANDRINE', 0, 0, 88, '#b3162a', '#fff', pop(at(0) + .2, t)); g.restore(); g.save(); g.translate(540, 410); g.rotate(.03); pill2('REINE DE NOËL ★', 0, 0, 46, '#ffd23f', '#1c1c22', pop(at(3), t)); g.restore(); }
+  if (t > at(8) && t < at(20)) { const k = pop(at(9), t); g.save(); g.translate(540, 330); g.scale(k, k); card(0, 0, 640, 200, 30, '#ffffff'); txt('1ER DÉCEMBRE', 0, -40, 64, '#b3162a'); txt('06:00', 0, 45, 80, '#1c1c22'); g.restore(); }
+  if (t > at(20) && t < at(27)) treeCounter(t, nTrees(t));
+  if (t > at(27) && t < at(35)) { notes(t, 620, 760, at(27), at(35)); g.save(); g.translate(540, 300); g.rotate(-.04); pill2('♪ HO HO HO ♪', 0, 0, 64, '#c8102a', '#fff', pop(at(29), t)); g.restore(); }
+  [[38, 'PARTOUT !', 360, -.1], [39, 'PARTOUT !!', 640, .08], [40, 'PARTOUT !!!', 900, -.05]].forEach(([i, s, y, r]) => onoma(s, 540, y, at(i), t, '#ffd23f', 110, r, at(41) - at(i)));
+  if (t > at(48) && t < at(56)) { g.save(); g.translate(540, 300); g.rotate(-.04); pill2('06:01 !', 0, 0, 90, '#ffd23f', '#1c1c22', pop(at(49), t)); g.restore(); }
+  if (t > at(56) && t < at(69)) { if (t > at(65)) { treeCounter(t, 13); onoma('?!', 800, 300, at(66), t, '#ff6a3a', 130, .12, 3); } else { g.save(); g.translate(540, 300); pill2('LA NUIT…', 0, 0, 64, '#1a2a5a', '#fff', pop(at(56), t)); g.restore(); } }
+  if (t > at(74) && t < at(78)) stamp('MENTEUR', 540, 360, at(74), t, -.12, '#e8333a', 90);
+  if (t > at(81) && t < at(85)) onoma('+2', 540, 360, at(82), t, '#2fbf71', 200, -.08, 2.5);
+  if (t > at(85) && t < at(102)) { const night = Math.floor((t - at(85)) / 1.2) % 2 === 0; g.save(); g.translate(540, 300); pill2(night ? 'NUIT : − 1' : 'MATIN : + 2', 0, 0, 62, night ? '#1a2a5a' : '#ffd23f', night ? '#fff' : '#1c1c22'); g.restore(); treeCounter(t, nTrees(t), 540, 430); }
+  if (t > at(107) && t < at(113)) stamp('CAMION EMS', 540, 330, at(108), t, -.1, '#d0101b', 80);
+  if (t > at(126) && t < at(128)) { g.save(); g.translate(540, 300); pill2('WC', 0, 0, 90, '#2a64d8', '#fff', pop(at(126), t)); g.restore(); }
+  if (t > at(134) && t < at(147)) { if (t > at(141)) { g.save(); g.translate(540, 300); pill2('VUE DE L’ESPACE', 0, 0, 60, '#0a0e2a', '#7ad8ff', pop(at(141), t)); g.restore(); } }
+  if (t > at(147) && t < at(152)) { for (let i = 0; i < 4; i++) { const tt = at(147) + .3 + i * .5; if (t > tt && t < tt + .12) { g.save(); g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(0, 0, W, H); g.restore(); } } onoma('CLIC CLIC', 540, 330, at(148), t, '#ffffff', 90, -.06, 3); }
+  if (t > at(152) && t < at(157)) { g.save(); g.translate(540, 330); g.rotate(-.04); pill2('DEMI-TOUR ↺', 0, 0, 70, '#e8333a', '#fff', pop(at(155), t)); g.restore(); }
+  if (t > at(157) && t < at(169)) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .12 + .08 * Math.sin(t * 25); g.fillStyle = `hsl(${(t * 470) % 360},90%,55%)`; g.fillRect(0, 0, W, H); g.restore(); onoma('ÇA SUFFIT !', 540, 360, at(157), t, '#ff3a3a', 150, -.08, 3); if (t > at(167)) onoma('ÇA CLIGNOTE !', 540, 560, at(167), t, '#ffd23f', 110, .06, 2.5); }
+  if (t > at(176) && t < at(182)) { g.save(); g.translate(540, 300); g.rotate(-.04); pill2('DIRECTION LE CHIQUITO', 0, 0, 56, '#ff3fa0', '#fff', pop(at(176), t)); g.restore(); }
+  if (t > at(182) && t < at(196)) { g.save(); g.translate(540, 300); g.rotate(-.04); pill2('ÉLISABETH ♥ FARID', 0, 0, 62, '#e8c46a', '#1c1c22', pop(at(183), t)); g.restore(); }
+  if (t > at(196) && t < at(204)) onoma('?!', 820, 330, at(197), t, '#ff6a3a', 170, .12, 4);
+  if (t > at(204) && t < at(213)) { const k = pop(at(206), t); const m = Math.min(10, (t - at(206)) * 2.4); g.save(); g.translate(540, 320); g.scale(k, k); card(0, 0, 420, 150, 30, '#1c1c22', '#ffd23f', 6); txt('FIGÉ', 0, -32, 40, '#ffd23f'); txt(`${String(Math.floor(m)).padStart(2, '0')}:${String(Math.floor((m % 1) * 60)).padStart(2, '0')}`, 0, 30, 70, '#fff'); g.restore(); }
+  if (t > at(216)) scoreBox(t, at(217));
+}
