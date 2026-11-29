@@ -24,7 +24,7 @@ function overlays(t) {
   if (t > at(10) && t < at(12)) { g.save(); g.translate(540, 300); pill2('1 200 PAGES', 0, 0, 74, '#7a3a1a', '#fff', pop(at(10) + 2.5, t)); g.restore(); }
   if (t > at(12) && t < at(13)) stamp('0 RECETTE', 540, 360, at(12) + .2, t, -.12, '#e8333a', 80);
   if (t > at(16) && t < at(19)) { if (t > at(17)) stamp('S’IL S’AGIT', 540, 360, at(17) + .2, t, -.1, '#1c3a8a', 74); }
-  if (t > at(19) && t < at(24)) { const k = pop(at(19) + .6, t, .35); g.save(); g.translate(540, 460); g.rotate(-.04); g.scale(k, k); card(0, 0, 760, 400, 30, '#fff8e8', '#1c1c22', 8); g.setLineDash([14, 10]); g.lineWidth = 4; g.strokeStyle = '#b3122a'; g.strokeRect(-350, -170, 700, 340); g.setLineDash([]);
+  if (t > at(19) && t < at(23)) { const k = pop(at(19) + .6, t, .35); g.save(); g.translate(540, 460); g.rotate(-.04); g.scale(k, k); card(0, 0, 760, 400, 30, '#fff8e8', '#1c1c22', 8); g.setLineDash([14, 10]); g.lineWidth = 4; g.strokeStyle = '#b3122a'; g.strokeRect(-350, -170, 700, 340); g.setLineDash([]);
       txt('BON POUR', 0, -110, 54, '#b3122a'); txt('UNE TOURNÉE', 0, -30, 96, '#1c1c22'); txt('au Chiquito', 0, 45, 44, '#6a3a1a', 'center', 800); if (t > at(21)) { g.save(); g.rotate(-.12); txt('valable le 30 février', 0, 125, 52, '#e8333a', 'center', 900); g.restore(); } g.restore(); }
   if (t > at(22) && t < at(23)) onoma('30 FÉVRIER ?!', 540, 850, at(22), t, '#ff3a3a', 110, .05, 2);
   if (t > at(23) && t < at(25)) { stamp('PIÉGÉ', 540, 330, at(23), t, -.15, '#e8333a', 110); }

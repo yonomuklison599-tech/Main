@@ -45,25 +45,23 @@ def bip(t0, g_=-10):
 
 
 def env(a, b, f=.4):
-    i0, i1 = int(a * SR), int(b * SR); fi = int(f * SR); m = np.ones(N); m[i0:i1] = 0
-    m[max(0, i0 - fi):i0] = np.linspace(1, 0, min(fi, i0)); m[i1:i1 + fi] = np.linspace(0, 1, min(fi, N - i1)); return m
-music *= env(w(227), w(263)) * env(w(316) - .1, w(349))
+    i0, i1 = int(a * SR), int(b * SR); fi = int(f * SR); mm = np.ones(N); mm[i0:i1] = 0
+    mm[max(0, i0 - fi):i0] = np.linspace(1, 0, min(fi, i0)); mm[i1:i1 + fi] = np.linspace(0, 1, min(fi, N - i1)); return mm
+import json as _j
+META = _j.load(open('lines_meta.json')); LSn = META['LS']; O2N = {o: k for k, o in enumerate(META['N2O']) if o >= 0}
+lnN = lambda k: w(LSn[k]); ln = lambda k: lnN(O2N[k])
 def loop(n, t0, t1, g, fade=.4):
     x = load(n); L = int((t1 - t0) * SR); y = np.tile(x, int(np.ceil(L / len(x))) + 1)[:L].copy(); f = int(fade * SR); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f); put(sfx, y, t0, db(g))
-fx('sonnette', .1, -10); fx('page', w(27) + .3, -10); fx('impact', w(40), -16, 1.4, .3)
-for k in range(5): fx('ouaf', w(52) + .3 + k * 1.6, -10, 1 + (k % 2) * .08, 1.2)
-fx('impact', w(68), -18, 1.5, .3); fx('ding', w(83), -12, 1.3); fx('rires', w(94), -10); fx('buzzer', w(99) + .2, -20, 1.4, .3)
-fx('whoosh2', w(109) - .12, -14, 1.1, .5); loop('diner', w(109), w(227), -20)
-fx('ding', w(125) + .3, -14, .9); fx('pop', w(148), -6, .8); fx('pop', w(156), -10, 1.2)
-fx('impact', w(192), -10, 1.2, .4); fx('rires', w(194), -14, 1.1, 2); fx('whoosh', w(213), -12, 1.2, .6); fx('buzzer', w(225), -16, 1.3, .3)
-fx('page', w(227) + .2, -8); fx('impact', w(237), -14, .8, .5); loop('stylo', w(243), w(254), -12); fx('buzzer', w(255), -12, 1, .6)
-fx('cloches', w(263), -12)
-for k in range(8): fx('ouaf', w(284) + k * .7, -12, 1 + (k % 3) * .06, .8)
-fx('miaou', w(287) + .1, -8); loop('clap', w(294), w(314), -12); fx('jingle', w(301), -10)
-fx('bam', w(316) + .3, -2); fx('impact', w(316) + .32, -6, .8, .6); fx('assiette', w(316) + .4, -12)
-fx('livres', w(326) + .4, -4); fx('livres', w(326) + 4.0, -8, .95); fx('impact', w(336) + .5, -10, .7, .8)
-fx('miaou', w(349) - .9, -4); fx('rires', w(349), -6); fx('applause', w(351), -12, 1, 2); fx('cloches', w(352), -8)
-for i in [8, 22, 27, 52, 64, 72, 94, 99, 119, 130, 149, 164, 183, 203, 218, 227, 237, 249, 254, 263, 284, 314, 337, 341, 351]: fx('whoosh2', w(i) - .12, -19, 1.15, .4)
+music *= env(ln(25), ln(30))
+loop('diner', 0, ln(45) + 3, -22)
+fx('livres', .2, -18, 1.3, 1.5); fx('page', ln(1) + .3, -10); fx('impact', ln(3) + 1, -16, 1.4, .3)
+fx('ding', lnN(5), -14, .8); fx('jingle', ln(4), -8); fx('pop', ln(4) + .3, -10); fx('pop', ln(4) + .6, -10, 1.1)
+fx('cloches', ln(6), -14); fx('ding', ln(8) + .5, -12, 1.3); fx('page', ln(10), -10); fx('buzzer', ln(12) + .2, -18, 1.3, .3)
+fx('ding', lnN(17), -16, .8); fx('pop', ln(19), -10); fx('success', ln(20), -16, 1, .8); fx('buzzer', ln(21) + 1.2, -12, 1, .5); fx('impact', ln(22), -10, 1.2, .4); fx('rires', ln(23), -10)
+fx('ding', lnN(28) + .2, -16, .9); fx('ding2', ln(25) - .2, -14, 1.4); fx('impact', ln(28), -12, .8, .6); fx('rires', ln(30) + 1.5, -14, 1.1, 2)
+fx('pop', ln(32) + .8, -10); fx('miaou', ln(35) - .3, -10); fx('rires', ln(36), -6); fx('clap', ln(39), -14, 1, 1.2)
+fx('ding', lnN(44), -16, .8); fx('ding', lnN(46), -14, .7); fx('shutter', ln(41) + 1, -8); fx('shutter', ln(41) + 1.4, -10); fx('impact', ln(44), -12, 1.2, .4); fx('cloches', ln(45) + 2, -8)
+for kN in range(len(LSn)): fx('whoosh2', lnN(kN) - .12, -21, 1.15, .35)
 mix = voice + music * duck * db(-18) + sfx * db(-7)
 mix = np.tanh(mix * 1.1) / np.tanh(1.1); mix = mix[:int(DUR * SR)]; mix[-int(.4 * SR):] *= np.linspace(1, 0, int(.4 * SR))
 with wave.open('tmp_mix.wav', 'wb') as f:
