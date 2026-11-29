@@ -738,12 +738,13 @@ function update(t) {
   // chambre : réveil + flash de la fenêtre
   drawClock(t < w(48) ? '06:00' : t < w(56) ? '06:01' : '23:47'); winFlash.intensity = S(157, 169) ? 18 + 12 * Math.sin(t * 25) : 0; winFlash.color.setHSL((t * 1.3) % 1, .9, .6); blink(wcGarl, t, 3);
   if (beacon) { beacon.scale.setScalar(1 + .6 * Math.abs(Math.sin(t * 9))); beacon.material.color.setHSL((t * .9) % 1, 1, .7); }
+  const NIGHT = S(27, 35) || S(41, 56) || nightSal || S(102, 113) || S(134, 141) || S(147, 182); hemi.intensity = NIGHT ? .3 : 1.35; sun.intensity = NIGHT ? .2 : 2.7;
   // A. intro : Sandrine, cartons à 6 h
   if (t < w(20)) { const R_ = SAL; place2(sandrine, R_.x + .3, 0, R_.z + 2.2, -.15); const carrying = t > w(16); pose4(sandrine, carrying ? 'carryBox' : t < w(8) ? 'cheer' : 'present', t); sandBox.visible = carrying; setFace2(sandrine, t < w(8) ? 'laugh' : 'happy', false, t); }
   // B. 14 sapins, guirlandes, Père Noël sur le toit, boules
   if (S(20, 41)) { const R_ = SAL; if (!S(27, 35)) { place2(sandrine, R_.x, 0, R_.z + 1.5, 0); pose4(sandrine, t < w(27) ? 'present' : 'cheer', t); setFace2(sandrine, 'laugh', false, t); } }
   // C/D. la chambre à 6 h
-  if (S(41, 56)) { const C_ = CHB; place2(faridNu, C_.x + 1.0, .62, C_.z - 4.3, 0); pose4(faridNu, 'lieUp', t); setFace2(faridNu, t < w(48) ? 'grumpy' : 'sleep', t < we(47) && t > w(41), t);
+  if (S(41, 56)) { const C_ = CHB; place2(faridNu, C_.x + 1.0, .62, C_.z - 4.3, 0); pose4(faridNu, t < w(48) ? 'sitUpRage' : 'lieUp', t); if (t < w(48)) { faridNu.position.y = .85; faridNu.position.z = C_.z - 4.2; } setFace2(faridNu, t < w(48) ? 'grumpy' : 'sleep', t < we(47) && t > w(41), t);
     if (t >= w(48)) { place2(sandrine, C_.x - 2.6, 0, C_.z + 1.4, .9); pose4(sandrine, 'cheer', t); setFace2(sandrine, 'laugh', false, t); } }
   // E. le soir même… un sapin a disparu (nuit, salon)
   if (S(56, 69)) { const R_ = SAL; if (t < w(65)) { place2(faridNu, R_.x - 4 + seg(t, w(56), w(65)) * 8, 0, R_.z + 1.6, Math.PI / 2); pose4(faridNu, 'tiptoe', t); carryTree.visible = true; setFace2(faridNu, 'smug', false, t); }
@@ -768,7 +769,7 @@ function update(t) {
   // L. « ÇA SUFFIT ! » dans le lit, la fenêtre clignote
   if (S(157, 169)) { const C_ = CHB; place2(faridNu, C_.x + 1.0, .62, C_.z - 4.3, 0); pose4(faridNu, 'sitUpRage', t); faridNu.position.y = .85; faridNu.position.z = C_.z - 4.2; setFace2(faridNu, t < w(163) ? 'grumpy' : 'sleep', t < we(168), t); }
   // M. l'oreiller sous le bras, direction le Chiquito
-  if (S(169, 182)) { if (t < w(176)) { const H_ = HOUSE; const k = seg(t, w(169), w(176)); place2(faridNu, H_.x + 1.2, 0, H_.z - 2.5 + k * 8, 0); pose4(faridNu, 'pillow', t); faridPillow.visible = true; setFace2(faridNu, 'grumpy', false, t); }
+  if (S(169, 182)) { if (t < w(176)) { const H_ = HOUSE; const k = seg(t, w(169), w(176)); place2(faridNu, H_.x + 1.2, 0, H_.z - 2.5 + k * 8, 0); faridNu.rotation.y = 0; pose4(faridNu, 'pillow', t); faridPillow.visible = true; setFace2(faridNu, 'grumpy', false, t); }
     else { const U_ = RUE; const k = seg(t, w(176), w(182)); place2(faridNu, U_.x - 5 + k * 8, 0, U_.z - 2.5, Math.PI / 2); pose4(faridNu, 'pillow', t); faridPillow.visible = true; setFace2(faridNu, 'grumpy', false, t); } }
   // N–Q. le Chiquito décoré
   if (t >= w(182) && t < w(216)) { const B_ = BAR; barDeco.visible = true; elisaHat.visible = true; place2(patron, B_.x - 2.8, 0, B_.z - 3.4, .15); pose4(patron, t < w(196) ? 'present' : 'idle', t); setFace2(patron, 'happy', false, t); patronBeer.visible = false;
@@ -790,17 +791,17 @@ function buildShots() {
   const R_ = SAL, C_ = CHB, W_ = WC, H_ = HOUSE, B_ = BAR, U_ = RUE, SP = SPACE;
   A(-1, 'sandrine', 'ms', 10, 'body', 'push'); A(4, 'sandrine', 'mcu', -10, null, 'static'); A(8, `@${R_.x},2,${R_.z}`, 'fs', 0, null, 'push'); A(16, 'sandrine', 'ms', 20, 'body', 'push');
   A(20, `@${R_.x},2.6,${R_.z - 3}`, 'ws', 0, null, 'pan'); A(22, `@${R_.x},4.8,${R_.z - 4}`, 'fs', 0, null, 'push'); A(27, `@${H_.x + 2.4},9,${H_.z - 6.6}`, 'ms', 0, null, 'push'); A(35, `@${R_.x},4.2,${R_.z - 2}`, 'ms', 15, null, 'pan');
-  A(41, `@${C_.x + 1.0},1.6,${C_.z - 3.2}`, 'ms', 20, null, 'static'); A(44, `@${C_.x + 3.1},1.21,${C_.z - 4.87}`, 'macro', 0, null, 'push'); A(48, 'sandrine', 'ms', 0, 'body', 'push'); A(52, `@${C_.x + 3.1},1.21,${C_.z - 4.87}`, 'macro', 0, null, 'static'); A(54, 'sandrine', 'mcu', 0, null, 'push');
+  A(41, `@${C_.x + 1.0},2.6,${C_.z - 3.6}`, 'ms', 0, null, 'push'); A(44, `@${C_.x + 3.1},1.21,${C_.z - 4.87}`, 'macro', 0, null, 'push'); A(48, 'sandrine', 'ms', 0, 'body', 'push'); A(52, `@${C_.x + 3.1},1.21,${C_.z - 4.87}`, 'macro', 0, null, 'static'); A(54, 'sandrine', 'mcu', 0, null, 'push');
   A(56, `@${R_.x},2.4,${R_.z + 1}`, 'fs', 0, null, 'pan'); A(65, 'sandrine', 'mcu', 0, null, 'push'); A(69, 'farid', 'mcu', 0, null, 'push'); A(73, 'farid', 'cu', 10, null, 'static'); A(78, 'sandrine', 'ms', 0, 'body', 'push'); A(81, `@${R_.x},2.2,${R_.z - 1}`, 'fs', 0, null, 'push');
-  A(85, `@${R_.x},2.2,${R_.z + 1}`, 'fs', 0, null, 'static'); A(96, `@${R_.x},2.6,${R_.z - 2}`, 'fs', 0, null, 'pan'); A(102, `@${H_.x + 5.4},1.8,${H_.z + 2.7},-0.64`, 'fs', 0, null, 'push'); A(107, `@${H_.x + 5.6},1.8,${H_.z + 2.7},-0.9`, 'ms', 0, null, 'static');
+  A(85, `@${R_.x},2.2,${R_.z + 1}`, 'fs', 0, null, 'static'); A(96, `@${R_.x},2.6,${R_.z - 2}`, 'fs', 0, null, 'pan'); A(102, `@${H_.x + 6.5},1.9,${H_.z + 3.5},0.6`, 'fs', 0, null, 'push'); A(107, `@${H_.x + 5.6},1.8,${H_.z + 2.7},-0.9`, 'ms', 0, null, 'static');
   A(113, 'farid', 'mcu', 0, null, 'push'); A(117, 'farid', 'cu', 0, null, 'push'); A(121, `@${R_.x},3.2,${R_.z - 2.5}`, 'ws', 0, null, 'pan'); A(126, `@${W_.x},2.4,${W_.z - 2}`, 'fs', 0, null, 'push'); A(128, 'sandrine', 'mcu', -20, null, 'push');
   A(134, `@${H_.x},5,${H_.z - 4}`, 'ws', 0, null, 'push'); A(141, `@${SP.x},${SP.y + 14},${SP.z + 37.4}`, 'vast', 0, null, 'push'); A(144, `@${SP.x},${SP.y},${SP.z}`, 'vast', 0, null, 'push', .3);
   A(147, 'voisin', 'mcu', 0, null, 'push'); A(149, `@${H_.x},3,${H_.z + 3}`, 'fs', 0, null, 'static'); A(152, `@${H_.x},13,${H_.z - 8}`, 'ws', 0, null, 'static');
   A(157, 'farid', 'mcu', 0, null, 'push'); A(161, 'farid', 'cu', 0, null, 'push'); A(163, 'farid', 'cu', 0, null, 'push');
-  A(169, 'farid', 'fs', 40, 'body', 'pan'); A(176, `@${U_.x},3.2,${U_.z - 4}`, 'fs', 0, null, 'push');
-  A(182, `@${B_.x},2.6,${B_.z - 2}`, 'fs', 0, null, 'push'); A(186, 'patron', 'mcu', 0, null, 'push'); A(190, `@${B_.x - 3.6},${COUNTER_Y + .9},${B_.z - 2.6}`, 'ms', 0, null, 'push');
+  A(169, 'farid', 'fs', 0, 'body', 'static'); A(176, `@${U_.x},3.2,${U_.z - 4}`, 'fs', 0, null, 'push');
+  A(182, 'patron', 'ms', 0, 'body', 'push'); A(186, 'patron', 'mcu', 0, null, 'push'); A(190, `@${B_.x - 3.6},${COUNTER_Y + .9},${B_.z - 2.6}`, 'ms', 0, null, 'push');
   A(196, 'farid', 'mcu', 0, null, 'push'); A(200, `@${B_.x - 4.3},${COUNTER_Y + .9},${B_.z - 2.4}`, 'mcu', 0, null, 'static'); A(204, 'farid', 'mcu', 0, null, 'static'); A(209, 'farid', 'cu', 0, null, 'push'); A(213, 'farid', 'mcu', 0, null, 'push');
-  A(216, `@${R_.x},2.6,${R_.z - 2}`, 'ws', 0, null, 'push'); A(221, 'sandrine', 'mcu', 0, null, 'push'); A(223, 'sandrine', 'ms', 0, 'body', 'push');
+  A(216, 'sandrine', 'fs', 0, 'body', 'push'); A(223, 'sandrine', 'fs', 0, 'body', 'push');
   S.sort((a, b) => a.t - b.t); S[0].t = 0; return S;
 }
 const sizeOf = ch => Math.max(.06, ch.scale.x * ch.userData.root.scale.y / .5);
@@ -820,7 +821,7 @@ function cameraAt(t) {
   const toCam = cam.clone().sub(look), L = toCam.length(); RAY.set(look, toCam.normalize()); RAY.far = L;
   const hit = RAY.intersectObjects(BLOCKERS, false)[0]; if (hit && hit.distance > .5) cam = look.clone().addScaledVector(toCam, Math.max(1.0, hit.distance - .3));
   const sub = sp.ch, seg3 = look.clone().sub(cam), sl = seg3.length(); seg3.normalize();
-  for (const c of ALL2) { if (!c.visible || c === sub) continue; const ctr = c.userData.torso.getWorldPosition(V(0, 0, 0)), hp = c.userData.hd.getWorldPosition(V(0, 0, 0));
+  if (sub) for (const c of ALL2) { if (!c.visible || c === sub) continue; const ctr = c.userData.torso.getWorldPosition(V(0, 0, 0)), hp = c.userData.hd.getWorldPosition(V(0, 0, 0));
     for (const q of [ctr, hp]) { const rel = q.clone().sub(cam), along = rel.dot(seg3); if (along < .2 || along > sl - .8) continue; if (rel.addScaledVector(seg3, -along).length() < 1.3) { c.visible = false; break; } } }
   if (SHAKE > 0) { cam.x += Math.sin(t * 90) * .12 * SHAKE; cam.y += Math.cos(t * 77) * .1 * SHAKE; }
   return { p: cam, c: look, f: fov };
@@ -845,7 +846,7 @@ function stamp(s, x, y, t0, t, rot = -.18, col = '#e8333a', size = 96) { const k
 function pop(t0, t, dur = .25) { return easeBack(seg(t, t0, t0 + dur)); }
 function onoma(s, x, y, t0, t, col = '#ffd23f', size = 170, rot = -.12, dur = 1.2) { if (t < t0 || t > t0 + dur) return; const k = pop(t0, t, .18); g.save(); g.translate(x, y); g.rotate(rot + Math.sin((t - t0) * 30) * .02); g.scale(k, k); g.globalAlpha = 1 - seg(t, t0 + dur - .2, t0 + dur); txt(s, 0, 0, size, col, 'center', 900, size * .16); g.restore(); }
 function notes(t, x, y, t0, t1) { if (t < t0 || t > t1) return; for (let i = 0; i < 6; i++) { const ph = ((t - t0) * .8 + i / 6) % 1; g.save(); g.globalAlpha = Math.sin(ph * Math.PI); txt(i % 2 ? '♪' : '♫', x + Math.sin(ph * 6 + i) * 60 + (i - 3) * 30, y - ph * 260, 70, ['#ffd23f', '#ff6fa8', '#7ad8ff'][i % 3], 'center', 800, 10); g.restore(); } }
-function scoreBox(t, t0) { const k = pop(t0, t, .35); if (k <= 0) return; g.save(); g.translate(540, 470); g.scale(k, k); g.rotate(-.03); card(0, 0, 860, 380, 34, '#ffffff'); txt('SCORE FINAL', 0, -130, 52, '#1c1c22');
+function scoreBox(t, t0) { const k = pop(t0, t, .35); if (k <= 0) return; g.save(); g.translate(540, 360); g.scale(k * .85, k * .85); g.rotate(-.03); card(0, 0, 860, 380, 34, '#ffffff'); txt('SCORE FINAL', 0, -130, 52, '#1c1c22');
   g.fillStyle = '#b3162a'; g.beginPath(); g.roundRect(-400, -80, 380, 240, 24); g.fill(); g.fillStyle = '#3a3a44'; g.beginPath(); g.roundRect(20, -80, 380, 240, 24); g.fill();
   txt('SANDRINE', -210, -35, 46, '#fff'); txt('FARID', 210, -35, 46, '#fff'); txt(String(Math.min(14, Math.floor(seg(t, t0 + .2, t0 + 1.2) * 14))), -210, 80, 130, '#ffd23f'); txt('0', 210, 80, 130, '#aaa'); g.restore(); }
 function treeCounter(t, n, x = 540, y = 300) { g.save(); g.translate(x, y); card(0, 0, 420, 120, 30, '#1f6b3a', '#fff', 6); txt('SAPINS : ' + n, 0, 4, 62, '#fff'); g.restore(); }
