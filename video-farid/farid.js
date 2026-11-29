@@ -14,7 +14,7 @@ const collBonnet = COLL[1]; { const hat = new THREE.Group(); hat.position.set(0,
 // pulls de Noël moches (chantier, gag)
 const uglyTex = canvasTex(256, 256, (c) => { c.fillStyle = '#b3122a'; c.fillRect(0, 0, 256, 256); c.fillStyle = '#fff'; for (let y = 20; y < 256; y += 60) for (let x = 0; x < 256; x += 32) { c.save(); c.translate(x + (y % 120 ? 16 : 0), y); c.rotate(.785); c.fillRect(-6, -6, 12, 12); c.restore(); } c.fillStyle = '#1f6b3a'; c.fillRect(0, 110, 256, 36); c.fillStyle = '#ffd23f'; for (let x = 10; x < 256; x += 40) { c.beginPath(); c.arc(x, 128, 8, 0, 7); c.fill(); } });
 const PULLS = COLL.map((ch) => { const p = box(2.08, 1.98, 1.12, new THREE.MeshStandardMaterial({ map: uglyTex, roughness: .9 }), .24); p.position.y = 3; ch.userData.root.add(p); p.visible = false; return p; });
-const patron = makeChar2({ shirt: '#2a2a2e', pants: '#1a1a20', hair: '#1a1410', hairStyle: 'short', iris: '#3a2a1a', skin: '#b87a52', fh: '#2a1a12', extras: (root) => { const ap = box(1.9, 2.6, .1, mat('#7a1a1a', { roughness: .8 }), .04); ap.position.set(0, 2.5, .56); root.add(ap); const tw = box(.5, .9, .06, mat('#f4f1ea')); tw.position.set(1.08, 2.6, .3); root.add(tw); } });
+const patron = makeChar2({ shirt: '#1e1e24', pants: '#1a1a20', hair: '#e8c46a', hairStyle: 'bun', iris: '#3a7ab8', lashes: true, skin: '#f2cdb0', extras: (root) => { /* Élisabeth, la patronne */ const ap = box(1.9, 2.6, .1, mat('#7a1a1a', { roughness: .8 }), .04); ap.position.set(0, 2.5, .56); root.add(ap); const tw = box(.5, .9, .06, mat('#f4f1ea')); tw.position.set(1.08, 2.6, .3); root.add(tw); } });
 const COP = [['#3a6ad6', '#2a2a3a', '#2a2a2a', 'short', '#c8906a'], ['#e8c02a', '#3a3a4a', '#4a3a2a', 'bald', '#e0b090'], ['#2fa04a', '#2a2a3a', '#151515', 'curly', '#9a6440']].map(([sh, pa, ha, hs, sk]) => makeChar2({ shirt: sh, pants: pa, hair: ha, hairStyle: hs, skin: sk, iris: '#3a2a1a' }));
 const inconnu = makeChar2({ shirt: '#6a6a72', pants: '#2a2a30', hair: '#8a8a8a', hairStyle: 'short', iris: '#3a2a1a', skin: '#e8c0a0', scale: .95 });
 ALL2.forEach(c => { c.userData.badge.visible = false; });
@@ -36,7 +36,7 @@ function pose3(ch, kind, t, k = 0) {
     case 'drink': { const up = clamp(k); arms[1].rotation.set(lerp(-.9, -2.0, up), lerp(0, .5, up), lerp(-.1, .55, up)); elbows[1].rotation.x = lerp(-1.4, -1.9, up); head.rotation.x = lerp(.05, -.25, up); break; }
     case 'cheersUp': arms[1].rotation.set(-2.5 + Math.sin(t * 5) * .08, 0, -.15); elbows[1].rotation.x = -.35; arms[0].rotation.z = -.15; break;
     case 'lean': arms[0].rotation.set(-1.15, 0, .3); elbows[0].rotation.x = -1.2; arms[1].rotation.set(-1.0, 0, -.1); elbows[1].rotation.x = -1.0; root.rotation.x = .1; break;
-    case 'pour': arms[1].rotation.set(-1.2, 0, -.2); elbows[1].rotation.x = -.9; arms[0].rotation.set(-1.0, 0, .2); elbows[0].rotation.x = -1.2; head.rotation.x = .3; break;
+    case 'pour': arms[1].rotation.set(-1.2, 0, -.2); elbows[1].rotation.x = -.9; arms[0].rotation.set(-1.0, 0, .2); elbows[0].rotation.x = -1.2; head.rotation.x = .02; break;
     case 'wave': arms[1].rotation.set(0, 0, 2.6 + Math.sin(t * 9) * .35); elbows[1].rotation.z = .3; break;
     case 'shrug': arms[0].rotation.set(-.3, 0, -.85); arms[1].rotation.set(-.3, 0, .85); elbows[0].rotation.x = -1.2; elbows[1].rotation.x = -1.2; head.rotation.z = .12; break;
     case 'talkHand': arms[1].rotation.set(-.9 + Math.sin(t * 6) * .15, 0, -.2); elbows[1].rotation.x = -1.3; break;
@@ -266,7 +266,7 @@ function buildShots() {
   A(88, `@${C_.x - 1},1.8,${C_.z}`, 'fs', 0, null, 'push'); A(95, 'farid', 'mcu', 0, null, 'static');
   A(101, 'farid', 'ms', 35, 'body', 'push'); A(106, 'farid', 'mcu', 30, null, 'push'); A(110, 'farid', 'cu', 25, null, 'push'); A(113, `@${R_.x + 3.5},2.1,${R_.z - 1}`, 'fs', 0, null, 'static', -.1);
   A(118, `@${R_.x + 3.0},${TABLE_Y + .1},${R_.z - 1}`, 'cu', 0, null, 'topPush'); A(120, 'farid', 'mcu', 35, null, 'static'); A(123, 'farid', 'cu', 30, null, 'push');
-  A(128, `@${U_.x},3.4,${U_.z - 5}`, 'fs', 0, null, 'push'); A(134, `@${B_.x},2.2,${B_.z - 1.5}`, 'fs', 0, null, 'push'); A(141, 'patron', 'ms', 0, 'body', 'push'); A(145, 'farid', 'ms', 0, 'body', 'push');
+  A(128, `@${U_.x},3.4,${U_.z - 5}`, 'fs', 0, null, 'push'); A(134, `@${B_.x},2.2,${B_.z - 1.5}`, 'fs', 0, null, 'push'); A(141, 'patron', 'mcu', 10, null, 'push'); A(145, 'farid', 'ms', 0, 'body', 'push');
   A(150, 'patron', 'mcu', 0, null, 'static'); A(158, 'farid', 'mcu', 0, null, 'push'); A(168, 'farid', 'ms', 20, 'body', 'static');
   A(173, 'farid', 'mcu', -10, null, 'push'); A(180, `@${B_.x},${COUNTER_Y + .4},${B_.z - 1.75}`, 'ms', 0, null, 'pan'); A(185, `@${B_.x},2.2,${B_.z - 1}`, 'fs', 0, null, 'push'); A(190, 'farid', 'mcu', 10, null, 'static');
   A(199, 'farid', 'ms', 15, 'body', 'push'); A(206, `@${B_.x + 1},2.2,${B_.z - .5}`, 'fs', 0, null, 'pan'); A(213, 'inconnu', 'mcu', 0, null, 'push');
