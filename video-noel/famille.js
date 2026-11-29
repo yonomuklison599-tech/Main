@@ -263,22 +263,35 @@ function bigGlasses(head, col) { const g_ = new THREE.Group(); head.add(g_); con
     const lens = new THREE.Mesh(new THREE.PlaneGeometry(.44, .34), new THREE.MeshPhysicalMaterial({ color: '#ffffff', transparent: true, opacity: .12, roughness: 0 })); lens.position.set(s * .33, .74, .745); g_.add(lens);
     const arm = box(.04, .05, .72, m); arm.position.set(s * .6, .82, .4); g_.add(arm); }
   const br = box(.14, .05, .05, m, .02); br.position.set(0, .8, .76); g_.add(br); return g_; }
-function makeMorgane() { return makeChar2({ shirt: '#96602e', pants: '#18181c', hair: '#4a0c18', hairStyle: 'bald', iris: '#4a3020', lashes: true, skin: '#f0c8a8', shoe: '#0e0e10', scale: .9, extras: (root, head, hairG, S, hands) => {
-  // col roulé noir, long manteau camel ouvert, pantalon tailleur noir, bottines, petites créoles dorées
-  const black = mat('#141416', { roughness: .85 }), camel = mat('#96602e', { roughness: .8 }), camelD = mat('#7a4a20', { roughness: .8 }), gold = mat('#d8b060', { metalness: .9, roughness: .25 });
-  const top = box(.98, 1.95, .08, black, .03); top.position.set(0, 3.0, .52); root.add(top); const neck = box(1.0, .32, 1.0, black, .12); neck.position.set(0, 4.05, 0); root.add(neck);
-  for (const s of [-1, 1]) { const flap = box(.5, 3.3, .14, camel, .05); flap.position.set(s * .76, 2.35, .52); root.add(flap); const rev = box(.26, 1.0, .05, camelD, .03); rev.position.set(s * .5, 3.5, .6); rev.rotation.z = -s * .22; root.add(rev);
-    const side = box(.12, 3.3, 1.0, camel, .04); side.position.set(s * 1.0, 2.35, 0); root.add(side); const pk = box(.34, .05, .04, camelD); pk.position.set(s * .76, 1.7, .6); root.add(pk); }
-  const back = box(2.0, 3.3, .12, camel, .05); back.position.set(0, 2.35, -.52); root.add(back);
-  const belt = box(.9, .06, .04, mat('#2a1a10')); belt.position.set(0, 2.0, .56); root.add(belt); const bk = box(.1, .08, .03, gold); bk.position.set(0, 2.0, .58); root.add(bk);
+function drumstick() { const g_ = new THREE.Group(); const meat = new THREE.Mesh(new THREE.SphereGeometry(.22, 16, 12), new THREE.MeshStandardMaterial({ color: '#a8622a', roughness: .45, metalness: .05 })); meat.scale.set(1, 1.45, 1); meat.position.y = .3; g_.add(meat);
+  for (let k = 0; k < 6; k++) { const sp = new THREE.Mesh(new THREE.SphereGeometry(.03, 6, 4), mat('#6a3a14')); const a = k * 1.1; sp.position.set(Math.cos(a) * .2, .25 + (k % 3) * .1, Math.sin(a) * .2); g_.add(sp); }
+  const bone = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .32, 10), mat('#f4ecd8', { roughness: .5 })); bone.position.y = -.08; g_.add(bone); for (const s of [-1, 1]) { const kn = new THREE.Mesh(new THREE.SphereGeometry(.07, 10, 8), mat('#f4ecd8', { roughness: .5 })); kn.position.set(s * .05, -.26, 0); g_.add(kn); } return g_; }
+function makeMorgane(variant = 'cuir') { const leather = variant === 'cuir'; return makeChar2({ shirt: leather ? '#121214' : '#55585f', pants: '#18181c', hair: '#4a0c18', hairStyle: 'bald', iris: '#4a3020', lashes: true, skin: '#f0c8a8', shoe: '#0e0e10', scale: .9, extras: (root, head, hairG, S, hands) => {
+  const gold = mat('#d8b060', { metalness: .9, roughness: .25 }), silver = mat('#c8ccd2', { metalness: .9, roughness: .25 });
+  if (leather) { // veste en cuir noire perfecto, t-shirt blanc
+    const lea = new THREE.MeshPhysicalMaterial({ color: '#121214', roughness: .32, clearcoat: .6, clearcoatRoughness: .3 }); root.traverse(o => { if (o.material && o.material.color && o.material.color.getHexString() === '121214') o.material = lea; });
+    const tee = box(.9, 1.9, .08, mat('#f4f2ee', { roughness: .85 }), .03); tee.position.set(0, 3.0, .52); root.add(tee);
+    for (const s of [-1, 1]) { const flap = box(.54, 1.98, .14, lea, .05); flap.position.set(s * .74, 3.0, .53); root.add(flap); const rev = box(.3, .7, .05, lea, .03); rev.position.set(s * .5, 3.62, .62); rev.rotation.z = -s * .35; root.add(rev);
+      const zp = box(.03, 1.8, .03, silver); zp.position.set(s * .48, 2.95, .61); root.add(zp); const pz = box(.4, .03, .03, silver); pz.position.set(s * .72, 2.45, .61); pz.rotation.z = s * .3; root.add(pz); }
+    const hem = box(2.08, .22, 1.12, lea, .08); hem.position.set(0, 2.08, 0); root.add(hem); }
+  else { // joli manteau gris long, col roulé noir
+    const grey = mat('#55585f', { roughness: .9 }), greyD = mat('#3e4148', { roughness: .9 }), black = mat('#141416', { roughness: .85 });
+    const top = box(.98, 1.95, .08, black, .03); top.position.set(0, 3.0, .52); root.add(top); const neck = box(1.0, .32, 1.0, black, .12); neck.position.set(0, 4.05, 0); root.add(neck);
+    for (const s of [-1, 1]) { const flap = box(.5, 3.3, .14, grey, .05); flap.position.set(s * .76, 2.35, .52); root.add(flap); const rev = box(.28, 1.0, .05, greyD, .03); rev.position.set(s * .5, 3.5, .6); rev.rotation.z = -s * .22; root.add(rev);
+      const side = box(.12, 3.3, 1.0, grey, .04); side.position.set(s * 1.0, 2.35, 0); root.add(side); for (let b = 0; b < 2; b++) { const bt = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .03, 12), black); bt.rotation.x = Math.PI / 2; bt.position.set(s * .62, 2.9 - b * .5, .6); root.add(bt); } }
+    const back = box(2.0, 3.3, .12, grey, .05); back.position.set(0, 2.35, -.52); root.add(back); }
   for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.TorusGeometry(.07, .015, 6, 16), gold); e.position.set(s * .8, .42, .02); e.rotation.y = Math.PI / 2; head.add(e); }
+  // cheveux bordeaux longs, frange rideau
   hairG.children.slice().forEach(h => hairG.remove(h)); const H = HB(hairG, hairTex('#4a0c18', '#7a1a2c', '#260408'));
-  H(1.64, .36, 1.56, 0, 1.46, -.03, .2); const fr = H(1.5, .3, .45, 0, 1.22, .55, .14); fr.rotation.x = .3;
-  for (const s of [-1, 1]) H(.3, 1.6, 1.2, s * .86, .5, -.08, .14); H(1.7, 1.7, .4, 0, .5, -.7, .16);
-  bigGlasses(head, '#7a4a26'); } }); }
-FAM.morgane = makeMorgane(); FAM.morgane.userData.badge.visible = false; FAM.morgane.visible = false; EXPR.morgane = 'smile'; LASH.morgane = 1;
+  H(1.64, .34, 1.56, 0, 1.47, -.03, .2);
+  for (const s of [-1, 1]) { const cb = H(.6, .2, .4, s * .42, 1.3, .58, .1); cb.rotation.z = -s * .42; const cb2 = H(.26, .62, .3, s * .7, .98, .62, .1); cb2.rotation.z = -s * .1; }   // frange rideau ouverte au milieu
+  for (const s of [-1, 1]) { const sd = H(.3, 2.5, 1.2, s * .86, .2, -.08, .14); sd.rotation.z = s * .04; } H(1.72, 2.6, .4, 0, .15, -.7, .16);
+  for (let k = 0; k < 4; k++) { const wv = H(.44, .3, .4, -.6 + k * .4, -1.1, -.66, .12); wv.rotation.z = (k - 1.5) * .14; } for (const s of [-1, 1]) { const tip = H(.36, .3, .5, s * .92, -1.08, .25, .12); tip.rotation.z = s * .2; }
+  bigGlasses(head, '#7a4a26');
+  const ds = drumstick(); ds.scale.setScalar(1.7); hands[1].add(ds); ds.position.set(0, -.2, .55); ds.rotation.set(-1.3, 0, .2); } }); }
+FAM.morgane = makeMorgane('cuir'); FAM.morganeG = makeMorgane('gris'); FAM.morganeG.userData.badge.visible = false; FAM.morganeG.visible = false; EXPR.morganeG = 'smile'; LASH.morganeG = 1; FAM.morgane.userData.badge.visible = false; FAM.morgane.visible = false; EXPR.morgane = 'smile'; LASH.morgane = 1;
 window.shot = (view) => { const W_ = cv.width, H_ = cv.height;
-  if (view === 'morganeFull') { Object.entries(FAM).forEach(([n, c]) => c.visible = n === 'morgane'); mona.visible = lilly.visible = false; const c = FAM.morgane; c.position.set(0, 0, 0); c.userData.faceM.map = faceTex2('smile', c.userData.iris, 0, true, null); pose2(c, 'idle', 1.3); camera.position.set(1.5, 2.0, 8.5); camera.lookAt(0, 1.55, 0); camera.fov = 30; }
+  if (view === 'morganeFull' || view === 'morganeGFull') { const key = view === 'morganeFull' ? 'morgane' : 'morganeG'; Object.entries(FAM).forEach(([n, c]) => c.visible = n === key); mona.visible = lilly.visible = false; const c = FAM[key]; c.position.set(0, 0, 0); c.userData.faceM.map = faceTex2('smile', c.userData.iris, 0, true, null); pose2(c, 'idle', 1.3); c.userData.arms[1].rotation.set(-.6, 0, -.15); c.userData.elbows[1].rotation.x = -1.1; camera.position.set(1.5, 2.0, 8.5); camera.lookAt(0, 1.55, 0); camera.fov = 30; }
   else if (view === 'group') { const order = ['bernard', 'marierose', 'catherine', 'franck', 'anaelle']; order.forEach((k, i) => { const c = FAM[k]; c.visible = true; c.position.set(-4.4 + i * 2.2, 0, 0); c.rotation.y = 0; c.userData.faceM.map = faceTex2(EXPR[k], c.userData.iris, 0, !!LASH[k], null); pose2(c, 'idle', 1.3 + i); });
     mona.position.set(-1.0, 0, 1.6); mona.rotation.y = .4; lilly.position.set(1.4, 0, 1.7); lilly.rotation.y = -.5; mona.visible = lilly.visible = true;
     camera.position.set(0, 2.0, 12.2); camera.lookAt(0, 1.75, 0); camera.fov = 30; }
