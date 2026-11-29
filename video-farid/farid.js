@@ -1,7 +1,7 @@
 // ================================================================ « LA LISTE DE FARID » — décors, accessoires, chronologie, plans
 const ROOMENV = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
 // ---------------------------------------------------------------- personnages
-const farid = makePapa(true, false), faridC = makePapa(false, true);
+const farid = makePapa(true, false), faridC = makePapa(false, true); farid.userData.hairG.visible = false;
 const moi = makeMoi(false);
 const maman = makeChar2({ shirt: '#8a4a6a', pants: '#2a2a3a', hair: '#2a1a12', hairStyle: 'long', iris: '#4a3020', lashes: true, skin: '#c8906a' });
 const soeur = makeChar2({ shirt: '#3aa889', pants: '#3a3a4a', hair: '#1e140e', hairStyle: 'pony', iris: '#4a3020', lashes: true, skin: '#d6a07a', scale: .92 });
@@ -90,7 +90,9 @@ const CHT = V(1300, 0, 0); let mixerDrum, radioMesh; const fenceLights = [];
   for (let i = 0; i < 4; i++) { const cn = new THREE.Mesh(new THREE.ConeGeometry(.25, .8, 16), mat('#ff6a1a')); cn.position.set(-9 + i * 1.4, .4, 3.5); gr.add(cn); const sb = box(.42, .08, .42, mat('#1a1a1a')); sb.position.set(-9 + i * 1.4, .04, 3.5); gr.add(sb); const st = new THREE.Mesh(new THREE.CylinderGeometry(.16, .19, .12, 16), mat('#f4f4f4')); st.position.set(-9 + i * 1.4, .45, 3.5); gr.add(st); }
   // palissade avec guirlande qui clignote
   for (let i = 0; i < 14; i++) { const pn = box(2.4, 2.2, .08, mat(i % 2 ? '#e8e8e0' : '#2a64d8')); pn.position.set(-16 + i * 2.45, 1.1, -20); gr.add(pn); }
-  for (let i = 0; i < 40; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(.09, 8, 6), new THREE.MeshBasicMaterial({ color: ['#ff4040', '#ffd23f', '#40a0ff', '#40ff80'][i % 4], toneMapped: false })); b.position.set(-16 + i * .85, 2.15 - Math.abs(Math.sin(i * .55)) * .3, -19.9); gr.add(b); fenceLights.push(b); }
+  for (let i = 0; i < 40; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(.13, 10, 8), new THREE.MeshBasicMaterial({ color: ['#ff4040', '#ffd23f', '#40a0ff', '#40ff80'][i % 4], toneMapped: false })); b.position.set(-16 + i * .85, 2.0 - Math.abs(Math.sin(i * .55)) * .35, -19.85); gr.add(b); fenceLights.push(b); }
+  // guirlande sur l'échafaudage
+  for (let i = 0; i < 36; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(.12, 10, 8), new THREE.MeshBasicMaterial({ color: ['#ff4040', '#ffd23f', '#40a0ff', '#40ff80'][i % 4], toneMapped: false })); b.position.set(-7.5 + i * .43, 3.05 - Math.abs(Math.sin(i * .35)) * .45, -5.85); gr.add(b); fenceLights.push(b); }
   // radio de chantier
   radioMesh = new THREE.Group(); radioMesh.position.set(-2.4, .9, -2.6); gr.add(radioMesh); const rb = box(1.0, .6, .45, mat('#f2c21a', { roughness: .5 }), .08); radioMesh.add(rb); for (const sx of [-.25, .25]) { const sp = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .02, 20), mat('#1a1a1a')); sp.rotation.x = Math.PI / 2; sp.position.set(sx, 0, .23); radioMesh.add(sp); } const ant = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, .8, 6), mat('#999', { metalness: .8 })); ant.position.set(.4, .6, 0); ant.rotation.z = -.4; radioMesh.add(ant);
   const radioStand = box(1.2, .6, .8, mat('#a8743a')); radioStand.position.set(-2.4, .3, -2.6); gr.add(radioStand);
@@ -116,7 +118,7 @@ const SAM = V(1600, 0, 0); const TABLE_Y = 1.2; const tableItems = []; let farid
   // places : Farid au fond face caméra, Maman / Mehdi / sœur
   faridChair = chair(4.45, -1, -Math.PI / 2);
   chair(-1.3, -3.35, 0); chair(1.3, -3.35, 0); chair(-4.45, -1, Math.PI / 2);
-  const place = (x, z, mine) => { const p = plateMesh(); p.position.set(x, TABLE_Y + .065, z); r.add(p); const wg = wineGlass(); wg.position.set(x + (Math.abs(x) > 3 ? (x > 0 ? -.2 : .2) : .55), TABLE_Y + .065, z + (Math.abs(x) > 3 ? .6 : .45)); wg.scale.setScalar(1.6); r.add(wg); tableItems.push({ o: wg, y: wg.position.y, k: .6 + Math.random() * .3 });
+  const place = (x, z, mine) => { const p = plateMesh(); p.position.set(x, TABLE_Y + .065, z); r.add(p); const wg = wineGlass(); wg.visible = !mine; wg.position.set(x + (Math.abs(x) > 3 ? (x > 0 ? -.25 : .25) : .55), TABLE_Y + .065, z + (Math.abs(x) > 3 ? -.65 : .45)); wg.scale.setScalar(1.6); r.add(wg); tableItems.push({ o: wg, y: wg.position.y, k: .6 + Math.random() * .3 });
     for (const s of [-1, 1]) { const ct = box(.05, .02, .55, mat('#c8ccd2', { metalness: .9, roughness: .25 })); if (Math.abs(x) > 3) { ct.rotation.y = Math.PI / 2; ct.position.set(x, TABLE_Y + .075, z + s * .55); } else ct.position.set(x + s * .55, TABLE_Y + .075, z); r.add(ct); tableItems.push({ o: ct, y: ct.position.y, k: .4 }); } if (!mine) tableItems.push({ o: p, y: p.position.y, k: .3 }); return p; };
   faridPlate = place(3.0, -1, true); place(-1.3, -2.1); place(1.3, -2.1); place(-3.0, -1);
   brokenP = brokenPlate(); brokenP.position.set(3.0, TABLE_Y + .07, -1); r.add(brokenP); brokenP.visible = false;
@@ -143,7 +145,7 @@ const CAVE = V(1800, 0, 0);
 { const r = room('cave', CAVE.x, CAVE.z, { w_: 14, d: 12, h: 5.5, wall: '#8a6a4a', floor: '#5a4a3a', ceil: '#6a5a4a' });
   const brick = canvasTex(256, 256, (c) => { c.fillStyle = '#6a4a32'; c.fillRect(0, 0, 256, 256); c.fillStyle = '#8a5a3a'; for (let y = 0; y < 256; y += 32) for (let x = (y / 32 % 2) * 32; x < 256; x += 64) c.fillRect(x + 2, y + 2, 60, 28); }); brick.wrapS = brick.wrapT = THREE.RepeatWrapping; brick.repeat.set(3, 2);
   const bw = box(14, 5.5, .1, mat('#ffffff', { map: brick })); bw.position.set(0, 2.75, -5.8); r.add(bw);
-  for (let k = 0; k < 3; k++) { const rack = new THREE.Group(); rack.position.set(-4.2 + k * 4.2, 0, -5.2); r.add(rack); const fr_ = box(3.4, 4, .8, mat('#4a3020')); fr_.position.y = 2; rack.add(fr_);
+  for (let k = 0; k < 3; k++) { const rack = new THREE.Group(); rack.position.set(-4.2 + k * 4.2, 0, -5.2); r.add(rack); const fr_ = box(3.4, 4, .1, mat('#4a3020')); fr_.position.set(0, 2, -.45); rack.add(fr_); for (const sx of [-1.7, 1.7]) { const sd = box(.1, 4, .8, mat('#4a3020')); sd.position.set(sx, 2, 0); rack.add(sd); }
     for (let i = 0; i < 6; i++) for (let j = 0; j < 7; j++) { const b = wineBottle(['#1d3a1a', '#2a1a3a', '#3a1a10'][(i + j) % 3]); b.rotation.x = Math.PI / 2; b.position.set(-1.4 + i * .56, .4 + j * .52, -.1); b.scale.setScalar(.75); rack.add(b); }
     const spot = new THREE.SpotLight(0xffe0b0, 22, 9, .45, .6, 1.4); spot.position.set(-4.2 + k * 4.2, 5.2, -2.5); spot.target.position.set(-4.2 + k * 4.2, 2, -5.2); r.add(spot, spot.target);
     const pl = box(1.4, .5, .05, new THREE.MeshStandardMaterial({ map: textTex([['GRAND CRU', 'PULL', 'COLLECTION'][k]], { w: 512, h: 180, bg: '#c8a860', fg: '#2a1a08', border: '#8a6a2a', size: 80 }), metalness: .5, roughness: .4 })); pl.position.set(-4.2 + k * 4.2, .5, -4.75); r.add(pl); }
@@ -256,13 +258,13 @@ const SUBJ = { farid: () => (farid.visible ? farid : faridC), coll: () => COLL[1
 function buildShots() {
   const S = []; const A = (i, subj, fr, yaw = 0, part, move = 'push', dt = 0) => S.push({ t: (i < 0 ? 0 : w(i)) + dt, subj, fr, yaw, part, move });
   const C_ = CHT, R_ = SAM, K_ = CAVE, B_ = BAR, U_ = RUE;
-  A(-1, 'farid', 'ms', 20, 'body', 'push'); A(3, 'farid', 'mcu', -10, null, 'static'); A(8, `@${C_.x - 2.4},1.2,${C_.z - 2.6}`, 'cu', 20, null, 'push'); A(13, `@${C_.x},2.4,${C_.z - 19}`, 'ms', 0, null, 'pan'); A(17, 'coll', 'ms', 0, 'body', 'push');
+  A(-1, 'farid', 'ms', 20, 'body', 'push'); A(3, 'farid', 'mcu', -10, null, 'static'); A(8, `@${C_.x - 2.4},1.2,${C_.z - 2.6}`, 'cu', 20, null, 'push'); A(13, `@${C_.x},3.0,${C_.z - 5.9}`, 'ms', 0, null, 'pan'); A(17, 'coll', 'ms', 0, 'body', 'push');
   A(22, 'farid', 'cu', 0, null, 'push'); A(29, 'farid', 'fs', 30, 'body', 'push'); A(32, `@${C_.x + 5.2},1.6,${C_.z - 1.5}`, 'fs', 20, null, 'pan'); A(35, 'farid', 'mcu', -15, null, 'static');
   A(38, 'coll', 'ms', 0, 'body', 'push'); A(49, 'coll', 'mcu', 0, null, 'static'); A(50, 'farid', 'cu', 0, null, 'push');
-  A(51, `@${R_.x},2.2,${R_.z - 1}`, 'fs', 0, null, 'push'); A(56, 'moi', 'mcu', -35, null, 'static'); A(62, 'farid', 'mcu', 35, null, 'push');
+  A(51, 'farid', 'ms', 35, 'body', 'push'); A(56, 'moi', 'mcu', -35, null, 'static'); A(62, 'farid', 'mcu', 35, null, 'push');
   A(68, `@${R_.x + 2.6},${TABLE_Y + .5},${R_.z - 1}`, 'ms', 0, null, 'push'); A(79, `@${K_.x},2.2,${K_.z - 3}`, 'fs', 0, null, 'pan'); A(84, 'farid', 'mcu', 10, null, 'push');
   A(88, `@${C_.x - 1},1.8,${C_.z}`, 'fs', 0, null, 'push'); A(95, 'farid', 'mcu', 0, null, 'static');
-  A(101, 'farid', 'ms', 35, 'body', 'push'); A(106, 'farid', 'mcu', 30, null, 'push'); A(110, 'farid', 'cu', 25, null, 'push'); A(113, 'farid', 'ms', 25, 'body', 'static', -.1);
+  A(101, 'farid', 'ms', 35, 'body', 'push'); A(106, 'farid', 'mcu', 30, null, 'push'); A(110, 'farid', 'cu', 25, null, 'push'); A(113, `@${R_.x + 3.5},2.1,${R_.z - 1}`, 'fs', 0, null, 'static', -.1);
   A(118, `@${R_.x + 3.0},${TABLE_Y + .1},${R_.z - 1}`, 'cu', 0, null, 'topPush'); A(120, 'farid', 'mcu', 35, null, 'static'); A(123, 'farid', 'cu', 30, null, 'push');
   A(128, `@${U_.x},3.4,${U_.z - 5}`, 'fs', 0, null, 'push'); A(134, `@${B_.x},2.2,${B_.z - 1.5}`, 'fs', 0, null, 'push'); A(141, 'patron', 'ms', 0, 'body', 'push'); A(145, 'farid', 'ms', 0, 'body', 'push');
   A(150, 'patron', 'mcu', 0, null, 'static'); A(158, 'farid', 'mcu', 0, null, 'push'); A(168, 'farid', 'ms', 20, 'body', 'static');
@@ -287,6 +289,10 @@ function cameraAt(t) {
   if (sh.move === 'top' || sh.move === 'topPush') cam = p.clone().addScaledVector(dir, d * .3).add(V(0, d * .95, 0));
   const toCam = cam.clone().sub(look), L = toCam.length(); RAY.set(look, toCam.normalize()); RAY.far = L;
   const hit = RAY.intersectObjects(BLOCKERS, false)[0]; if (hit && hit.distance > .5) cam = look.clone().addScaledVector(toCam, Math.max(1.0, hit.distance - .3));
+  // figurants entre la caméra et le sujet : masqués
+  const sub = sp.ch, seg3 = look.clone().sub(cam), sl = seg3.length(); seg3.normalize();
+  for (const c of ALL2) { if (!c.visible || c === sub) continue; const ctr = c.userData.torso.getWorldPosition(V(0, 0, 0)), hp = c.userData.hd.getWorldPosition(V(0, 0, 0));
+    for (const q of [ctr, hp]) { const rel = q.clone().sub(cam), along = rel.dot(seg3); if (along < .2 || along > sl - .8) continue; if (rel.addScaledVector(seg3, -along).length() < 1.3) { c.visible = false; break; } } }
   if (SHAKE > 0) { cam.x += Math.sin(t * 90) * .12 * SHAKE; cam.y += Math.cos(t * 77) * .1 * SHAKE; }
   return { p: cam, c: look, f: fov };
 }
