@@ -1,0 +1,41 @@
+[excited] Chaque année, le repas de famille, c'est chez tata Catherine et Franck. À Beauvais. Dans un appartement... qui est surtout une bibliothèque.
+[grumpy] Elle est où, la télé ?
+[very serious, formal] Nous n'en possédons point. Nous lisons.
+[stunned] ... Et pendant le match, vous lisez quoi ?
+[serious, proud] Tolstoï. Neuf cents pages.
+[whispers, amused] Franck est en costume. Chez lui. Un dimanche.
+[fast] À peine entrés, Mona, le mini caniche, aboie sur tout le monde.
+[composed, pained] Mona, je t'en prie... [sighs] J'ai mal au crâne.
+[amused] Et sur le canapé, il y a leur chatte. Elle s'appelle... Lilly Beth.
+[laughs] Lilly. Beth. Personne n'arrive à le dire sans rire.
+[laughing hard] LILLY BETH ! Ha ha ha !
+[deadpan, very serious] Je ne vois pas ce qu'il y a de risible.
+[fast, excited] On passe à table. Et là, chacun fait son numéro.
+[sweet, worried] Mes chéris, vous avez assez mangé ?
+[deadpan] On n'avait pas encore commencé.
+[loud, cheerful] De mon temps, on mangeait à onze heures et on était contents !
+[sweet] Bernard, tu as mis ton appareil ?
+[shouting] QUOI ?
+[cheerful] Moi je suis contente, je mange de tout ! Il en reste ?
+[delighted] Enfin quelqu'un de raisonnable !
+[sarcastic] Et puis il y a ma cousine, Anaëlle. Elle ne m'aime pas trop. [pause] Mais elle adore énerver mon père.
+[teasing, sweet] Farid... Il paraît que le Chiquito ferme pour Noël.
+[panicked, shouting] QUOI ?!
+[laughing] Je rigole ! [whispers] Il y croit à chaque fois.
+[giggling] Chaque année !
+[deadpan] Moi, je lui ai demandé de me passer le pain. Elle l'a passé... à Morgane.
+[sweet, amused] Merci Anaëlle ! [pause] Tu voulais le pain, Mehdi ? Trop tard.
+[solemn, formal] Puisqu'il n'y a pas de télévision, je propose... une dictée.
+[horrified] Une dictée. Le soir de Noël.
+[dictating, slow, articulate] Les chrysanthèmes qu'ils s'étaient offerts... virgule...
+[grumbling] J'ai écrit Chiquito. C'est pareil.
+[pained, formal] Zéro faute... à part tout. [sighs] J'ai mal au crâne.
+[fast, escalating] Et là, tout est parti en même temps. Sandrine qui chante...
+[singing, joyful, loud] Vive le vent, vive le vent, vive le vent d'hiveeeer !
+[fast, escalating] Mona qui aboie, Lilly Beth qui saute sur la table, Papi qui tape dans ses mains, et Anaëlle qui met un serre-tête de renne... sur la tête de mon père.
+[furious, shouting] ÇA SUFFIT !!!
+[slow, dramatic] Il a tapé sur la table. La bibliothèque a tremblé. [pause] Et deux mille livres sont tombés. Un par un. En domino.
+[calm, exhausted, formal] ... J'ai mal au crâne.
+[very serious, formal] Voilà précisément pourquoi nous n'avons pas de télévision.
+[laughing] LILLY BETH !
+[warm, amused] Bref. Joyeux Noël, la famille. [whispers] Même toi, Anaëlle.
