@@ -263,9 +263,9 @@ function bigGlasses(head, col) { const g_ = new THREE.Group(); head.add(g_); con
     const lens = new THREE.Mesh(new THREE.PlaneGeometry(.44, .34), new THREE.MeshPhysicalMaterial({ color: '#ffffff', transparent: true, opacity: .12, roughness: 0 })); lens.position.set(s * .33, .74, .745); g_.add(lens);
     const arm = box(.04, .05, .72, m); arm.position.set(s * .6, .82, .4); g_.add(arm); }
   const br = box(.14, .05, .05, m, .02); br.position.set(0, .8, .76); g_.add(br); return g_; }
-function makeMorgane() { return makeChar2({ shirt: '#b8a8de', pants: '#1e1e24', hair: '#7a3ab8', hairStyle: 'bald', iris: '#4a3020', lashes: true, skin: '#f0c8a8', shoe: '#f4f4f4', scale: .9, extras: (root, head, hairG, S, hands) => {
+function makeMorgane() { return makeChar2({ shirt: '#b8a8de', pants: '#1e1e24', hair: '#4a0c18', hairStyle: 'bald', iris: '#4a3020', lashes: true, skin: '#f0c8a8', shoe: '#f4f4f4', scale: .9, extras: (root, head, hairG, S, hands) => {
   const knit = canvasTex(64, 64, (c) => { c.fillStyle = '#b8a8de'; c.fillRect(0, 0, 64, 64); c.strokeStyle = 'rgba(0,0,0,.07)'; for (let x = 0; x < 64; x += 8) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 64); c.stroke(); } }); root.traverse(o => { if (o.material && o.material.color && o.material.color.getHexString() === 'b8a8de') o.material = new THREE.MeshStandardMaterial({ map: knit, roughness: .95 }); });
-  hairG.children.slice().forEach(h => hairG.remove(h)); const H = HB(hairG, hairTex('#7a3ab8', '#b07ae0', '#4a1a7a'));
+  hairG.children.slice().forEach(h => hairG.remove(h)); const H = HB(hairG, hairTex('#4a0c18', '#7a1a2c', '#260408'));
   H(1.64, .36, 1.56, 0, 1.46, -.03, .2); const fr = H(1.5, .3, .45, 0, 1.22, .55, .14); fr.rotation.x = .3;
   for (const s of [-1, 1]) H(.3, 1.6, 1.2, s * .86, .5, -.08, .14); H(1.7, 1.7, .4, 0, .5, -.7, .16);
   bigGlasses(head, '#7a4a26'); } }); }
