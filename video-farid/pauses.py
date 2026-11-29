@@ -1,6 +1,6 @@
 # Ajoute des silences après certains mots (roulette qui s'arrête, suspense) et décale les sous-titres
 import json, subprocess, numpy as np, wave
-SR = 44100; ADD = {7: .3, 28: .3, 37: .3, 49: .5, 50: .6, 61: .5, 69: .25, 71: .25, 73: .25, 75: .25, 78: .5, 87: .5, 100: .7, 117: 2.0, 122: .6, 127: .5, 133: 1.2, 157: .3, 172: .6, 181: .3, 182: .3, 184: .3, 189: .5, 198: .5, 205: .3, 219: .8, 222: .5, 226: .5}
+SR = 44100; ADD = {7: .3, 28: .3, 37: .3, 49: .5, 50: .8, 61: .5, 69: .35, 71: .35, 73: .35, 75: .35, 78: .8, 87: .7, 100: .9, 117: 2.3, 122: .6, 127: .5, 133: 1.5, 157: .3, 172: .6, 181: .3, 182: .3, 184: .3, 189: .5, 198: .5, 205: .3, 219: 1.0, 222: .5, 226: .5}
 v = np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','voix.wav','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout, dtype=np.float32)
 d = json.load(open('timing.json')); C = d['captions']; out, cur, sh = [], 0, 0.
 for c in C:
