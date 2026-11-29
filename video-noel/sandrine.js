@@ -166,14 +166,14 @@ function cakeMesh() { const g_ = new THREE.Group(); const b = new THREE.Mesh(new
   const cd = box(.08, .5, .08, mat('#7ac8ff')); cd.position.y = 1.05; g_.add(cd); const fl = new THREE.Mesh(new THREE.SphereGeometry(.09, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffcc55' })); fl.position.y = 1.38; g_.add(fl); const pl = new THREE.PointLight(0xffb050, 3, 4, 2); pl.position.y = 1.5; g_.add(pl); return g_; }
 
 // ================================================================ SANDRINE (maman, adore Noël, toujours joyeuse)
-function makeSandrine(xmas = false) { return makeChar2({ shirt: '#a8703e', pants: '#9cb6d6', hair: '#6a4026', hairStyle: 'bald', iris: '#5a3a22', lashes: true, skin: '#e2a684', shoe: '#f6f6f4', scale: .94, extras: (root, head, hairG, S, hands) => {
+function makeSandrine(xmas = false) { return makeChar2({ shirt: '#b3162a', pants: '#9cb6d6', hair: '#6a4026', hairStyle: 'bald', iris: '#5a3a22', lashes: true, skin: '#e2a684', shoe: '#f6f6f4', scale: .94, extras: (root, head, hairG, S, hands) => {
   // tenue : blazer camel ouvert, top blanc, jean large clair, baskets blanches, ceinture dorée
-  const camelD = mat('#8a5530', { roughness: .8 }), white = mat('#f6f3ee', { roughness: .85 }), gold = mat('#d8b060', { metalness: .9, roughness: .25 });
+  const camelD = mat('#8a0f1e', { roughness: .8 }), white = mat('#f6f3ee', { roughness: .85 }), gold = mat('#d8b060', { metalness: .9, roughness: .25 });
   const top = box(.92, 1.9, .08, white, .03); top.position.set(0, 3.0, .52); root.add(top);
   const vneck = new THREE.Mesh(new THREE.ShapeGeometry((() => { const sh = new THREE.Shape(); sh.moveTo(-.26, 0); sh.lineTo(.26, 0); sh.lineTo(0, -.42); sh.closePath(); return sh; })()), S); vneck.position.set(0, 3.97, .565); root.add(vneck);
-  for (const s of [-1, 1]) { const lap = box(.5, 1.95, .14, mat('#a8703e', { roughness: .8 }), .05); lap.position.set(s * .74, 3.0, .52); root.add(lap); const rev = box(.26, .9, .05, camelD, .03); rev.position.set(s * .52, 3.5, .6); rev.rotation.z = -s * .22; root.add(rev);
+  for (const s of [-1, 1]) { const lap = box(.5, 1.95, .14, mat('#b3162a', { roughness: .8 }), .05); lap.position.set(s * .74, 3.0, .52); root.add(lap); const rev = box(.26, .9, .05, camelD, .03); rev.position.set(s * .52, 3.5, .6); rev.rotation.z = -s * .22; root.add(rev);
     const pk = box(.36, .06, .04, camelD); pk.position.set(s * .7, 2.45, .6); root.add(pk); }
-  const blz = box(2.1, .5, 1.14, mat('#a8703e', { roughness: .8 }), .2); blz.position.set(0, 1.85, 0); root.add(blz);   // bas du blazer sur les hanches
+  const blz = box(2.1, .5, 1.14, mat('#b3162a', { roughness: .8 }), .2); blz.position.set(0, 1.85, 0); root.add(blz);   // bas du blazer sur les hanches
   const belt = box(.94, .1, .05, mat('#3a2a1a')); belt.position.set(0, 2.08, .56); root.add(belt); const bk = box(.14, .1, .03, gold); bk.position.set(0, 2.08, .59); root.add(bk);
   for (const s of [0, 1]) { const cuff = box(.92, .16, .98, white, .05); cuff.position.set(0, .2, 0); hands[s].add(cuff); const ring = new THREE.Mesh(new THREE.TorusGeometry(.13, .03, 6, 16), gold); ring.rotation.x = Math.PI / 2; ring.position.set(s ? .25 : -.25, -.2, .3); hands[s].add(ring); }
   // cheveux châtains méchés, mi-longs ondulés, frange
