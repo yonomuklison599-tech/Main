@@ -1,0 +1,46 @@
+[tired, amused] Bon. On a rangé deux mille livres. Il était minuit.
+[serious, formal] Par ordre alphabétique d'auteur. Évidemment.
+[grumbling] On aurait pu juste les laisser par terre...
+[stern, formal] Farid. Dans cette maison, on ne laisse pas Victor Hugo par terre.
+[very excited] Les cadeaux ! Les cadeaux ! Tout le monde au sapin !
+[composed, strict] Sandrine, nous ne sommes pas dans une cour de récréation.
+[sweet, proud] Moi j'ai tricoté pour tout le monde ! Un pull chacun !
+[deadpan, grumpy] ... Encore un pull.
+[delighted] Le tien a un renne qui clignote, Farid !
+[cheerful] De mon temps, les pulls ne clignotaient pas ! [laughs] Mais j'en veux un pareil.
+[solemn, formal] Pour chacun, j'ai choisi un ouvrage adapté. Morgane : Histoire de la gastronomie française. Mille deux cents pages.
+[delighted] Oh merci ! Il y a des recettes ?
+[deadpan] Il y a des notes de bas de page.
+[serious] Mehdi : Grammaire du français classique. Pour tes sous-titres.
+[deadpan] ... Merci Franck.
+[sweet, teasing] Farid... j'ai un cadeau rien que pour toi.
+[suspicious, grumpy] Si c'est une bouteille, je la jette par la fenêtre.
+[correcting, formal] On dit : s'il s'agit d'une bouteille.
+[exasperated] ... Catherine, c'est Noël.
+[sweet] C'est un bon pour une tournée... au Chiquito !
+[moved, emotional] Anaëlle... Je t'ai mal jugée...
+[innocent, reading] Valable le trente février.
+[shouting, outraged] ... LE TRENTE FÉVRIER ?!
+[laughing hard] Elle t'a eu ! Encore !
+[smug, playful] Chaque année, Farid. Chaque année.
+[fake serious, on the phone] Allô, Élisabeth ? ... Ah bon ? Le Chiquito devient un salon de thé ?
+[horrified, whispering] Un... salon de thé ?
+[fake serious] Avec des scones. Et de la musique douce.
+[devastated] Ma vie est finie.
+[dry, formal] Le Chiquito, un salon de thé. Ce serait, convenons-en, un progrès.
+[amused, fast] Il a mis dix minutes à comprendre qu'elle parlait à son GPS.
+[hopeful] Et moi ? Pas de cadeau pour moi, Anaëlle ?
+[sweet, mocking] Si. L'emballage. C'est le geste qui compte.
+[cheerful] Je te le prends, il est joli.
+[whispers, amused] Pendant ce temps, Lilly Beth dormait dans le carton du cadeau de Franck. Dans le Tolstoï.
+[very serious, firm] Lilly Beth. Sors de Tolstoï.
+[laughing] LILLY BETH !
+[deadpan] ... Je ne comprends toujours pas ce qu'il y a de drôle.
+[formal, tired] Bien. Il est une heure du matin. Je vous saurais gré de rentrer chez vous.
+[cheerful, protesting] Déjà ? On n'a même pas fait la belote !
+[grumbling, reluctant] Bon... merci pour le pull.
+[ecstatic] Il le met ! Il le met ! Photo !
+[warm] Joyeux Noël. Et Anaëlle... rendez-vous l'année prochaine.
+[sweet, menacing] J'ai déjà une idée.
+[scared] ... J'AI PEUR.
+[exhausted, deadpan] ... Et moi, j'ai mal au crâne.
