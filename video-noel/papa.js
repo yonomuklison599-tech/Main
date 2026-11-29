@@ -166,15 +166,19 @@ function cakeMesh() { const g_ = new THREE.Group(); const b = new THREE.Mesh(new
   const cd = box(.08, .5, .08, mat('#7ac8ff')); cd.position.y = 1.05; g_.add(cd); const fl = new THREE.Mesh(new THREE.SphereGeometry(.09, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffcc55' })); fl.position.y = 1.38; g_.add(fl); const pl = new THREE.PointLight(0xffb050, 3, 4, 2); pl.position.y = 1.5; g_.add(pl); return g_; }
 
 // ================================================================ PAPA (grognon, n'aime pas Noël)
-function makePapa(withHat = true) { return makeChar2({ shirt: '#93acd6', pants: '#3a3c48', hair: '#4b4844', hairStyle: 'bald', iris: '#4a3020', skin: '#c98d66', shoe: '#5a3a26', scale: 1, extras: (root, head, hairG, S, hands) => {
+function makePapa(withHat = true) { return makeChar2({ shirt: '#93acd6', pants: '#3a3c48', hair: '#4b4844', hairStyle: 'bald', iris: '#4a3020', skin: '#a8683f', shoe: '#5a3a26', scale: 1, extras: (root, head, hairG, S, hands) => {
   // chemise en lin : col boutonné, patte, boutons, poche poitrine, plis
-  const lin = mat('#93acd6', { roughness: .95, map: canvasTex(128, 128, (c) => { c.fillStyle = '#93acd6'; c.fillRect(0, 0, 128, 128); for (let i = 0; i < 260; i++) { c.strokeStyle = Math.random() > .5 ? 'rgba(255,255,255,.06)' : 'rgba(40,60,110,.06)'; c.lineWidth = 1; const y = Math.random() * 128; c.beginPath(); c.moveTo(0, y); c.lineTo(128, y + (Math.random() - .5) * 6); c.stroke(); } }) });
+  const lin = mat('#93acd6', { roughness: .95, map: canvasTex(128, 128, (c) => { c.fillStyle = '#93acd6'; c.fillRect(0, 0, 128, 128); for (let i = 0; i < 90; i++) { c.strokeStyle = Math.random() > .5 ? 'rgba(255,255,255,.06)' : 'rgba(40,60,110,.06)'; c.lineWidth = 1; const y = Math.random() * 128; c.beginPath(); c.moveTo(0, y); c.lineTo(128, y + (Math.random() - .5) * 6); c.stroke(); } }) });
   root.traverse(o => { if (o.material && o.material.color && o.material.color.getHexString() === '93acd6') o.material = lin; });
   for (const s of [-1, 1]) { const col = box(.62, .34, .12, mat('#9db5dd', { roughness: .9 }), .04); col.position.set(s * .32, 3.92, .5); col.rotation.z = s * .45; root.add(col); }
   const placket = box(.18, 1.9, .06, mat('#a3bae0', { roughness: .9 }), .02); placket.position.set(.06, 3, .55); root.add(placket);
   for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, .03, 12), mat('#e8eef6', { roughness: .3 })); b.rotation.x = Math.PI / 2; b.position.set(.06, 3.62 - i * .45, .59); root.add(b); }
   const open_ = box(.34, .4, .04, S, .05); open_.position.set(0, 3.82, .53); root.add(open_);   // col ouvert : un peu de peau
-  const pocket = box(.5, .5, .04, mat('#8aa2cc', { roughness: .95 }), .03); pocket.position.set(.55, 3.35, .55); root.add(pocket);
+  // logo brodé (trois vaches) sur le pec gauche
+  const cowsTex = canvasTex(512, 160, (c) => { c.fillStyle = '#1a2130'; const cow = (x) => { c.save(); c.translate(x, 0); c.beginPath(); c.moveTo(10, 70); c.quadraticCurveTo(14, 40, 50, 36); c.lineTo(108, 34); c.quadraticCurveTo(122, 32, 130, 44); c.lineTo(146, 56); c.lineTo(150, 74); c.lineTo(140, 80); c.lineTo(128, 70); c.quadraticCurveTo(122, 84, 116, 90);
+      c.lineTo(120, 126); c.lineTo(110, 126); c.lineTo(104, 96); c.lineTo(96, 126); c.lineTo(86, 126); c.lineTo(88, 96); c.lineTo(46, 96); c.lineTo(40, 126); c.lineTo(30, 126); c.lineTo(32, 96); c.lineTo(22, 126); c.lineTo(12, 126); c.lineTo(16, 90); c.quadraticCurveTo(8, 82, 10, 70); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(128, 42); c.lineTo(136, 30); c.lineTo(138, 44); c.fill(); c.restore(); }; [0, 172, 344].forEach(cow); });
+  const logo = new THREE.Mesh(new THREE.PlaneGeometry(.78, .25), new THREE.MeshStandardMaterial({ map: cowsTex, transparent: true, roughness: .7 })); logo.position.set(.52, 3.48, .536); root.add(logo);
   // cheveux poivre et sel courts, front dégarni
   const pepper = new THREE.MeshStandardMaterial({ roughness: .85, map: canvasTex(128, 128, (c) => { c.fillStyle = '#3e3b38'; c.fillRect(0, 0, 128, 128); for (let i = 0; i < 900; i++) { c.fillStyle = Math.random() > .6 ? '#a8a49e' : '#26231f'; c.fillRect(Math.random() * 128, Math.random() * 128, 1.5, 3); } }) });
   hairG.children.slice().forEach(h => hairG.remove(h));
@@ -182,12 +186,16 @@ function makePapa(withHat = true) { return makeChar2({ shirt: '#93acd6', pants: 
   for (const s of [-1, 1]) { const sd = box(.07, .42, 1.15, pepper, .03); sd.position.set(s * .755, 1.0, -.1); hairG.add(sd); }
   const bk = box(1.5, .6, .08, pepper, .03); bk.position.set(0, 1.0, -.72); hairG.add(bk);
   // bonnet de Père Noël (porté de travers, pompon qui pend)
-  if (withHat) { const hat = new THREE.Group(); hat.position.set(0, 1.42, -.05); hat.rotation.z = .12; head.add(hat);
+  if (withHat) { const hat = new THREE.Group(); hat.position.set(0, 1.42, -.05); hat.rotation.z = .05; head.add(hat);
     const red = mat('#d8232a', { roughness: .8 }), fur = mat('#f8f6f2', { roughness: 1 });
     const band = new THREE.Mesh(new THREE.CylinderGeometry(.95, .95, .42, 24), fur); band.scale.z = .95; hat.add(band);
-    const th = -1.25, dx = -Math.sin(th), dy = Math.cos(th); const cone = new THREE.Mesh(new THREE.ConeGeometry(.88, 1.3, 24), red); cone.position.set(dx * .5, .2 + dy * .5 + .3, -.05); cone.rotation.z = th; hat.add(cone);
-    const tip = new THREE.Mesh(new THREE.SphereGeometry(.28, 16, 12), fur); tip.position.set(dx * 1.15, .5 + dy * 1.15, -.05); hat.add(tip);
-    [band, cone, tip].forEach(o => o.castShadow = true); hairG.children.forEach(h => { if (h.position.y > 1.3) h.visible = false; }); }
+    // bonnet souple : tronçons qui suivent une courbe qui retombe sur le côté
+    const lerp_ = (a, b, k) => a + (b - a) * k; const crv = new THREE.CatmullRomCurve3([V(0, .15, 0), V(.05, .75, -.05), V(-.35, 1.12, -.05), V(-.9, .95, .05), V(-1.12, .35, .18), V(-1.1, -.15, .25)]); const N = 48, RS = 28, fr = crv.computeFrenetFrames(N, false), pos = [], idx = [];
+    for (let i = 0; i <= N; i++) { const u = i / N, p = crv.getPoint(u), r = lerp_(.9, .1, Math.pow(u, .8)); for (let j = 0; j <= RS; j++) { const a = j / RS * Math.PI * 2; const n = fr.normals[i].clone().multiplyScalar(Math.cos(a)).add(fr.binormals[i].clone().multiplyScalar(Math.sin(a))); pos.push(p.x + n.x * r, p.y + n.y * r, p.z + n.z * r); } }
+    for (let i = 0; i < N; i++) for (let j = 0; j < RS; j++) { const a = i * (RS + 1) + j, b = a + RS + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); hg.setIndex(idx); hg.computeVertexNormals(); const cone = new THREE.Mesh(hg, new THREE.MeshStandardMaterial({ color: '#d8232a', roughness: .85, side: THREE.DoubleSide })); cone.castShadow = true; hat.add(cone);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(.26, 16, 12), fur); tip.position.copy(crv.getPoint(1)); hat.add(tip);
+    [band, tip].forEach(o => o.castShadow = true); hairG.children.forEach(h => { if (h.position.y > 1.3) h.visible = false; }); }
 } }); }
 const papa = makePapa(true), papaNu = makePapa(false);
 [papa, papaNu].forEach(c => { c.visible = false; c.userData.badge.visible = false; });
