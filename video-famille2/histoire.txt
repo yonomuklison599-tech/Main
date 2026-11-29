@@ -2,6 +2,8 @@
 [serious, formal] Par ordre alphabétique d'auteur. Évidemment.
 [grumbling] On aurait pu juste les laisser par terre...
 [stern, formal] Farid. Dans cette maison, on ne laisse pas Victor Hugo par terre.
+[amused, whispering] Et puis il y a Jean-Paul. Un ami de Catherine et Franck. Personne ne sait d'où il vient. Mais il est toujours là.
+[calm, formal, flat] Bonsoir.
 [very excited] Les cadeaux ! Les cadeaux ! Tout le monde au sapin !
 [composed, strict] Sandrine, nous ne sommes pas dans une cour de récréation.
 [sweet, proud] Moi j'ai tricoté pour tout le monde ! Un pull chacun !
@@ -13,6 +15,7 @@
 [deadpan] Il y a des notes de bas de page.
 [serious] Mehdi : Grammaire du français classique. Pour tes sous-titres.
 [deadpan] ... Merci Franck.
+[calm, formal, flat] Je n'ai rien apporté. [pause] Mais je suis là.
 [sweet, teasing] Farid... j'ai un cadeau rien que pour toi.
 [suspicious, grumpy] Si c'est une bouteille, je la jette par la fenêtre.
 [correcting, formal] On dit : s'il s'agit d'une bouteille.
@@ -23,6 +26,7 @@
 [shouting, outraged] ... LE TRENTE FÉVRIER ?!
 [laughing hard] Elle t'a eu ! Encore !
 [smug, playful] Chaque année, Farid. Chaque année.
+[calm, flat, intrigued] Le trente février... Fascinant.
 [fake serious, on the phone] Allô, Élisabeth ? ... Ah bon ? Le Chiquito devient un salon de thé ?
 [horrified, whispering] Un... salon de thé ?
 [fake serious] Avec des scones. Et de la musique douce.
@@ -38,6 +42,9 @@
 [deadpan] ... Je ne comprends toujours pas ce qu'il y a de drôle.
 [formal, tired] Bien. Il est une heure du matin. Je vous saurais gré de rentrer chez vous.
 [cheerful, protesting] Déjà ? On n'a même pas fait la belote !
+[formal, firm] Jean-Paul, vous aussi.
+[calm, flat] Je dors ici.
+[deadpan, serious] ... Depuis deux mille neuf.
 [grumbling, reluctant] Bon... merci pour le pull.
 [ecstatic] Il le met ! Il le met ! Photo !
 [warm] Joyeux Noël. Et Anaëlle... rendez-vous l'année prochaine.

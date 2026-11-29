@@ -39,6 +39,8 @@ function overlays(t) {
   if (t > at(41) && t < at(42)) { for (let i = 0; i < 3; i++) { const tt = at(41) + 1 + i * .4; if (t > tt && t < tt + .12) { g.save(); g.fillStyle = 'rgba(255,255,255,.75)'; g.fillRect(0, 0, W, H); g.restore(); } } onoma('CLIC !', 540, 360, at(41) + 1, t, '#ffffff', 110, -.05, 2); }
   if (t > at(43) && t < at(44)) onoma('😈', 800, 500, at(43) + .3, t, '#fff', 150, 0, 3);
   if (t > at(44) && t < at(45)) onoma('J’AI PEUR', 540, 380, at(44), t, '#ff3a3a', 120, -.05, 2.5);
+  if (t > lnN(4) && t < lnN(6)) { g.save(); g.translate(540, 300); g.rotate(-.04); pill2('JEAN-PAUL', 0, 0, 84, '#d8c098', '#1c1c22', pop(lnN(4) + .5, t)); g.restore(); if (t > lnN(4) + 3) { g.save(); g.translate(540, 410); g.rotate(.03); pill2('ORIGINE : INCONNUE', 0, 0, 44, '#1c1c22', '#fff', pop(lnN(4) + 3, t)); g.restore(); } }
+  if (t > lnN(45) && t < lnN(47)) { g.save(); g.translate(540, 300); g.rotate(-.04); pill2('DEPUIS 2009', 0, 0, 74, '#d8c098', '#1c1c22', pop(lnN(46) + .4, t)); g.restore(); }
   if (t > at(45)) { const k = pop(at(45) + 2.2, t, .35); if (k > 0) { g.save(); g.translate(540, 380); g.rotate(-.04); g.scale(k, k); txt('JOYEUX NOËL', 0, -40, 120, '#ffffff', 'center', 900, 22); txt('À L’ANNÉE PROCHAINE', 0, 80, 64, '#e8333a', 'center', 900, 14); g.restore(); } }
   speakerTag(t);
 }

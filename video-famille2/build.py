@@ -33,6 +33,6 @@ rend = '\n'.join(pb[k1:r1]).replace('camera.near = .03;', 'camera.near = .03; ca
 fj = open('../video-farid/farid.js').read(); farid_sets = fj[:fj.index('// ---------------------------------------------------------------- chronologie')]
 sj = open('../video-noel/sandrine.js').read(); sand = sj[sj.index('// ================================================================ SANDRINE'):sj.index('const sandrine = makeSandrine')]
 gj = open('../video-sandrine/guirlandes.js').read(); g4 = gj[gj.index('function pose4'):gj.index('// ---------------------------------------------------------------- accessoires')] + gj[gj.index('function xtree'):gj.index('function cartonMesh')]
-fj2 = open('../video-noel/famille.js').read(); fam = fj2[fj2.index('// ================================================================ FAMILLE ÉLARGIE'):fj2.index('const FAM = {')] + fj2[fj2.index('function bigGlasses'):fj2.index('FAM.morgane =')]
+fj2 = open('../video-noel/famille.js').read(); fam = fj2[fj2.index('// ================================================================ FAMILLE ÉLARGIE'):fj2.index('const FAM = {')] + fj2[fj2.index('// --- Jean-Paul'):fj2.index('FAM.jeanpaul =')]
 out = '\n'.join([base, 'let SEPIA = 0;', core, moi, rooms, farid_sets + '\n' + sand + '\n' + g4 + '\n' + fam + '\n' + open('famille2_ep.js').read(), helpers, open('famille2_c.js').read(), caps, rend, 'window.ready = Promise.resolve().then(() => { window.__ready = true; });', 'window.__loaded = true;'])
 open('scene.js', 'w').write(out); print(len(out))

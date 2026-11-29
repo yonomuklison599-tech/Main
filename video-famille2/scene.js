@@ -665,6 +665,12 @@ function makeLillyBeth() { const g_ = new THREE.Group(); const fur = mat('#9ea4a
     for (const k of [-1, 1]) { const wsk = box(.25, .01, .01, wh); wsk.position.set(s * .3, .98 + k * .03, .86); wsk.rotation.z = s * k * .15; g_.add(wsk); } }
   const nose = box(.06, .05, .03, mat('#e89aa8')); nose.position.set(0, 1.0, .88); g_.add(nose);
   const tail = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(0, .7, -.5), V(0, .9, -.8), V(0, 1.4, -.85), V(.1, 1.6, -.7)]), 20, .06, 8), fur); g_.add(tail); g_.traverse(o => o.castShadow = true); g_.scale.setScalar(.95); scene.add(g_); return g_; }
+// --- Jean-Paul : ami de Catherine et Franck, dégarni, costume tweed marron, nœud papillon, toujours là
+function makeJeanPaul() { const c = makeChar2({ shirt: '#6a5a44', pants: '#5a4a38', hair: '#8a8680', hairStyle: 'bald', iris: '#4a4a4a', skin: '#e6bea0', shoe: '#3a2418', scale: 1.0, extras: (root, head, hairG, S, hands) => {
+  suitParts(root, S, '#6a5a44', '#f2eee4', null); const bt = new THREE.Group(); bt.position.set(0, 3.86, .6); root.add(bt); for (const s of [-1, 1]) { const w_ = box(.26, .2, .08, mat('#1e3a6a', { roughness: .4 }), .05); w_.position.x = s * .15; w_.rotation.z = s * .25; bt.add(w_); } bt.add(box(.1, .12, .1, mat('#1e3a6a'), .03));
+  const tw = canvasTex(64, 64, (cc) => { cc.fillStyle = '#6a5a44'; cc.fillRect(0, 0, 64, 64); cc.strokeStyle = 'rgba(0,0,0,.12)'; for (let i = 0; i < 64; i += 4) { cc.beginPath(); cc.moveTo(i, 0); cc.lineTo(i + 8, 64); cc.stroke(); } }); tw.wrapS = tw.wrapT = THREE.RepeatWrapping;
+  root.traverse(o => { if (o.material && o.material.color && o.material.color.getHexString() === '6a5a44') o.material = new THREE.MeshStandardMaterial({ map: tw, roughness: .9 }); });
+  hairG.children.forEach(h => h.material = mat('#9a968e', { roughness: .9 })); glasses(head, '#3a2a1a', false); } }); c.userData.root.scale.x *= .9; return c; }
 function bigGlasses(head, col) { const g_ = new THREE.Group(); head.add(g_); const m = new THREE.MeshPhysicalMaterial({ color: col, roughness: .25, clearcoat: .8, transparent: true, opacity: .95 });
   const rr = (w, h, r) => { const p = new THREE.Shape(); p.moveTo(-w / 2 + r, -h / 2); p.lineTo(w / 2 - r, -h / 2); p.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r); p.lineTo(w / 2, h / 2 - r); p.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); p.lineTo(-w / 2 + r, h / 2); p.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); p.lineTo(-w / 2, -h / 2 + r); p.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2); return p; };
   for (const s of [-1, 1]) { const sh = rr(.56, .46, .14); sh.holes.push(rr(.44, .34, .1)); const f = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: .05, bevelEnabled: true, bevelSize: .012, bevelThickness: .012, bevelSegments: 2 }), m); f.position.set(s * .33, .74, .72); g_.add(f);
@@ -782,10 +788,11 @@ function setBooks(t, t0) { const D = new THREE.Object3D(); BOOKS.forEach((b, i) 
       else { rz = -ang; y = b.y + Math.cos(ang) * b.h / 2; x = bx + .3 + Math.sin(ang) * b.h / 2; if (fall > 0) { y = Math.max(.1 + (i % 5) * .02, y - 9.8 * fall * fall); x += Math.min(1.6, fall * 3); } } }
     D.position.set(x, y, z); D.rotation.set(rx, 0, rz); D.scale.set(b.w, b.h, b.d); D.updateMatrix(); bookIm.setMatrixAt(i, D.matrix); }); bookIm.instanceMatrix.needsUpdate = true; }
 // ---------------------------------------------------------------- PARTIE 2 : accessoires
-const LS = [0, 10, 15, 23, 35, 44, 54, 64, 67, 75, 88, 105, 112, 121, 129, 131, 139, 149, 155, 158, 166, 171, 175, 178, 182, 187, 198, 202, 210, 214, 225, 237, 245, 252, 259, 275, 280, 282, 293, 308, 316, 321, 328, 335, 339, 341];
+const META = {"LS": [0, 10, 15, 23, 35, 58, 59, 68, 78, 88, 91, 99, 112, 129, 136, 145, 153, 155, 163, 171, 181, 187, 190, 198, 203, 207, 210, 214, 219, 223, 234, 238, 246, 250, 261, 273, 281, 288, 295, 311, 316, 318, 329, 344, 352, 355, 358, 362, 367, 374, 381, 385, 387], "N2O": [0, 1, 2, 3, -1, -1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, -1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, -1, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, -1, -1, -1, 40, 41, 42, 43, 44, 45], "SPK": ["MEHDI", "FRANCK", "FARID", "CATHERINE", "MEHDI", "JEAN-PAUL", "SANDRINE", "CATHERINE", "MAMIE", "FARID", "MAMIE", "PAPI", "FRANCK", "MORGANE", "FRANCK", "FRANCK", "MEHDI", "JEAN-PAUL", "ANAËLLE", "FARID", "CATHERINE", "FARID", "ANAËLLE", "FARID", "ANAËLLE", "FARID", "SANDRINE", "ANAËLLE", "JEAN-PAUL", "ANAËLLE", "FARID", "ANAËLLE", "FARID", "CATHERINE", "MEHDI", "MEHDI", "ANAËLLE", "MORGANE", "MEHDI", "FRANCK", "TOUS", "FRANCK", "CATHERINE", "PAPI", "CATHERINE", "JEAN-PAUL", "FRANCK", "FARID", "SANDRINE", "MEHDI", "ANAËLLE", "FARID", "CATHERINE"]}; const LS = META.LS, N2O = META.N2O; const O2N = []; N2O.forEach((o, k) => { if (o >= 0) O2N[o] = k; });
+const jeanpaul = makeJeanPaul(); jeanpaul.userData.badge.visible = false; jeanpaul.visible = false; CAST['JEAN-PAUL'] = jeanpaul; SPC['JEAN-PAUL'] = '#d8c098'; NAMES['JEAN-PAUL'] = 'JEAN-PAUL';
 const GIFTS2 = []; const giftCol = ['#c8102a', '#1e5a3a', '#d8b060', '#2a64d8', '#7a3ab8', '#e87a3a', '#c8102a', '#1e5a3a', '#2a64d8'];
 Object.entries(SEATS).forEach(([who, [x, z, ry]], i) => { const g_ = new THREE.Group(); const b = box(.7, .5, .6, mat(giftCol[i], { roughness: .5 }), .04); g_.add(b); const r1 = box(.72, .52, .1, mat('#f4e8c8', { metalness: .3, roughness: .4 })); g_.add(r1); const r2 = box(.1, .52, .62, mat('#f4e8c8', { metalness: .3, roughness: .4 })); g_.add(r2);
-  const bow = new THREE.Mesh(new THREE.TorusGeometry(.1, .035, 6, 12), mat('#f4e8c8')); bow.position.y = .3; g_.add(bow); const px = ry === -Math.PI / 2 ? x - 1.5 : x + .5, pz = z < -1 ? -2.0 : z > 0 ? 0 : z; g_.position.set(APT.x + px, TY + .32, APT.z + pz); g_.rotation.y = i * .4; scene.add(g_); g_.visible = false; GIFTS2.push(g_); });
+  const bow = new THREE.Mesh(new THREE.TorusGeometry(.1, .035, 6, 12), mat('#f4e8c8')); bow.position.y = .3; g_.add(bow); const px = ry === -Math.PI / 2 ? x - 1.6 : x + .75, pz = z < -1 ? -1.55 : z > 0 ? -.45 : z - .7; g_.position.set(APT.x + px, TY + .32, APT.z + pz); g_.rotation.y = i * .4; g_.scale.setScalar(.75); scene.add(g_); g_.visible = false; GIFTS2.push(g_); });
 const reindeerTex = canvasTex(256, 256, (c) => { c.fillStyle = '#b3122a'; c.fillRect(0, 0, 256, 256); c.fillStyle = '#fff'; for (let x = 0; x < 256; x += 32) { c.save(); c.translate(x + 16, 22); c.rotate(.785); c.fillRect(-6, -6, 12, 12); c.restore(); c.save(); c.translate(x + 16, 234); c.rotate(.785); c.fillRect(-6, -6, 12, 12); c.restore(); }
   c.fillStyle = '#7a4a2a'; c.beginPath(); c.ellipse(128, 140, 46, 56, 0, 0, 7); c.fill(); c.fillRect(84, 60, 10, 40); c.fillRect(162, 60, 10, 40); c.fillRect(70, 60, 30, 8); c.fillRect(156, 60, 30, 8); c.fillStyle = '#fff'; c.beginPath(); c.arc(112, 125, 8, 0, 7); c.arc(144, 125, 8, 0, 7); c.fill(); c.fillStyle = '#111'; c.beginPath(); c.arc(112, 125, 4, 0, 7); c.arc(144, 125, 4, 0, 7); c.fill(); });
 const faridPull = box(2.1, 2.02, 1.14, new THREE.MeshStandardMaterial({ map: reindeerTex, roughness: .9 }), .26); faridPull.position.y = 3; faridF.userData.root.add(faridPull); faridPull.visible = false;
@@ -799,10 +806,11 @@ const tolstoiBox = (() => { const g_ = new THREE.Group(); const m = mat('#b8885a
   const lb = new THREE.Mesh(new THREE.PlaneGeometry(1.2, .4), new THREE.MeshBasicMaterial({ map: canvasTex(256, 90, (c) => { c.fillStyle = '#b8885a'; c.fillRect(0, 0, 256, 90); c.fillStyle = '#3a2010'; c.font = "900 52px 'Inter Display'"; c.textAlign = 'center'; c.fillText('TOLSTOÏ', 128, 64); }) })); lb.position.set(0, .45, .65); g_.add(lb); g_.position.set(APT.x - 9, 0, APT.z + 1.5); scene.add(g_); return g_; })();
 // ---------------------------------------------------------------- chronologie
 const w = i => CAP[Math.min(i, CAP.length - 1)].t + VO, we = i => CAP[Math.min(i, CAP.length - 1)].e + VO;
-const ln = k => w(LS[k]);
+const lnN = k => w(LS[k]); const ln = k => lnN(O2N[k]);
 let CAMI_ = 5, SHAKE = 0;
 function speakerAt(t) { let s = null; for (const c of CAP) { if (c.t + VO - .05 <= t && t <= c.e + VO + .15) s = c.sp; if (c.t + VO > t) break; } return s; }
-function lineAt(t) { let k = 0; for (let j = 0; j < LS.length; j++) if (t >= ln(j) - .05) k = j; return k; }
+function lineN(t) { let k = 0; for (let j = 0; j < LS.length; j++) if (t >= lnN(j) - .05) k = j; return k; }
+function lineAt(t) { let k = lineN(t); while (k > 0 && N2O[k] < 0) k--; return N2O[k]; }
 function seatChar(key, ch, pose = 'sitT', t = 0, expr = 'smile') { const [x, z, ry] = SEATS[key]; place2(ch, APT.x + x, seatY(ch), APT.z + z, ry); pose5(ch, pose, t); sit(ch); setFace2(ch, expr, false, t); }
 function update(t) {
   ALL2.forEach(c => { c.visible = false; c.scale.setScalar(1); c.userData.badge.visible = false; }); PROPS.forEach(p => p.visible = false); mona.visible = lilly.visible = false; antlers.visible = false; bread.visible = false; snowIm.visible = false;
@@ -824,7 +832,9 @@ function update(t) {
   if (L === 38) { E.CATHERINE = 'focus'; } if (L === 39) { E.PAPI = 'shock'; P.PAPI = 'shrug'; }
   if (L >= 40) { E.FARID = 'grumpy'; } if (L === 41) { P.SANDRINE = 'phoneUp'; sandPhone.visible = true; E.SANDRINE = 'laugh'; }
   if (L >= 43) { E['ANAËLLE'] = 'smug'; } if (L === 44) { E.FARID = 'shock'; } if (L === 45) { E.CATHERINE = 'worried'; P.CATHERINE = 'migraine'; E.FARID = 'shock'; }
-  Object.entries(CAST).forEach(([k, ch]) => seatChar(k, ch, P[k], t + k.length, E[k]));
+  Object.entries(CAST).forEach(([k, ch]) => { if (SEATS[k]) seatChar(k, ch, P[k], t + k.length, E[k]); });
+  // Jean-Paul : toujours là, à un endroit différent selon le moment
+  { const spots = [[-9.5, -6.8, .3], [-11.2, 4.2, 1.4], [10.4, -6.2, -.4], [8.6, -1.0, -1.57], [-7.6, -5.4, .5], [3.8, -5.6, .1], [11.8, 3.6, -1.2], [-12.4, -2.0, 1.4]]; const kN = lineN(t); const sp_ = spots[(Math.floor(kN / 3)) % spots.length]; place2(jeanpaul, A.x + sp_[0], 0, A.z + sp_[1], sp_[2]); pose5(jeanpaul, 'idle', t); setFace2(jeanpaul, 'neutral', false, t); }
   if (L === 4) { const [x, z] = SEATS.SANDRINE; place2(sandF, A.x + x, 0, A.z + z - .9, 0); pose5(sandF, 'cheer', t); setFace2(sandF, 'laugh', false, t); }
   if (L >= 10 && L <= 14) { const [x, z] = SEATS.FRANCK; place2(franck, A.x + x, 0, A.z + z - .9, 0); pose5(franck, 'present', t); setFace2(franck, 'focus', false, t); }
   // Lilly Beth dans le carton Tolstoï ; Mona sous la table
@@ -835,13 +845,14 @@ function update(t) {
 }
 // ---------------------------------------------------------------- plans
 const FR = { macro: [2.6, .15, 34], cu: [5.0, .25, 32], mcu: [6.6, .45, 36], ms: [8.6, 1.0, 38], fs: [13, 2.2, 40], ws: [22, 4, 44], grp: [16, 3.4, 40] };
-const SUBJ = { mehdi: () => moi, farid: () => faridF, sandrine: () => sandF, catherine: () => catherine, franck: () => franck, anaelle: () => anaelle, papi: () => papi, mamie: () => mamie, morgane: () => morgane };
+const SUBJ = { jeanpaul: () => jeanpaul, mehdi: () => moi, farid: () => faridF, sandrine: () => sandF, catherine: () => catherine, franck: () => franck, anaelle: () => anaelle, papi: () => papi, mamie: () => mamie, morgane: () => morgane };
 const SH = { MEHDI: 'mehdi', FARID: 'farid', SANDRINE: 'sandrine', CATHERINE: 'catherine', FRANCK: 'franck', 'ANAËLLE': 'anaelle', PAPI: 'papi', MAMIE: 'mamie', MORGANE: 'morgane' };
 function buildShots() {
   const S = []; const A = (k, subj, fr, yaw = 0, part, move = 'push', dt = 0) => S.push({ t: (k < 0 ? 0 : ln(k)) + dt, subj, fr, yaw, part, move });
   const P = APT, T = `@${APT.x},${TY + .6},${APT.z - 1}`;
-  const SPK = ['MEHDI', 'FRANCK', 'FARID', 'CATHERINE', 'SANDRINE', 'CATHERINE', 'MAMIE', 'FARID', 'MAMIE', 'PAPI', 'FRANCK', 'MORGANE', 'FRANCK', 'FRANCK', 'MEHDI', 'ANAËLLE', 'FARID', 'CATHERINE', 'FARID', 'ANAËLLE', 'FARID', 'ANAËLLE', 'FARID', 'SANDRINE', 'ANAËLLE', 'ANAËLLE', 'FARID', 'ANAËLLE', 'FARID', 'CATHERINE', 'MEHDI', 'MEHDI', 'ANAËLLE', 'MORGANE', 'MEHDI', 'FRANCK', 'TOUS', 'FRANCK', 'CATHERINE', 'PAPI', 'FARID', 'SANDRINE', 'MEHDI', 'ANAËLLE', 'FARID', 'CATHERINE'];
-  SPK.forEach((sp, k) => { const fr = ['farid'].includes(SH[sp]) && [22, 28, 44].includes(k) ? 'cu' : 'mcu'; if (sp === 'TOUS') A(k, T, 'grp', 0, null, 'push'); else A(k, SH[sp], fr, (k % 3 - 1) * 12, null, k % 2 ? 'static' : 'push'); });
+  const A2 = (kN, subj, fr, yaw = 0, part, move = 'push', dt = 0) => S.push({ t: lnN(kN) + dt, subj, fr, yaw, part, move });
+  META.SPK.forEach((sp, kN) => { if (sp === 'TOUS') A2(kN, T, 'grp', 0, null, 'push'); else if (sp === 'JEAN-PAUL') A2(kN, 'jeanpaul', 'mcu', 0, null, 'push'); else { const k = N2O[kN]; const fr = sp === 'FARID' && [22, 28, 44].includes(k) ? 'cu' : 'mcu'; A2(kN, SH[sp], fr, ((kN % 3) - 1) * 12, null, kN % 2 ? 'static' : 'push'); } });
+  A2(4, 'jeanpaul', 'ms', 0, 'body', 'push');
   A(-1, `@${P.x},3.2,${P.z - 6}`, 'ws', 0, null, 'pan'); A(0, `@${P.x},3.0,${P.z - 7.5}`, 'ws', 0, null, 'pan', .1); A(2, T, 'grp', 0, null, 'static', 1.6);
   A(4, 'sandrine', 'ms', 0, 'body', 'push'); A(6, T, 'grp', 0, null, 'push', 1.2); A(10, 'franck', 'ms', 0, 'body', 'push'); A(30, T, 'grp', 0, null, 'static');
   A(34, `@${P.x - 9},.9,${P.z + 1.5}`, 'ms', 0, null, 'push'); A(35, `@${P.x - 9},.9,${P.z + 1.5}`, 'mcu', 0, null, 'static', 1.2); A(40, 'farid', 'ms', 0, 'body', 'push'); A(42, T, 'grp', 0, null, 'push');
@@ -919,6 +930,8 @@ function overlays(t) {
   if (t > at(41) && t < at(42)) { for (let i = 0; i < 3; i++) { const tt = at(41) + 1 + i * .4; if (t > tt && t < tt + .12) { g.save(); g.fillStyle = 'rgba(255,255,255,.75)'; g.fillRect(0, 0, W, H); g.restore(); } } onoma('CLIC !', 540, 360, at(41) + 1, t, '#ffffff', 110, -.05, 2); }
   if (t > at(43) && t < at(44)) onoma('😈', 800, 500, at(43) + .3, t, '#fff', 150, 0, 3);
   if (t > at(44) && t < at(45)) onoma('J’AI PEUR', 540, 380, at(44), t, '#ff3a3a', 120, -.05, 2.5);
+  if (t > lnN(4) && t < lnN(6)) { g.save(); g.translate(540, 300); g.rotate(-.04); pill2('JEAN-PAUL', 0, 0, 84, '#d8c098', '#1c1c22', pop(lnN(4) + .5, t)); g.restore(); if (t > lnN(4) + 3) { g.save(); g.translate(540, 410); g.rotate(.03); pill2('ORIGINE : INCONNUE', 0, 0, 44, '#1c1c22', '#fff', pop(lnN(4) + 3, t)); g.restore(); } }
+  if (t > lnN(45) && t < lnN(47)) { g.save(); g.translate(540, 300); g.rotate(-.04); pill2('DEPUIS 2009', 0, 0, 74, '#d8c098', '#1c1c22', pop(lnN(46) + .4, t)); g.restore(); }
   if (t > at(45)) { const k = pop(at(45) + 2.2, t, .35); if (k > 0) { g.save(); g.translate(540, 380); g.rotate(-.04); g.scale(k, k); txt('JOYEUX NOËL', 0, -40, 120, '#ffffff', 'center', 900, 22); txt('À L’ANNÉE PROCHAINE', 0, 80, 64, '#e8333a', 'center', 900, 14); g.restore(); } }
   speakerTag(t);
 }
