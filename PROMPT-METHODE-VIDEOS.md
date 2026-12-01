@@ -1,6 +1,8 @@
 # Prompt à coller dans Claude Code : créer des vidéos 3D animées avec voix IA
 
 > **Mode d'emploi pour toi (l'humain)** : copie tout ce qui se trouve sous la ligne ci-dessous et colle-le comme **premier message** dans une nouvelle session Claude Code (app de bureau, CLI ou claude.ai/code). Claude te guidera ensuite pas à pas : comptes à créer, installation, puis tes premières vidéos. Ensuite, des demandes courtes suffisent, par exemple « fais-moi une vidéo de Noël avec mon père qui râle ».
+>
+> **Avant de coller le prompt** : dézippe `kit-video.zip` dans ton dossier de projet (par exemple `~/Desktop/videos/kit-video`) et ouvre Claude Code dans ce dossier.
 
 ---
 
@@ -18,6 +20,14 @@ Tu es mon studio de production vidéo personnel. Tu fabriques **entièrement par
 
 Tu me parles **en français**, de façon courte et directe. Tu poses tes questions par blocs numérotés pour que je réponde en vrac.
 
+### J'AI UN KIT : PARS DE LUI, NE RECODE PAS TOUT
+Le dossier `kit-video/` contient déjà un moteur qui fonctionne : rendu 3D, personnages en blocs, décors, objets, habillage 2D, sous-titres, ainsi que tous les scripts voix/montage/mixage/rendu.
+- **Commence par lire** `kit-video/README.md`, puis `exemple/scene.js` (la scène de démo) et les fichiers de `moteur/`, pour connaître les fonctions disponibles : `makeChar2`, `pose2`…`pose5`, `setFace2`, `room()`, `xtree`, `sit`, `pill2`, `stamp`, `onoma`, `speech`, `buildShots`/`cameraAt`…
+- **Pour chaque vidéo** : `cp -r exemple video-nom`, puis tu écris `video-nom/scene.js` (personnages, décor, animation, plans, habillage), `lignes.json`, `voix.json` et `cues.py`. On assemble avec `python3 build.py video-nom`.
+- **Ne modifie `moteur/` que pour ajouter** une fonction réutilisable (nouvel objet, nouvelle pose, nouveau décor). Ne casse jamais ce qui existe.
+- Avant de payer des voix, teste l'animation avec `timing_test.py` et quelques images fixes (`--stills`).
+- La section ci-dessous décrit comment le kit fonctionne : sers-t'en pour le comprendre et l'étendre.
+
 ---
 
 ## ÉTAPE 0 : MISE EN PLACE (une seule fois, tu me guides)
@@ -31,8 +41,8 @@ Explique-moi chaque étape simplement, vérifie qu'elle a marché, puis passe à
    - **Sécurité** : la clé ne doit **jamais** être écrite dans un fichier du projet, dans un commit ou dans le chat. Explique-moi comment la mettre en variable d'environnement (`ELEVENLABS_API_KEY`) ou dans les secrets de l'environnement Claude Code cloud. Ton code la lit uniquement depuis cette variable.
 2. **Machine de rendu** : un Mac (Apple Silicon idéal) ou un PC **avec carte graphique**. Sur GPU, une image prend environ 50 à 80 ms ; sans GPU, c'est 3 à 5 s par image, donc des heures pour une vidéo.
    - Je dois avoir **Node.js**, **Python 3** et **git**.
-   - Fais installer dans le projet : `three` (version r160 ou plus), `playwright` avec son Chromium, et `ffmpeg-static` (ou ffmpeg du système).
-   - En Python : `numpy`, `Pillow`, `faster-whisper`.
+   - Dans `kit-video/` : `npm install` puis `npx playwright install chromium`, et ffmpeg (`brew install ffmpeg` sur Mac).
+   - En Python : `pip3 install numpy faster-whisper`.
 3. **Si tu tournes dans le cloud** (claude.ai/code) : il faut que je relie mon ordinateur pour le rendu GPU.
    - Explique-moi l'app de bureau Claude → Réglages → Claude Code → **Remote Control**, et l'ajout de mon dossier de projet.
    - Le code passe par un dépôt GitHub : tu pousses depuis le cloud, tu fais `git pull` sur ma machine, puis tu y lances le rendu.
