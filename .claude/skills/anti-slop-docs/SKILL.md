@@ -1,9 +1,13 @@
 ---
 name: anti-slop-docs
-description: Règles de design pour que les présentations, PDF, documents, rapports, affiches, CV et visuels aient l'air conçus par un designer et pas générés par une IA. À utiliser pour toute création ou refonte de slides (pptx), PDF, document mis en page ou affiche, et dès que l'utilisateur demande quelque chose de « moins IA », « plus pro », « plus designé », « plus clean » ou « plus premium ». S'utilise EN PLUS des skills de format (pptx, pdf, docx) : eux fabriquent le fichier, celui-ci décide de l'allure. Si une marque est nommée, awesome-design-md fournit le style et ces règles s'appliquent par-dessus. Pas pour les sites web (hallmark) ni les vidéos (studio-video).
+description: "Règles pour des slides, PDF, documents, affiches et CV qui ne font pas « IA ». Pour toute création ou refonte de ces supports, ou toute demande « moins IA » / « plus pro »."
 ---
 
 # Anti-slop docs
+
+## Quand l'utiliser
+
+Pour toute création ou refonte de slides (pptx), PDF, document mis en page, affiche ou CV, et dès que l'utilisateur demande quelque chose de « moins IA », « plus pro », « plus designé », « plus clean » ou « plus premium ». S'utilise EN PLUS des skills de format (pptx, pdf, docx) : eux fabriquent le fichier, celui-ci décide de l'allure. Si une marque est nommée, awesome-design-md fournit le style et ces règles s'appliquent par-dessus. Pas pour les sites web (hallmark) ni les vidéos (studio-video).
 
 Inspiré de la philosophie du skill Hallmark (Together AI, licence MIT), adapté aux documents
 et aux slides.

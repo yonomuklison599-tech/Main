@@ -1,9 +1,13 @@
 ---
 name: awesome-design-md
-description: Collection de 84 fichiers DESIGN.md (systèmes de design inspirés de marques et sites comme Apple, Stripe, Linear, Vercel, Notion, Spotify, Tesla, Nike, Airbnb...). À utiliser UNIQUEMENT quand l'utilisateur nomme une marque ou un site dont il veut le style, la DA ou l'identité visuelle, quel que soit le support (site, page, interface, document, présentation, affiche, email, visuel), ou quand il veut un DESIGN.md. Sans marque nommée, ne pas l'utiliser. Il fournit le style ; hallmark (site web) ou anti-slop-docs (slides, PDF, documents) l'appliquent par-dessus leurs règles de qualité.
+description: "Style/DA d'une marque nommée (Apple, Stripe, Nike… 84 DESIGN.md). Seulement si une marque ou un site est nommé, pour tout support : site, slides, PDF, doc, affiche."
 ---
 
 # Awesome DESIGN.md
+
+## Quand l'utiliser
+
+UNIQUEMENT quand l'utilisateur nomme une marque ou un site dont il veut le style, la DA ou l'identité visuelle, quel que soit le support, ou quand il veut un DESIGN.md. Sans marque nommée, ne pas l'utiliser. Ce skill fournit le style ; hallmark (site web) ou anti-slop-docs (slides, PDF, documents) l'appliquent par-dessus leurs règles de qualité.
 
 Source : https://github.com/VoltAgent/awesome-design-md (licence MIT, voir `LICENSE`).
 

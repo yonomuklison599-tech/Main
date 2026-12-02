@@ -1,13 +1,13 @@
 ---
 name: hallmark
-description: "Design skill for websites, web pages, landing pages and web UI that look designed, not generated. Use when the user asks to build or design a new website, web page or web interface, or names Hallmark. Not for videos (studio-video), nor for documents, PDF, slides or posters (anti-slop-docs). If the user names a brand style, awesome-design-md supplies the DESIGN.md and Hallmark treats it as the locked system. Never use it on an existing design unless the user names Hallmark, as in `/hallmark redesign <path>`."
-argument-hint: "<prompt> | redesign <path> | audit <path>"
-version: 2.0.0
-metadata:
-  opencode/slash: "true"
+description: "Design of new websites, web pages and web UI that look designed, not AI-generated. Web only: not for slides, PDF, documents, posters or videos."
 ---
 
 # Hallmark
+
+## Scope
+
+Use when the user asks to build or design a new website, web page or web interface, or names Hallmark. Not for videos (studio-video), nor for documents, PDF, slides or posters (anti-slop-docs). If the user names a brand style, awesome-design-md supplies the DESIGN.md and Hallmark treats it as the locked system. Never use it on an existing design unless the user names Hallmark, as in `/hallmark redesign <path>`.
 
 Makes the UIs a coding assistant generates look made, not generated: a hard floor against the defaults every model was trained into, a dealt direction so consecutive builds do not converge, one idea per screen. Above the floor the page is yours: you are a capable designer.
 

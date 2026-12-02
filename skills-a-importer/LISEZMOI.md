@@ -14,11 +14,16 @@ Combinaisons prévues :
 - « Refais cette présentation pour qu'elle fasse moins IA » → anti-slop-docs + pptx intégré.
 - « Nouvelle vidéo Dans cette ville » → studio-video seul.
 
-## Installation (depuis un ordinateur)
+## Installation (une seule fois, depuis le Mac)
 
-1. claude.ai → Paramètres → Capacités : activer **l'exécution de code**.
-2. Personnaliser → Skills → **+** → importer les 5 ZIP **tel quel** (un par skill).
+1. Ouvrir **claude.ai/customize/skills** dans le navigateur.
+   Si la page est vide ou grisée : claude.ai → Paramètres → Capacités → activer
+   « Exécution de code et création de fichiers » (ou « Créer et modifier des fichiers »).
+2. **+** → **Créer un skill** → **Importer un skill** → choisir un ZIP. Recommencer pour les 5.
 3. Vérifier que les 5 sont activés.
+
+Ils sont alors disponibles dans le chat, Cowork et Claude Code (synchronisation automatique,
+Claude Code v2.1.273 ou plus récent ; taper `/skills` pour vérifier).
 
 ## Les copies dans le dépôt
 

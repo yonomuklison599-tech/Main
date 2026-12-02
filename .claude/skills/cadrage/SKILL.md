@@ -1,9 +1,13 @@
 ---
 name: cadrage
-description: Pose les bonnes questions AVANT de produire, pour éviter un résultat à côté de la plaque. À utiliser automatiquement quand la demande est une création importante (projet, document long, présentation, campagne, stratégie, plan, script) et qu'il manque des informations qui changeraient vraiment le résultat. Ne pas utiliser pour une petite demande, une demande déjà précise, une correction, ou quand l'utilisateur dit « vas-y » / « fais au mieux ». Ne pas utiliser quand studio-video ou hallmark s'appliquent : ils mènent leur propre étape de questions. Aussi quand l'utilisateur dit « challenge-moi », « grille-moi » ou « pose-moi des questions ».
+description: "Questions courtes avant une grosse création floue (doc long, présentation, stratégie, plan). Pas pour une demande précise, une petite tâche, « vas-y », une vidéo ou un site."
 ---
 
 # Cadrage
+
+## Quand l'utiliser
+
+Quand la demande est une création importante et qu'il manque des informations qui changeraient vraiment le résultat. Ne pas utiliser pour une petite demande, une demande déjà précise, une correction, ou quand l'utilisateur dit « vas-y » / « fais au mieux ». Ne pas utiliser quand studio-video ou hallmark s'appliquent : ils mènent leur propre étape de questions. Aussi quand l'utilisateur dit « challenge-moi », « grille-moi » ou « pose-moi des questions ».
 
 Adapté du skill `grilling` de Matt Pocock (licence MIT, voir `LICENSE`).
 
