@@ -1,6 +1,6 @@
 ---
 name: hallmark
-description: "Design skill for websites, web pages, landing pages and web UI that look designed, not generated. Use when the user asks to build or design a new website, web page or web interface, or names Hallmark. Not for videos (studio-video), documents, slides or posters. If the user names a brand style, awesome-design-md supplies the DESIGN.md and Hallmark treats it as the locked system. Never use it on an existing design unless the user names Hallmark, as in `/hallmark redesign <path>`."
+description: "Design skill for websites, web pages, landing pages and web UI that look designed, not generated. Use when the user asks to build or design a new website, web page or web interface, or names Hallmark. Not for videos (studio-video), nor for documents, PDF, slides or posters (anti-slop-docs). If the user names a brand style, awesome-design-md supplies the DESIGN.md and Hallmark treats it as the locked system. Never use it on an existing design unless the user names Hallmark, as in `/hallmark redesign <path>`."
 argument-hint: "<prompt> | redesign <path> | audit <path>"
 version: 2.0.0
 metadata:
