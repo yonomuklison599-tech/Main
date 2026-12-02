@@ -25,10 +25,11 @@ Combinaisons prévues :
 Ils sont alors disponibles dans le chat, Cowork et Claude Code (synchronisation automatique,
 Claude Code v2.1.273 ou plus récent ; taper `/skills` pour vérifier).
 
-## Les copies dans le dépôt
+## Sources
 
-Les mêmes skills sont dans `.claude/skills/` : les sessions Claude Code ouvertes sur ce dépôt
-les chargent automatiquement (une fois la branche fusionnée dans la branche principale).
+Les dossiers source des 5 skills sont dans `sources/` (archive, non chargée par Claude, pour
+éviter les doublons avec les skills synchronisés depuis le compte claude.ai).
 
-Si `RECETTE.md` change, régénérer `studio-video.zip` pour mettre la copie à jour
-(dans Claude Code, la version du dépôt est toujours prioritaire).
+Pour modifier un skill : éditer `sources/<skill>/`, refaire le ZIP
+(`cd sources && zip -qr ../<skill>.zip <skill>`), puis le réimporter sur claude.ai.
+Si `RECETTE.md` change, mettre à jour `sources/studio-video/references/recette.md` et réimporter.
