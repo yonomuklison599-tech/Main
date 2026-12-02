@@ -1,6 +1,6 @@
 ---
 name: awesome-design-md
-description: Collection de 84 fichiers DESIGN.md (systèmes de design inspirés de marques et sites comme Apple, Stripe, Linear, Vercel, Notion, Spotify, Tesla, Nike, Airbnb...). À utiliser dès que l'utilisateur demande un rendu visuel "dans le style / la DA / l'identité visuelle de" une marque ou un site, quel que soit le support - site, landing page, interface, composant, document, présentation, affiche, email, visuel - ou veut un DESIGN.md pour son projet.
+description: Collection de 84 fichiers DESIGN.md (systèmes de design inspirés de marques et sites comme Apple, Stripe, Linear, Vercel, Notion, Spotify, Tesla, Nike, Airbnb...). À utiliser UNIQUEMENT quand l'utilisateur nomme une marque ou un site dont il veut le style, la DA ou l'identité visuelle, quel que soit le support (site, page, interface, document, présentation, affiche, email, visuel), ou quand il veut un DESIGN.md. Sans marque nommée, ne pas l'utiliser. Pour un site web, il fournit le DESIGN.md et hallmark construit la page en le respectant.
 ---
 
 # Awesome DESIGN.md
