@@ -269,3 +269,17 @@ SHOTS
 ```
 realistic, live action, 3D render, photo, blurry, low detail, deformed hands, extra fingers, deformed car, wrong car model, wrong wheels, extra exhaust tips, missing red grille trim line, glowing red grille line, extra LED lights in the bumper, headphones, inconsistent faces, inconsistent car design, watermark, random text, subtitles
 ```
+
+### Prompt A v2 — image de départ, style anime du reel (remplace le prompt A)
+
+Références (4) : 00_style_anime_voiture, 00_style_anime_rue (style uniquement), 05_mehdi_visage, 01_polo_face.
+
+```
+2D Japanese TV anime screenshot, exactly the same art style as the first two reference images: hand-drawn cel animation, clean thin dark outlines, flat colors with one or two hard-edged shadow tones, simple crisp highlights, painted anime background, bright summer light. NOT photorealistic, NOT 3D, NOT a render, NOT a retouched photo. Use the first two images ONLY for the drawing style, never copy their cars or characters.
+
+16:9 frame. Big crossroad in a Tokyo electronics district on a sunny summer afternoon: deep blue sky with big white cumulus clouds, walls of vertical shop signs in pink, yellow, cyan and red with invented Japanese lettering, giant screens, hanging red traffic lights, overhead wires, vending machines, wide zebra crossing.
+
+Low three-quarter front view of Mehdi's car, drawn as an anime car with clean lines: a black 2020 Volkswagen Polo GTI hatchback stopped just before the zebra crossing at the red light. Glossy black paint shown with flat anime reflections of the colorful signs. Thin black grille with a thin red painted GTI line (not a light) running into the slim headlights, small GTI badge and VW logo on the grille, thin white LED daytime line under each headlight, black honeycomb lower grille, black front lip, 18-inch swirl-spoke silver wheels with black pockets and red brake calipers. French plate "HF-554-ZN".
+
+Behind the windshield, on the left-hand driver seat (right side of the image), Mehdi drawn as an anime character based on the face reference: slim 21-year-old young man, light skin, medium-length slightly wavy light brown hair swept back with loose strands on the forehead, thin mustache and short chin beard, calm bored half-closed eyes, black T-shirt with a small yellow chest print, thin silver chain. Ignore the yellow clock digits on the face photo. He is alone in the car.
+```
