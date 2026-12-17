@@ -17,7 +17,8 @@ Histoire, persos et voitures : les nôtres. Voix en japonais (générées par Kl
 
 ## 2. Ma voiture — fiche
 
-**Volkswagen Polo VI GTI (AW, 2020), noire** — d'après les photos et vidéos de Mehdi (v2)
+**Volkswagen Polo VI GTI (AW, 2020), 2.0 TSI 200 ch, boîte DSG6, noire** — d'après les photos, vidéos et infos de Mehdi (v3)
+Options : toit ouvrant panoramique en verre, jantes 18" Brescia, sièges Alcantara, 2 sorties d'échappement inox Ø 90 mm.
 
 Extérieur
 - Petite citadine 5 portes, noir profond très brillant (effet miroir : reflète les enseignes et le ciel).
@@ -25,8 +26,9 @@ Extérieur
 - Phares LED étirés, intérieur noir ; bouclier avant noir avec grande grille **nid d'abeille**, antibrouillards ronds dans des inserts noirs, lame avant noire.
 - Rétroviseurs noirs, poignées couleur caisse, fine baguette de vitre ; **vitres arrière teintées** foncées.
 - Petit badge **GTI rouge** sur l'aile avant, derrière la roue avant.
-- Arrière : grand **becquet de toit noir brillant**, feux LED rouges en deux parties (carrosserie + hayon), badge **GTI rouge** sur le hayon, diffuseur noir, **double sortie d'échappement chromée côté gauche**.
-- Jantes 18" : **5 doubles branches en tourbillon** (effet turbine), face **argent diamantée** et creux **noir brillant**, cache-moyeu VW, **étriers rouges**, disques percés, pneus Hankook Ventus.
+- **Toit ouvrant panoramique en verre** teinté noir (reflète le ciel et les enseignes ; vu de l'intérieur : vue sur le ciel et les buildings).
+- Arrière : grand **becquet de toit noir brillant** avec antenne fine, 3e feu stop sous le becquet, essuie-glace arrière, feux LED rouges en deux parties (carrosserie + hayon) avec clignotant orange, logo VW chromé au centre du hayon, badge **GTI rouge à liseré chromé** en bas à gauche du hayon, bouclier noir brillant, diffuseur noir nid d'abeille, **deux grosses sorties d'échappement rondes en inox poli Ø 90 mm, côte à côte, côté gauche**.
+- Jantes 18" **Brescia** : **5 doubles branches en tourbillon** (effet turbine), face **argent diamantée** et creux **noir brillant**, cache-moyeu VW, **étriers rouges**, disques percés, pneus Hankook Ventus.
 - Aucune plaque d'immatriculation visible (plaques vides ou floues).
 
 Intérieur
@@ -35,7 +37,7 @@ Intérieur
 - Grand écran tactile central (carte GPS type CarPlay + musique en cours).
 - **Diffuseur de parfum Rituals** clipsé sur l'aération centrale (détail perso).
 - Clim digitale (19,0° des deux côtés), levier **DSG** avec soufflet à coutures rouges, pédalier alu.
-- Sièges en tissu noir/gris foncé, ciel de toit noir.
+- **Sièges sport en Alcantara noir**, ciel de toit noir, lumière du toit panoramique.
 - Rôle dans l'histoire : « une petite citadine banale » aux yeux de l'adversaire.
 
 ## 3. L'adversaire — proposition
