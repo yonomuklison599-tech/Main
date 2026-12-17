@@ -305,3 +305,9 @@ Résultat v3 : retenue l'image en haut à droite (Polo correcte, jantes Brescia,
 
 Références (4) : 00_style_anime_voiture, 05_mehdi_visage, 08_polo_arriere_3-4_teinte, 06_mehdi_buste.
 Texte : identique à celui envoyé dans la conversation (style anime en tête, « NOT a Golf », gang + M3 en fond).
+
+## 9. Images retenues et prompt vidéo final (v2)
+
+- First frame : image Kling « Polo au feu rouge » (en haut à droite du 3e lot).
+- Last frame : `references/zz_last_frame_retenue.png` (station de lavage, 1 seule paire d'échappements à gauche).
+- Prompt C v2 et prompt D v2 : ceux envoyés dans la conversation (style anime imposé, « NOT a Golf », échappements uniquement à gauche).
