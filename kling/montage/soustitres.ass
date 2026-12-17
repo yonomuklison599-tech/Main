@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 736
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: JP,IPAGothic,37,&H0000E5FF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,2,0,1,3,1,2,40,40,63,1
+Style: FR,DejaVu Sans,27,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,2,1,2,40,40,27,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:10.30,0:00:13.30,JP,,0,0,0,,おいおい…ポロ？俺のM3の半分も馬力ねえだろ！
+Dialogue: 0,0:00:10.30,0:00:13.30,FR,,0,0,0,,Une Polo ? T'as même pas la moitié de mes chevaux !
+Dialogue: 0,0:00:13.30,0:00:15.10,JP,,0,0,0,,ママに借りたのかよ！
+Dialogue: 0,0:00:13.30,0:00:15.10,FR,,0,0,0,,Tu l'as empruntée à ta mère ?!
+Dialogue: 0,0:00:15.40,0:00:18.10,JP,,0,0,0,,いい車ですね。僕のは、ただのポロです。
+Dialogue: 0,0:00:15.40,0:00:18.10,FR,,0,0,0,,Belle voiture… La mienne, c'est juste une Polo.
+Dialogue: 0,0:00:18.10,0:00:20.80,JP,,0,0,0,,じゃあ…負けた方が、勝った方の車を洗うってのは？
+Dialogue: 0,0:00:18.10,0:00:20.80,FR,,0,0,0,,Alors… le perdant lave la voiture du gagnant ?
+Dialogue: 0,0:00:21.00,0:00:23.50,JP,,0,0,0,,いいぜ！ピカピカにしてもらうからな！
+Dialogue: 0,0:00:21.00,0:00:23.50,FR,,0,0,0,,Marché conclu ! Tu vas me la faire briller !
+Dialogue: 0,0:00:39.20,0:00:43.00,JP,,0,0,0,,510馬力が…ポロに負けた…
+Dialogue: 0,0:00:39.20,0:00:43.00,FR,,0,0,0,,510 chevaux… battus par une Polo…
+Dialogue: 0,0:00:43.50,0:00:45.00,JP,,0,0,0,,隅々まで、お願いしますね。
+Dialogue: 0,0:00:43.50,0:00:45.00,FR,,0,0,0,,Bien partout, s'il vous plaît.

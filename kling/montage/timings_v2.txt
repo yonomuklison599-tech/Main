@@ -1,0 +1,8 @@
+# debut|fin|japonais|français (essai 2, timings mesurés sur la piste audio)
+10.3|13.3|おいおい…ポロ？俺のM3の半分も馬力ねえだろ！|Une Polo ? T'as même pas la moitié de mes chevaux !
+13.3|15.1|ママに借りたのかよ！|Tu l'as empruntée à ta mère ?!
+15.4|18.1|いい車ですね。僕のは、ただのポロです。|Belle voiture… La mienne, c'est juste une Polo.
+18.1|20.8|じゃあ…負けた方が、勝った方の車を洗うってのは？|Alors… le perdant lave la voiture du gagnant ?
+21.0|23.5|いいぜ！ピカピカにしてもらうからな！|Marché conclu ! Tu vas me la faire briller !
+39.2|43.0|510馬力が…ポロに負けた…|510 chevaux… battus par une Polo…
+43.5|45.0|隅々まで、お願いしますね。|Bien partout, s'il vous plaît.
