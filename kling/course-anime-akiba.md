@@ -283,3 +283,10 @@ Low three-quarter front view of Mehdi's car, drawn as an anime car with clean li
 
 Behind the windshield, on the left-hand driver seat (right side of the image), Mehdi drawn as an anime character based on the face reference: slim 21-year-old young man, light skin, medium-length slightly wavy light brown hair swept back with loose strands on the forehead, thin mustache and short chin beard, calm bored half-closed eyes, black T-shirt with a small yellow chest print, thin silver chain. Ignore the yellow clock digits on the face photo. He is alone in the car.
 ```
+
+### Prompt A v3 — image de départ (style OK, corrige « Golf » → Polo + jantes)
+
+Références (4) : 00_style_anime_voiture, 05_mehdi_visage, 11_polo_3-4_avant, 03_jante_brescia.
+Constat v2 : style anime enfin bon, mais Kling dessine une Golf 7 GTI et des jantes à 10 rayons droits.
+
+(texte du prompt : voir conversation, identique à celui donné à Mehdi)
