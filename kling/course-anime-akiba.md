@@ -12,18 +12,30 @@ Histoire, persos et voitures : les nôtres. Voix en japonais (générées par Kl
 - T-shirt noir oversize avec un imprimé jaune-or sur la poitrine (texte stylisé, pas de marque réelle).
 - Fine chaîne argentée, grosse montre noire au poignet gauche.
 - Casque audio noir autour du cou (signature du perso — sert au retournement).
-- Pantalon noir, baskets blanches (vues seulement en sortant de la voiture).
+- Jean bleu clair avec des patchs blancs en forme de croix, baskets blanches (vus en entrant/sortant de la voiture).
 - Seul dans la voiture.
 
 ## 2. Ma voiture — fiche
 
-**Volkswagen Polo VI GTI (2020), noire métallisée** (à confirmer avec la recherche voiture)
-- Petite citadine 5 portes, carrosserie noire brillante avec reflets des enseignes.
-- Fin liseré rouge sur toute la calandre, d'un phare à l'autre, sigle GTI rouge.
-- Phares LED fumés, jantes 18" à doubles branches gris foncé diamantées, étriers rouges.
-- Becquet de toit noir, antenne requin, double sortie d'échappement chromée côté gauche.
-- Intérieur : sièges sport à motif écossais, volant à méplat, compteur numérique, [détails perso à ajouter : sent-bon, porte-clés, support téléphone…].
-- Pas de plaque d'immatriculation visible.
+**Volkswagen Polo VI GTI (AW, 2020), noire** — d'après les photos et vidéos de Mehdi (v2)
+
+Extérieur
+- Petite citadine 5 portes, noir profond très brillant (effet miroir : reflète les enseignes et le ciel).
+- Calandre noire fine avec **liseré rouge** qui la traverse d'un bout à l'autre et se prolonge dans les phares ; petit sigle **GTI** sur la calandre à gauche du logo VW chromé.
+- Phares LED étirés, intérieur noir ; bouclier avant noir avec grande grille **nid d'abeille**, antibrouillards ronds dans des inserts noirs, lame avant noire.
+- Rétroviseurs noirs, poignées couleur caisse, fine baguette de vitre ; **vitres arrière teintées** foncées.
+- Petit badge **GTI rouge** sur l'aile avant, derrière la roue avant.
+- Arrière : grand **becquet de toit noir brillant**, feux LED rouges en deux parties (carrosserie + hayon), badge **GTI rouge** sur le hayon, diffuseur noir, **double sortie d'échappement chromée côté gauche**.
+- Jantes 18" : **5 doubles branches en tourbillon** (effet turbine), face **argent diamantée** et creux **noir brillant**, cache-moyeu VW, **étriers rouges**, disques percés, pneus Hankook Ventus.
+- Aucune plaque d'immatriculation visible (plaques vides ou floues).
+
+Intérieur
+- Volant cuir noir à **coutures rouges**, branche basse chromée avec sigle **GTI**, logo VW, palettes.
+- Compteurs **à aiguilles rouges** (compte-tours + vitesse) avec petit écran au milieu.
+- Grand écran tactile central (carte GPS type CarPlay + musique en cours).
+- **Diffuseur de parfum Rituals** clipsé sur l'aération centrale (détail perso).
+- Clim digitale (19,0° des deux côtés), levier **DSG** avec soufflet à coutures rouges, pédalier alu.
+- Sièges en tissu noir/gris foncé, ciel de toit noir.
 - Rôle dans l'histoire : « une petite citadine banale » aux yeux de l'adversaire.
 
 ## 3. L'adversaire — proposition
