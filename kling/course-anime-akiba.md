@@ -22,7 +22,7 @@ Options : toit ouvrant panoramique en verre, jantes 18" Brescia, sellerie microf
 
 Extérieur
 - Petite citadine 5 portes, noir profond très brillant (effet miroir : reflète les enseignes et le ciel).
-- Calandre noire fine avec **liseré rouge** qui la traverse d'un bout à l'autre et se prolonge dans les phares ; petit sigle **GTI** chromé et rouge sur la calandre, à gauche du logo VW chromé vu de face.
+- Calandre noire fine avec **liseré rouge GTI** (simple filet rouge, pas une lumière) qui la traverse d'un bout à l'autre et se prolonge dans les phares ; petit sigle **GTI** chromé et rouge sur la calandre, à gauche du logo VW chromé vu de face.
 - Phares LED étirés, intérieur noir ; bouclier avant noir avec grande grille **nid d'abeille**, dans les coins du bouclier la **signature lumineuse LED spécifique GTI** (pas d'antibrouillards sur la GTI 2020), lame avant noire.
 - Rétroviseurs noirs, poignées couleur caisse, fine baguette de vitre ; **vitres arrière latérales et lunette arrière teintées noir 95 %** (totalement opaques, noir miroir, on ne voit pas l'intérieur) ; pare-brise et vitres avant claires (on voit Mehdi).
 - Petit badge **GTI rouge** sur l'aile avant, derrière la roue avant.
@@ -80,7 +80,7 @@ Voix : en japonais, générées par Kling. Sous-titres JP (jaune) + FR (blanc) a
 ### ACTE 1 — Le feu rouge (0 – 8 s)
 
 **P1 · 0,0–2,0 s · Plan 3/4 avant, caméra légèrement en hauteur** (= image de départ dans Kling)
-La **Polo GTI noire** arrêtée pile à la ligne blanche du feu rouge, mur d'enseignes derrière, Mehdi visible à travers le pare-brise. Le toit panoramique reflète le ciel et les enseignes. Le liseré rouge de la calandre luit doucement.
+La **Polo GTI noire** arrêtée pile à la ligne blanche du feu rouge, mur d'enseignes derrière, Mehdi visible à travers le pare-brise. Le toit panoramique reflète le ciel et les enseignes. Le soleil fait briller le liseré rouge de la calandre.
 Son : ville, cigales, bip du passage piéton.
 
 **P2 · 2,0–4,0 s · Intérieur, vue depuis le siège passager**
@@ -136,7 +136,7 @@ Une ombre tombe sur le haut du visage de Mehdi. Ses yeux deviennent froids, pupi
 Sa main tire le levier DSG à soufflet cuir noir en position **S** (« clac »), son pied gauche sur le frein, le droit sur l'accélérateur : l'**aiguille rouge du compte-tours** bondit, le moteur rugit.
 
 **P14 · 26,5–28,0 s · Gros plan, face avant de la Polo**
-Le **liseré rouge** de la calandre et des phares s'illumine d'un coup, comme des yeux qui s'ouvrent (effet anime : sur la vraie voiture il ne s'allume pas). La signature lumineuse LED GTI du bouclier s'allume. Un grondement grave monte.
+Les **phares LED** s'allument d'un coup, comme des yeux qui s'ouvrent, et un reflet de soleil glisse le long du **liseré rouge GTI** (qui reste un simple filet rouge, il ne s'éclaire pas). Un grondement grave monte.
 
 ### ACTE 4 — La course (28 – 36 s)
 
@@ -206,7 +206,7 @@ High-end Japanese TV anime keyframe, 2D cel shading, painted background, 16:9. S
 
 Three-quarter front view, camera slightly above, of a black 2020 Volkswagen Polo GTI 5-door hatchback stopped exactly on the white stop line at a red light, at a big crossroad of a Tokyo electronics district. Walls of vertical shop signs in fuchsia pink, lemon yellow, cyan, red and green with invented Japanese lettering, giant video screens, hanging traffic lights, wide zebra crossing, overhead electric wires, drink vending machines.
 
-The car must match the reference photos exactly: deep glossy black paint reflecting the colorful signs like a mirror; thin black grille crossed by a thin red stripe that continues into the slim LED headlights; small chrome and red "GTI" badge on the grille; chrome VW logo; black front bumper with a large honeycomb grille and the GTI LED light signature in the lower corners (no fog lights); black front lip; black mirror caps; small red GTI badge on the front fender; 18-inch Brescia wheels with five twisted double spokes in a turbine swirl, diamond-cut silver faces and gloss black pockets, red brake calipers, drilled discs; panoramic glass sunroof; clear windshield; French license plate, white with blue EU band, "HF-554-ZN".
+The car must match the reference photos exactly: deep glossy black paint reflecting the colorful signs like a mirror; thin black grille crossed by a thin red painted GTI trim line (not a light, never glowing) that continues into the slim LED headlights; small chrome and red "GTI" badge on the grille; chrome VW logo; black front bumper with a large honeycomb grille and the GTI LED light signature in the lower corners (no fog lights); black front lip; black mirror caps; small red GTI badge on the front fender; 18-inch Brescia wheels with five twisted double spokes in a turbine swirl, diamond-cut silver faces and gloss black pockets, red brake calipers, drilled discs; panoramic glass sunroof; clear windshield; French license plate, white with blue EU band, "HF-554-ZN".
 
 Through the windshield: the driver, a slim 21-year-old young man with light skin, medium-length slightly wavy light brown hair swept back with a few loose strands on the forehead, thin mustache and short sparse chin beard, calm half-closed bored eyes, black oversized T-shirt with a small yellow-gold chest print, thin silver chain, big black watch on his left wrist, hands on the steering wheel. Ignore the yellow clock digits in the person reference photo. He is alone in the car.
 ```
@@ -230,7 +230,7 @@ High-end Japanese TV anime, 2D cel shading, richly painted backgrounds, very sat
 
 CHARACTERS AND CARS
 - MEHDI (hero, alone in his car): slim 21-year-old young man, light skin, medium-length slightly wavy light brown hair swept back, thin mustache, short sparse chin beard, calm bored half-closed eyes; black oversized T-shirt with a small yellow-gold chest print, thin silver chain, big black watch on the left wrist. No headphones. Calm, polite voice.
-- MEHDI'S CAR: black 2020 Volkswagen Polo GTI hatchback exactly as in the first frame: glossy black paint, thin red stripe across the grille into the headlights, GTI badges, honeycomb bumper, 18-inch Brescia turbine-swirl wheels with red calipers, panoramic glass roof, rear windows and rear window tinted fully black, big gloss black roof spoiler, two round stainless 90 mm exhaust tips on the left, French plate "HF-554-ZN". Interior: black leather GTI steering wheel with red stitching and chrome lower spoke with GTI logo, analog gauges with red needles, central touchscreen with a GPS map and music playing, black microfleece suede-look sport seats, DSG gear lever with black leather boot, a small car perfume clip on the central air vent, a plain yellow soda can in the cup holder.
+- MEHDI'S CAR: black 2020 Volkswagen Polo GTI hatchback exactly as in the first frame: glossy black paint, thin red painted GTI trim line across the grille into the headlights (not a light, it never glows), GTI badges, honeycomb bumper, 18-inch Brescia turbine-swirl wheels with red calipers, panoramic glass roof, rear windows and rear window tinted fully black, big gloss black roof spoiler, two round stainless 90 mm exhaust tips on the left, French plate "HF-554-ZN". Interior: black leather GTI steering wheel with red stitching and chrome lower spoke with GTI logo, analog gauges with red needles, central touchscreen with a GPS map and music playing, black microfleece suede-look sport seats, DSG gear lever with black leather boot, a small car perfume clip on the central air vent, a plain yellow soda can in the cup holder.
 - RIVAL CAR: Brooklyn Grey metallic BMW M3 Competition G80 sedan, left-hand drive: huge vertical double kidney grille with carbon surround, carbon front lip, carbon roof, M side gills, carbon mirror caps, gloss black forged wheels (19 front, 20 rear) with gold carbon-ceramic brake calipers, big carbon swan-neck wing, carbon diffuser, four round blued titanium exhaust tips that pop and spit small flames. Interior: carbon M bucket seats with illuminated "M3" logos, M-colored seat belts, M steering wheel with red M1 and M2 buttons, curved display, blue ambient light.
 - DAIKI (rival leader, front passenger, arrogant loud voice): 28, slicked-back black undercut, thin mustache, sunglasses pushed up on his forehead, white designer tracksuit with black stripes, black leather crossbody bag, thick gold chain, wireless earbuds, spins a BMW key around his finger.
 - TAKU (rival driver): shaved sides, sharply trimmed beard, perforated driving gloves, black tracksuit, gold watch, keeps revving the engine.
@@ -252,7 +252,7 @@ SHOTS
 22-23.5s: extreme close-up on the GTI steering wheel: Mehdi's thumb rolls the volume wheel down to zero, the music cuts, total silence; his hands grip the red-stitched leather, the leather creaks.
 23.5-25s: extreme close-up on Mehdi's eyes: a shadow falls over his face, his eyes turn cold with thin pupils and a red glint, tiny smirk.
 25-26.5s: close-up on the DSG gear lever: his hand pulls it into S with a sharp click; the red tachometer needle jumps and the engine roars.
-26.5-28s: close-up of the Polo's front: the red stripe across the grille and headlights lights up like eyes opening, the GTI LED signature in the bumper glows, deep growl rising.
+26.5-28s: close-up of the Polo's front: the LED headlights switch on at once like eyes opening, a glint of sunlight slides along the red painted GTI trim line on the grille (the red line itself does not glow), deep growl rising.
 28-29s: the traffic light turns green, beep.
 29-31s: low rear shot: big black roof spoiler, black tinted rear window, red GTI badge; the two stainless exhaust tips spit an orange flame, white tire smoke, and the Polo vanishes in a split second leaving a red light trail.
 31-33s: inside the M3: Taku floors it but the M3 spins its rear wheels on the spot in a cloud of white smoke, the traction control light blinking; Daiki is pressed into his bucket seat, sunglasses crooked, the BMW key flying away; Ken drops his phone, Sho gets the chips in his face.
@@ -266,5 +266,5 @@ SHOTS
 ### Prompt D — prompt négatif (si le champ existe)
 
 ```
-realistic, live action, 3D render, photo, blurry, low detail, deformed hands, extra fingers, deformed car, wrong car model, wrong wheels, extra exhaust tips, missing red grille stripe, headphones, inconsistent faces, inconsistent car design, watermark, random text, subtitles
+realistic, live action, 3D render, photo, blurry, low detail, deformed hands, extra fingers, deformed car, wrong car model, wrong wheels, extra exhaust tips, missing red grille trim line, glowing red grille line, headphones, inconsistent faces, inconsistent car design, watermark, random text, subtitles
 ```
