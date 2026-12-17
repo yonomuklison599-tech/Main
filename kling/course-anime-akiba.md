@@ -289,4 +289,12 @@ Behind the windshield, on the left-hand driver seat (right side of the image), M
 Références (4) : 00_style_anime_voiture, 05_mehdi_visage, 11_polo_3-4_avant, 03_jante_brescia.
 Constat v2 : style anime enfin bon, mais Kling dessine une Golf 7 GTI et des jantes à 10 rayons droits.
 
-(texte du prompt : voir conversation, identique à celui donné à Mehdi)
+```
+2D Japanese TV anime screenshot, exactly the same art style as the first reference image: hand-drawn cel animation, clean thin dark outlines, flat colors with one or two hard-edged shadow tones, simple crisp highlights, painted anime background, bright summer light. NOT photorealistic, NOT 3D, NOT a render. Use the first image ONLY for the drawing style, never copy its car.
+
+16:9 frame. Big crossroad in a Tokyo electronics district on a sunny summer afternoon: deep blue sky with big white cumulus clouds, walls of vertical shop signs in pink, yellow, cyan and red with invented Japanese lettering, giant screens, hanging red traffic lights, overhead wires, vending machines, wide zebra crossing.
+
+Low three-quarter front view of the car from the third reference image, redrawn in anime style: a small black Volkswagen Polo GTI, 6th generation (2020), a compact supermini, shorter and more compact than a Golf. It is a POLO, NOT a Golf: short hood, short wheelbase, five doors, tall rear side window ending in a sharp upward kink, small red GTI badge on the front fender just behind the front wheel. Stopped just before the zebra crossing at the red light. Glossy black paint with flat anime reflections of the colorful signs. Thin black grille with a thin red painted GTI line (not a light) running into the slim headlights, small GTI badge and VW logo on the grille, thin white LED daytime line under each headlight, black honeycomb lower grille, small round lamps in the lower bumper corners (unlit), black front lip. Wheels exactly like the fourth reference image: 18-inch Brescia wheels with five twisted double spokes in a turbine swirl, diamond-cut silver faces and gloss black pockets, red brake calipers. French plate "HF-554-ZN". Ignore the grey car in the corner of the third reference image.
+
+Behind the windshield, on the left-hand driver seat (right side of the image), Mehdi drawn as an anime character based on the face in the second reference image: slim 21-year-old young man, light skin, medium-length slightly wavy light brown hair swept back with loose strands on the forehead, thin mustache and short chin beard, calm bored half-closed eyes, black T-shirt with a small yellow chest print, thin silver chain. Ignore the yellow clock digits on the face photo. He is alone in the car.
+```
