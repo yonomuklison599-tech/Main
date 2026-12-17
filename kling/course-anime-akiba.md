@@ -1,4 +1,4 @@
-# Course anime : la Polo — scénario v2
+# Course anime : la Polo — scénario v4 (vérifié)
 
 Inspiration : reel @by.shlabu (feu rouge, décor très coloré, l'adversaire se moque, retournement, chute).
 Histoire, persos et voitures : les nôtres. Voix en japonais (générées par Kling), sous-titres JP + FR au montage.
@@ -6,7 +6,7 @@ Histoire, persos et voitures : les nôtres. Voix en japonais (générées par Kl
 ## 1. Mon perso — fiche
 
 **MEHDI** (à valider / corriger)
-- Jeune homme, 22-25 ans, mince, peau claire.
+- Jeune homme, [âge à confirmer] ans, mince, peau claire.
 - Cheveux châtain moyen, mi-longs sur le dessus, coiffés en arrière/sur le côté, un peu décoiffés.
 - Fine moustache + petit bouc clairsemé, sourcils marqués, regard calme, mi-clos, un peu blasé.
 - T-shirt noir oversize avec un imprimé jaune-or sur la poitrine (texte stylisé, pas de marque réelle).
@@ -18,40 +18,41 @@ Histoire, persos et voitures : les nôtres. Voix en japonais (générées par Kl
 ## 2. Ma voiture — fiche
 
 **Volkswagen Polo VI GTI (AW, 2020), 2.0 TSI 200 ch, boîte DSG6, noire** — d'après les photos, vidéos et infos de Mehdi (v3)
-Options : toit ouvrant panoramique en verre, jantes 18" Brescia, sièges Alcantara, 2 sorties d'échappement inox Ø 90 mm.
+Options : toit ouvrant panoramique en verre, jantes 18" Brescia, sellerie microfleece « ArtVelours » (aspect suédine, type Alcantara — option VW à 1 065 €, à confirmer), 2 sorties d'échappement inox Ø 90 mm.
 
 Extérieur
 - Petite citadine 5 portes, noir profond très brillant (effet miroir : reflète les enseignes et le ciel).
-- Calandre noire fine avec **liseré rouge** qui la traverse d'un bout à l'autre et se prolonge dans les phares ; petit sigle **GTI** sur la calandre à gauche du logo VW chromé.
-- Phares LED étirés, intérieur noir ; bouclier avant noir avec grande grille **nid d'abeille**, antibrouillards ronds dans des inserts noirs, lame avant noire.
+- Calandre noire fine avec **liseré rouge** qui la traverse d'un bout à l'autre et se prolonge dans les phares ; petit sigle **GTI** chromé et rouge sur la calandre, à gauche du logo VW chromé vu de face.
+- Phares LED étirés, intérieur noir ; bouclier avant noir avec grande grille **nid d'abeille**, dans les coins du bouclier la **signature lumineuse LED spécifique GTI** (pas d'antibrouillards sur la GTI 2020), lame avant noire.
 - Rétroviseurs noirs, poignées couleur caisse, fine baguette de vitre ; **vitres arrière latérales et lunette arrière teintées noir 95 %** (totalement opaques, noir miroir, on ne voit pas l'intérieur) ; pare-brise et vitres avant claires (on voit Mehdi).
 - Petit badge **GTI rouge** sur l'aile avant, derrière la roue avant.
 - **Toit ouvrant panoramique en verre** teinté noir (reflète le ciel et les enseignes ; vu de l'intérieur : vue sur le ciel et les buildings).
-- Arrière : grand **becquet de toit noir brillant** avec antenne fine, 3e feu stop sous le becquet, essuie-glace arrière, feux LED rouges en deux parties (carrosserie + hayon) avec clignotant orange, logo VW chromé au centre du hayon, badge **GTI rouge à liseré chromé** en bas à gauche du hayon, bouclier noir brillant, diffuseur noir nid d'abeille, **deux grosses sorties d'échappement rondes en inox poli Ø 90 mm, côte à côte, côté gauche**.
+- Arrière : grand **becquet de toit noir brillant**, petite antenne tige sur le toit juste devant, 3e feu stop sous le becquet, essuie-glace arrière, feux LED rouges en deux parties (carrosserie + hayon) avec clignotant orange, logo VW chromé au centre du hayon, badge **GTI rouge à liseré chromé** en bas à gauche du hayon, bouclier noir brillant, diffuseur noir nid d'abeille, **deux grosses sorties d'échappement rondes en inox poli Ø 90 mm, côte à côte, côté gauche**.
 - Jantes 18" **Brescia** : **5 doubles branches en tourbillon** (effet turbine), face **argent diamantée** et creux **noir brillant**, cache-moyeu VW, **étriers rouges**, disques percés, pneus Hankook Ventus.
 - Aucune plaque d'immatriculation visible (plaques vides ou floues).
 
 Intérieur
-- Volant cuir noir à **coutures rouges**, branche basse chromée avec sigle **GTI**, logo VW, palettes.
+- Volant cuir noir à **coutures rouges**, branche basse chromée avec sigle **GTI**, logo VW, palettes au volant (boîte DSG).
 - Compteurs **à aiguilles rouges** (compte-tours + vitesse) avec petit écran au milieu.
 - Grand écran tactile central (carte GPS type CarPlay + musique en cours).
 - **Diffuseur de parfum Rituals** clipsé sur l'aération centrale (détail perso).
-- Clim digitale (19,0° des deux côtés), levier **DSG** avec soufflet à coutures rouges, pédalier alu.
-- **Sièges sport en Alcantara noir**, ciel de toit noir, lumière du toit panoramique.
+- Clim digitale (19,0° des deux côtés), levier **DSG** à soufflet cuir noir (coutures rouges : à confirmer), pédalier alu.
+- **Sièges sport avant en microfleece noir aspect suédine** (ArtVelours), ciel de toit noir, lumière du toit panoramique.
+- Un **porte-gobelet** sur la console centrale, avec la canette de Mehdi (soda citron, canette jaune sans marque).
 - Rôle dans l'histoire : « une petite citadine banale » aux yeux de l'adversaire.
 
 ## 3. L'adversaire — le gang de la M3 (choix B)
 
-### La voiture : BMW M3 Competition (G80), berline 4 portes
+### La voiture : BMW M3 Competition (G80, millésime 2023, 510 ch, propulsion), berline 4 portes, conduite à gauche
 - Berline sportive basse, large et musclée : à côté, la Polo paraît minuscule et sage.
-- Peinture **gris Brooklyn mat** (« Frozen »), aspect satiné qui absorbe la lumière ; reflets doux des enseignes.
+- Peinture **gris Brooklyn métallisé** (teinte officielle de la M3 G80), gris moyen légèrement bleuté, reflets nets des enseignes.
 - Face avant : la **grande calandre verticale en double haricot** (énorme, grillage noir brillant, contour carbone), logo BMW rond sur le capot, phares LED fins et agressifs, **lame avant en carbone**, larges prises d'air latérales.
 - Capot bombé avec deux nervures (« powerdomes ») ; **toit en carbone** brut (tissage visible).
 - Profil : ailes élargies, **ouïes latérales « M »** derrière les roues avant, **rétroviseurs en carbone**, bas de caisse carbone.
 - **Jantes forgées noir brillant** à doubles branches fines, 19" à l'avant / 20" à l'arrière, **étriers dorés** (freins carbone-céramique), disques énormes.
-- Arrière : **grand aileron carbone col de cygne**, feux LED fins en « L », **diffuseur carbone**, **4 sorties d'échappement rondes en titane noir bleui** (2 de chaque côté).
-- Intérieur : **sièges baquets carbone M**, logo « M3 » rétroéclairé dans les appuie-têtes, ceintures aux **couleurs M (bleu clair, bleu foncé, rouge)**, volant M en Alcantara avec **palettes rouges « M1 / M2 »**, écran incurvé, ambiance lumineuse bleue.
-- Son : au ralenti, **l'échappement pétarade** (« pop pop pop »), flammes courtes aux sorties : ça fait sursauter la canette de Mehdi et vibrer son rétro.
+- Arrière : **grand aileron carbone col de cygne** (pièce de tuning ajoutée), feux LED fins en « L », **diffuseur carbone**, **4 sorties d'échappement rondes en titane noir bleui** (2 de chaque côté).
+- Intérieur : **sièges baquets carbone M**, logo « M3 » rétroéclairé dans les appuie-têtes, ceintures aux **couleurs M (bleu clair, bleu foncé, rouge)**, volant M en Alcantara avec les **deux boutons rouges « M1 » et « M2 »** et des palettes de vitesses en carbone, grand écran incurvé (BMW Curved Display), ambiance lumineuse bleue.
+- Son : à chaque coup d'accélérateur de Taku au feu rouge, **l'échappement pétarade** (« pop pop pop »), flammes courtes aux sorties : ça fait sursauter la canette de Mehdi et vibrer son rétro.
 - Aucune plaque visible.
 - Point faible au départ : trop de puissance, **les roues arrière patinent sur place** dans un nuage de fumée blanche.
 
@@ -83,20 +84,20 @@ Le carrefour vu d'en haut, mur d'enseignes au premier plan. La **Polo GTI noire*
 Son : ville, cigales, bip du passage piéton.
 
 **P2 · 2,0–4,0 s · Intérieur, vue depuis le siège passager**
-Mehdi au volant cuir à coutures rouges, sigle GTI sur la branche basse. Sièges Alcantara noirs. Lumière du toit panoramique qui tombe sur lui. Il tapote le volant du bout des doigts en rythme, regard calme et blasé. Casque noir autour du cou, chaîne argentée, grosse montre noire. Sur l'écran central : carte GPS + musique en lecture. Diffuseur Rituals sur l'aération.
+Mehdi au volant cuir à coutures rouges, sigle GTI sur la branche basse. Sièges sport en microfleece noir aspect suédine. Lumière du toit panoramique qui tombe sur lui. Il tapote le volant du bout des doigts en rythme, regard calme et blasé. Casque noir autour du cou, chaîne argentée, grosse montre noire. Sur l'écran central : carte GPS + musique en lecture. Diffuseur Rituals sur l'aération. Canette jaune dans le porte-gobelet.
 Son : petite musique douce qui sort du casque.
 
-**P3 · 4,0–6,0 s · Gros plan, contre-plongée au ras du sol**
-La **jante forgée noire** de la M3 et son **étrier doré** entrent dans le champ et s'arrêtent à côté de la jante Brescia argentée de la Polo. Puis la caméra remonte vers l'arrière de la M3 : les **4 sorties titane** crachent de petites flammes.
-Son : « pop… pop pop pop », grondement du 6 cylindres.
+**P3 · 4,0–6,0 s · Intérieur Polo, gros plan rétroviseur**
+Dans le rétroviseur extérieur gauche (coque noire) de la Polo, la **M3 grise arrive par derrière** : calandre géante en double haricot, phares fins. Le rétro **vibre** à chaque pétarade. Sur la console, la canette de Mehdi tremble et avance de quelques millimètres. Mehdi lève à peine les yeux.
 
-**P4 · 6,0–8,0 s · Intérieur Polo, gros plan rétroviseur**
-Le rétroviseur extérieur noir de la Polo **vibre** à chaque pétarade ; dans le miroir, la calandre géante de la M3 grise mate remplit tout le cadre. Sur la console, la canette de Mehdi tremble et avance de quelques millimètres. Mehdi lève à peine les yeux.
+**P4 · 6,0–8,0 s · Gros plan, contre-plongée au ras du sol**
+La **jante forgée noire** de la M3 et son **étrier doré** entrent dans le champ et s'arrêtent à gauche de la Polo, à côté de la jante Brescia argentée de la Polo. Puis la caméra remonte vers l'arrière de la M3 : les **4 sorties titane** crachent de petites flammes.
+Son : « pop… pop pop pop », grondement du 6 cylindres.
 
 ### ACTE 2 — Les moqueries (8 – 22 s)
 
-**P5 · 8,0–10,0 s · Plan large latéral, depuis le trottoir**
-Les deux voitures côte à côte : la Polo, petite et noire, à côté de la **M3 Competition gris mat**, plus large, plus basse, aileron carbone, étriers dorés. La vitre passager de la M3 descend lentement : lumière bleue d'ambiance et logos M3 rétroéclairés des baquets.
+**P5 · 8,0–10,0 s · Plan large de face, depuis le passage piéton**
+Les deux voitures côte à côte face caméra : la Polo, petite et noire, et à sa gauche (à droite de l'image) la **M3 Competition gris Brooklyn**, plus large, plus basse, aileron carbone, étriers dorés. La vitre passager avant de la M3 (côté droit, face à la vitre conducteur de Mehdi) descend lentement : lumière bleue d'ambiance et logos M3 rétroéclairés des baquets.
 
 **P6 · 10,0–13,0 s · Plan rapproché, Daiki à la fenêtre**
 Daiki, bras accoudé, fait tourner la clé BMW autour de son doigt, abaisse ses lunettes du front sur son nez et regarde la Polo de haut en bas. Sourire narquois.
@@ -132,10 +133,10 @@ Mehdi prend son casque autour du cou et le pose lentement sur ses oreilles. La m
 Une ombre tombe sur le haut du visage de Mehdi. Ses yeux deviennent froids, pupilles fines, un **reflet rouge** les traverse. Petit sourire en coin, à peine visible.
 
 **P13 · 25,0–26,5 s · Gros plan, levier DSG**
-Sa main tire le levier DSG à soufflet cousu rouge en position **S** (« clac »). Sur le compteur, les **aiguilles rouges** sursautent, l'écran central passe en rouge.
+Sa main tire le levier DSG à soufflet cuir noir en position **S** (« clac »), son pied gauche sur le frein, le droit sur l'accélérateur : l'**aiguille rouge du compte-tours** bondit, le moteur rugit.
 
 **P14 · 26,5–28,0 s · Gros plan, face avant de la Polo**
-Le **liseré rouge** de la calandre et des phares s'illumine d'un coup, comme des yeux qui s'ouvrent. Les antibrouillards s'allument. Un grondement grave monte.
+Le **liseré rouge** de la calandre et des phares s'illumine d'un coup, comme des yeux qui s'ouvrent (effet anime : sur la vraie voiture il ne s'allume pas). La signature lumineuse LED GTI du bouclier s'allume. Un grondement grave monte.
 
 ### ACTE 4 — La course (28 – 36 s)
 
@@ -157,8 +158,8 @@ La Polo file au bout de l'avenue entre les enseignes, reflets colorés qui gliss
 La Polo garée, impeccable, sous la bâche bleue. Les 4 du gang, **en sueur, en larmes (larmes en cascade style anime)**, lavent la voiture à l'éponge : Taku (gants de conduite trempés) frotte les jantes Brescia, les deux de l'arrière font le toit panoramique, Daiki, survêtement blanc couvert de mousse, sacoche encore sur la poitrine, polit le badge GTI. La M3 grise est garée derrière, avec de la mousse sur l'aileron.
 
 **P20 · 39,0–41,0 s · Gros plan, Daiki en pleurs**
-- **Daiki** (en sanglots) : 「510馬力が…ポロに…」
-- *FR : « 510 chevaux… contre une Polo… »*
+- **Daiki** (en sanglots) : 「510馬力が…ポロに負けた…」
+- *FR : « 510 chevaux… battus par une Polo… »*
 
 **P21 · 41,0–43,5 s · Plan moyen, Mehdi**
 Mehdi appuyé sur la portière, casque autour du cou, boit tranquillement sa canette. Il désigne les sorties d'échappement du bout du doigt, sourire poli.
@@ -177,7 +178,7 @@ Le live tourne toujours : les commentaires défilent en masse, cœurs et rires. 
 
 ## Images sélectionnées pour Kling (à envoyer à la fin)
 
-- Polo 3/4 avant : vidéo du lac (IMG_9183) — avant les vitres teintées : à compléter par le prompt.
+- Polo de face : vidéo du lac (IMG_9183).
 - Polo 3/4 arrière avec vitres teintées : vidéo IMG_9185.
 - Jante Brescia + étrier : photo de la jante.
 - Intérieur, volant + compteurs + écran : photo IMG_1130.
