@@ -23,7 +23,7 @@ Options : toit ouvrant panoramique en verre, jantes 18" Brescia, sellerie microf
 Extérieur
 - Petite citadine 5 portes, noir profond très brillant (effet miroir : reflète les enseignes et le ciel).
 - Calandre noire fine avec **liseré rouge GTI** (simple filet rouge, pas une lumière) qui la traverse d'un bout à l'autre et se prolonge dans les phares ; petit sigle **GTI** chromé et rouge sur la calandre, à gauche du logo VW chromé vu de face.
-- Phares LED étirés, intérieur noir ; bouclier avant noir avec grande grille **nid d'abeille**, dans les coins du bouclier la **signature lumineuse LED spécifique GTI** (pas d'antibrouillards sur la GTI 2020), lame avant noire.
+- Phares LED étirés, intérieur noir, avec un **fin trait de feux de jour LED blanc** qui souligne chaque phare (seule lumière à l'avant, c'est la signature des phares) ; le liseré rouge GTI entre dans le phare. Bouclier avant noir avec grande grille **nid d'abeille**, petits blocs ronds dans les coins bas du bouclier (éteints, aucune lumière), lame avant noire. Aucune autre signature LED.
 - Rétroviseurs noirs, poignées couleur caisse, fine baguette de vitre ; **vitres arrière latérales et lunette arrière teintées noir 95 %** (totalement opaques, noir miroir, on ne voit pas l'intérieur) ; pare-brise et vitres avant claires (on voit Mehdi).
 - Petit badge **GTI rouge** sur l'aile avant, derrière la roue avant.
 - **Toit ouvrant panoramique en verre** teinté noir (reflète le ciel et les enseignes ; vu de l'intérieur : vue sur le ciel et les buildings).
@@ -136,7 +136,7 @@ Une ombre tombe sur le haut du visage de Mehdi. Ses yeux deviennent froids, pupi
 Sa main tire le levier DSG à soufflet cuir noir en position **S** (« clac »), son pied gauche sur le frein, le droit sur l'accélérateur : l'**aiguille rouge du compte-tours** bondit, le moteur rugit.
 
 **P14 · 26,5–28,0 s · Gros plan, face avant de la Polo**
-Les **phares LED** s'allument d'un coup, comme des yeux qui s'ouvrent, et un reflet de soleil glisse le long du **liseré rouge GTI** (qui reste un simple filet rouge, il ne s'éclaire pas). Un grondement grave monte.
+Les **feux de jour LED blancs des phares** s'allument d'un coup, comme des yeux qui s'ouvrent, et un reflet de soleil glisse le long du **liseré rouge GTI** (qui reste un simple filet rouge, il ne s'éclaire pas). Un grondement grave monte.
 
 ### ACTE 4 — La course (28 – 36 s)
 
@@ -174,6 +174,7 @@ Mehdi appuyé sur la portière, boit tranquillement sa canette. Il désigne les 
 | Fichier | Contenu | Sert pour |
 |---|---|---|
 | 01_polo_face.png | Polo de face (lac) | image de départ |
+| 10_polo_face_feux_de_jour.jpg | Polo de face, feux de jour LED allumés (photo de l'annonce) | image de départ + contrôle du plan P14 |
 | 03_jante_brescia.jpg | Jante Brescia + étrier rouge + disque | images de départ et de fin |
 | 04_interieur.jpg | Volant GTI, compteurs, écran, levier DSG | contrôle des plans intérieurs |
 | 05_mehdi_visage.png | Visage de Mehdi | images de départ et de fin |
@@ -185,7 +186,7 @@ Note : sur 05/06, l'heure jaune de l'écran de verrouillage passe derrière la t
 
 ## 7. Mode d'emploi dans Kling
 
-1. **Image de départ** — onglet *Image* de Kling : ajouter les références 01, 03, 08 et 05, format **16:9**, coller le **prompt A**. Générer 4 propositions, garder la plus fidèle (liseré rouge, jantes, visage).
+1. **Image de départ** — onglet *Image* de Kling : ajouter les références 01, 10, 03, 08 et 05, format **16:9**, coller le **prompt A**. Générer 4 propositions, garder la plus fidèle (liseré rouge, jantes, visage).
 2. **Image de fin** — même onglet : références 05, 06, 08 et 03, format **16:9**, coller le **prompt B**.
 3. **Vidéo** — onglet *Vidéo* → modèle **Kling 4.5 Preview** → mode **image vers vidéo** :
    - *First frame* (image de départ) = l'image A retenue ;
@@ -206,7 +207,7 @@ High-end Japanese TV anime keyframe, 2D cel shading, painted background, 16:9. S
 
 Three-quarter front view, camera slightly above, of a black 2020 Volkswagen Polo GTI 5-door hatchback stopped exactly on the white stop line at a red light, at a big crossroad of a Tokyo electronics district. Walls of vertical shop signs in fuchsia pink, lemon yellow, cyan, red and green with invented Japanese lettering, giant video screens, hanging traffic lights, wide zebra crossing, overhead electric wires, drink vending machines.
 
-The car must match the reference photos exactly: deep glossy black paint reflecting the colorful signs like a mirror; thin black grille crossed by a thin red painted GTI trim line (not a light, never glowing) that continues into the slim LED headlights; small chrome and red "GTI" badge on the grille; chrome VW logo; black front bumper with a large honeycomb grille and the GTI LED light signature in the lower corners (no fog lights); black front lip; black mirror caps; small red GTI badge on the front fender; 18-inch Brescia wheels with five twisted double spokes in a turbine swirl, diamond-cut silver faces and gloss black pockets, red brake calipers, drilled discs; panoramic glass sunroof; clear windshield; French license plate, white with blue EU band, "HF-554-ZN".
+The car must match the reference photos exactly: deep glossy black paint reflecting the colorful signs like a mirror; thin black grille crossed by a thin red painted GTI trim line (not a light, never glowing) that continues into the slim LED headlights; small chrome and red "GTI" badge on the grille; chrome VW logo; slim LED headlights each underlined by a thin white LED daytime-running-light line (the only lights at the front); black front bumper with a large honeycomb grille and small round units in the lower corners that stay unlit (no extra LED signature, no fog lights on); black front lip; black mirror caps; small red GTI badge on the front fender; 18-inch Brescia wheels with five twisted double spokes in a turbine swirl, diamond-cut silver faces and gloss black pockets, red brake calipers, drilled discs; panoramic glass sunroof; clear windshield; French license plate, white with blue EU band, "HF-554-ZN".
 
 Through the windshield: the driver, a slim 21-year-old young man with light skin, medium-length slightly wavy light brown hair swept back with a few loose strands on the forehead, thin mustache and short sparse chin beard, calm half-closed bored eyes, black oversized T-shirt with a small yellow-gold chest print, thin silver chain, big black watch on his left wrist, hands on the steering wheel. Ignore the yellow clock digits in the person reference photo. He is alone in the car.
 ```
@@ -252,7 +253,7 @@ SHOTS
 22-23.5s: extreme close-up on the GTI steering wheel: Mehdi's thumb rolls the volume wheel down to zero, the music cuts, total silence; his hands grip the red-stitched leather, the leather creaks.
 23.5-25s: extreme close-up on Mehdi's eyes: a shadow falls over his face, his eyes turn cold with thin pupils and a red glint, tiny smirk.
 25-26.5s: close-up on the DSG gear lever: his hand pulls it into S with a sharp click; the red tachometer needle jumps and the engine roars.
-26.5-28s: close-up of the Polo's front: the LED headlights switch on at once like eyes opening, a glint of sunlight slides along the red painted GTI trim line on the grille (the red line itself does not glow), deep growl rising.
+26.5-28s: close-up of the Polo's front: the thin white LED daytime-running-light lines of the headlights switch on at once like eyes opening, a glint of sunlight slides along the red painted GTI trim line on the grille (the red line itself does not glow), deep growl rising.
 28-29s: the traffic light turns green, beep.
 29-31s: low rear shot: big black roof spoiler, black tinted rear window, red GTI badge; the two stainless exhaust tips spit an orange flame, white tire smoke, and the Polo vanishes in a split second leaving a red light trail.
 31-33s: inside the M3: Taku floors it but the M3 spins its rear wheels on the spot in a cloud of white smoke, the traction control light blinking; Daiki is pressed into his bucket seat, sunglasses crooked, the BMW key flying away; Ken drops his phone, Sho gets the chips in his face.
@@ -266,5 +267,5 @@ SHOTS
 ### Prompt D — prompt négatif (si le champ existe)
 
 ```
-realistic, live action, 3D render, photo, blurry, low detail, deformed hands, extra fingers, deformed car, wrong car model, wrong wheels, extra exhaust tips, missing red grille trim line, glowing red grille line, headphones, inconsistent faces, inconsistent car design, watermark, random text, subtitles
+realistic, live action, 3D render, photo, blurry, low detail, deformed hands, extra fingers, deformed car, wrong car model, wrong wheels, extra exhaust tips, missing red grille trim line, glowing red grille line, extra LED lights in the bumper, headphones, inconsistent faces, inconsistent car design, watermark, random text, subtitles
 ```
