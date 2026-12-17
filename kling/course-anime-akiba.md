@@ -1,57 +1,65 @@
-# Course anime à Akihabara — prompts Kling
+# Course anime : la Polo — premier jet (v1)
 
-Référence : reel @by.shlabu (40 s, 16:9, style anime, « One prompt, consecutive 45 second clip »).
-Même concept et même rythme, mais **personnages et design originaux** (on ne copie pas l'héroïne du reel).
+Inspiration : reel @by.shlabu (feu rouge, décor très coloré, l'adversaire se moque, retournement, chute).
+Histoire, persos et voitures : les nôtres. Voix en japonais (générées par Kling), sous-titres JP + FR au montage.
 
-## L'histoire (8 temps, ~40 s)
+## 1. Mon perso — fiche
 
-| # | Temps | Plan | Réplique (sous-titre FR) |
+**MEHDI** (à valider / corriger)
+- Jeune homme, 22-25 ans, mince, peau claire.
+- Cheveux châtain moyen, mi-longs sur le dessus, coiffés en arrière/sur le côté, un peu décoiffés.
+- Fine moustache + petit bouc clairsemé, sourcils marqués, regard calme, mi-clos, un peu blasé.
+- T-shirt noir oversize avec un imprimé jaune-or sur la poitrine (texte stylisé, pas de marque réelle).
+- Fine chaîne argentée, grosse montre noire au poignet gauche.
+- Casque audio noir autour du cou (signature du perso — sert au retournement).
+- Pantalon noir, baskets blanches (vues seulement en sortant de la voiture).
+- Seul dans la voiture.
+
+## 2. Ma voiture — fiche
+
+**Volkswagen Polo VI GTI (2020), noire métallisée** (à confirmer avec la recherche voiture)
+- Petite citadine 5 portes, carrosserie noire brillante avec reflets des enseignes.
+- Fin liseré rouge sur toute la calandre, d'un phare à l'autre, sigle GTI rouge.
+- Phares LED fumés, jantes 18" à doubles branches gris foncé diamantées, étriers rouges.
+- Becquet de toit noir, antenne requin, double sortie d'échappement chromée côté gauche.
+- Intérieur : sièges sport à motif écossais, volant à méplat, compteur numérique, [détails perso à ajouter : sent-bon, porte-clés, support téléphone…].
+- Pas de plaque d'immatriculation visible.
+- Rôle dans l'histoire : « une petite citadine banale » aux yeux de l'adversaire.
+
+## 3. L'adversaire — proposition
+
+**Le gang du gros SUV** (4 hommes, à affiner)
+- Voiture : énorme SUV de luxe blanc nacré, kit carrosserie élargi, jantes dorées 23", vitres teintées,
+  éclairage d'ambiance violet, enceintes qui font trembler les rétros. Pas de marque visible.
+- Le chef (passager avant) : blond décoloré, coupe mulet, petites lunettes de soleil blanches,
+  blouson cuir à col fourrure, bagues à tous les doigts, cure-dent dans la bouche.
+- Le conducteur : costaud, débardeur blanc, bras tatoués, chaîne en or épaisse, une main sur le volant.
+- À l'arrière : deux jumeaux en survêtement violet assorti, l'un filme avec son téléphone, l'autre mange des chips.
+
+## 4. Décor
+
+Feu rouge à un grand carrefour d'un quartier commerçant style Tokyo, plein jour, été, ciel bleu avec cumulus.
+Murs d'enseignes ultra colorées (rose, jaune, cyan, rouge), écrans géants, passage piéton, piétons,
+fils électriques, distributeurs de boissons. Même palette saturée que le reel.
+
+## 5. Scénario — ~45 s, 10 plans
+
+| # | Plan | Réplique JP (voix Kling) | Sous-titre FR |
 |---|---|---|---|
-| 1 | 0–4 s | Intérieur coupé orange : Hana, l'air innocent, boit une brique de jus au feu rouge | — |
-| 2 | 4–8 s | Une berline noire tunée s'arrête à côté, vitre baissée, 4 voyous hilares | « T'as trouvé cette épave où ? » / « Il te manque un phare ! » |
-| 3 | 8–14 s | Hana, timide, mains sur le volant rose | « Vous avez de la chance… J'aimerais trop avoir une voiture comme la vôtre… » |
-| 4 | 14–18 s | Gros plan, sourire doux | « Alors… on fait la course ? Le gagnant prend la voiture de l'autre. » |
-| 5 | 18–22 s | Le chef à lunettes noires ricane | « Tu vas rentrer à pied en pleurant ! » |
-| 6 | 22–27 s | Très gros plan : son regard devient diabolique. Son doigt appuie sur un bouton rouge caché | — |
-| 7 | 27–33 s | Feu vert. Le coupé orange fait un burn, fumée, et disparaît. La berline cale dans un nuage de fumée | — |
-| 8 | 33–40 s | Les 4 voyous sur le trottoir, en larmes. Hana repart dans **leur** berline noire, leur fait coucou | « Rentrez bien ! » |
+| 1 | Intérieur Polo au feu rouge. Mehdi, calme, tapote le volant au rythme d'une musique, casque autour du cou | — | — |
+| 2 | Contre-plongée : le SUV blanc s'arrête à sa gauche, basses qui font vibrer les vitres | — | — |
+| 3 | Vitre qui descend, le chef baisse ses lunettes | なにそのちっちゃい車？おもちゃか？ | C'est quoi ce jouet ? |
+| 4 | Le gang éclate de rire, le jumeau filme | ママに借りたのかよ！ | Tu l'as empruntée à ta mère ? |
+| 5 | Mehdi, humble, petit sourire gêné | いい車ですね…僕のはただのポロです。 | Belle voiture… La mienne, c'est juste une Polo. |
+| 6 | Gros plan Mehdi, regard innocent | じゃあ…負けた方が、勝った方の車を洗うってのは？ | Alors… le perdant lave la voiture du gagnant ? |
+| 7 | Le chef, sourire arrogant, cure-dent | いいぜ！ピカピカにしてもらうからな！ | Marché conclu ! Tu vas la faire briller ! |
+| 8 | TRÈS gros plan : Mehdi met son casque sur les oreilles, ses yeux changent (regard froid, reflet rouge), sa main passe en mode S, le liseré rouge de la calandre s'illumine | — | — |
+| 9 | Feu vert. La Polo démarre en trombe, fumée, flammes à l'échappement, le SUV patine et reste dans la fumée | — | — |
+| 10 | Chute : station de lavage. Les 4 du gang, en sueur et en larmes, lavent la Polo à l'éponge. Mehdi, appuyé sur la portière, boit une canette | 隅々までお願いしますね。 | Bien partout, s'il vous plaît. |
 
-## Prompt principal (un seul prompt multi-plans, en anglais : Kling le suit mieux)
+## 6. Ce qu'il faudra faire dans Kling (après validation)
 
-```
-High-quality Japanese TV anime style, 2D cel shading, vibrant colors, cinematic 16:9, sunny day in a dense Tokyo electronics district street full of colorful signboards. One continuous story told in consecutive shots, consistent characters and cars across all shots.
-
-Characters:
-- HANA: petite young woman, pastel pink-to-lilac hair in two messy buns, big amber eyes, oversized mustard-yellow hoodie with a small cat patch, looks sweet and harmless.
-- THE GANG: four loud street racers in a matte black tuned sedan. Leader: grey slicked-back hair, aviator sunglasses, red bomber jacket, gold chain. Others: buzz-cut guy in red tracksuit smoking, bald guy in black beanie, long-haired guy in purple floral shirt.
-- HANA'S CAR: an old orange 1990s Japanese sports coupe with one missing headlight, fluffy pink steering wheel cover, pink seats, a small charm hanging from the mirror. No license plates.
-
-Shot 1: interior, Hana sips a juice box at a red light, calm and innocent.
-Shot 2: low angle, the matte black sedan rolls up next to her, window down, the gang laughs and points at her car, mocking.
-Shot 3: Hana looks up shyly, hands together, admiring their car, sparkles and soft pink bokeh.
-Shot 4: close-up on Hana, gentle smile, she suggests a race.
-Shot 5: the leader lowers his sunglasses and grins arrogantly.
-Shot 6: extreme close-up, Hana's eyes narrow, shadow over her face, evil smirk; then close-up of her finger pressing a hidden glowing red button under the dashboard.
-Shot 7: traffic light turns green, the orange coupe does a huge burnout with white tire smoke and launches away at insane speed, exhaust flames, the black sedan is left behind in the smoke.
-Shot 8: the four gang members stand on the sidewalk crying comically with streaming anime tears, while Hana drives away in THEIR black sedan, waving cheerfully out the window.
-
-Dynamic camera, smooth transitions between shots, expressive anime faces, comedic timing.
-```
-
-**Prompt négatif :** `realistic, 3D render, live action, blurry, deformed hands, extra fingers, text, watermark, license plate, logo, inconsistent character design`
-
-## Si Kling coupe ou mélange les plans (plan B)
-
-Générer en 3 clips enchaînés (image de fin du clip N = image de départ du clip N+1) :
-- **Clip A (plans 1–3)** : mêmes descriptions de personnages + plans 1, 2, 3.
-- **Clip B (plans 4–6)** : idem + plans 4, 5, 6.
-- **Clip C (plans 7–8)** : idem + plans 7, 8.
-
-Astuce cohérence : générer d'abord une image de Hana dans sa voiture (mode image) et l'utiliser comme image de départ / référence personnage dans les 3 clips.
-
-## Après Kling (fait ici)
-
-- Sous-titres FR incrustés (style du reel : jaune, contour noir, en bas — remonté de 300 px en 9:16).
-- Voix ElevenLabs (Hana douce → diabolique, chef moqueur) si Kling ne génère pas de dialogues.
-- Bruitages : moteur qui rugit, burn, crissement, pleurs comiques. Pas de musique protégée.
-- Version 9:16 pour TikTok/Reels (recadrage ou bandes floutées).
+1. Créer les images de référence : Mehdi (à partir de ta photo, en style anime), la Polo (à partir de tes photos), le chef du gang, le SUV.
+2. Les ajouter comme éléments / références dans Kling 4.5.
+3. Coller le prompt final (en anglais, avec les répliques JP entre guillemets).
+4. Générer d'abord en brouillon, corriger, puis en 1080p.
