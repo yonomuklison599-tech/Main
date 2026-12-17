@@ -298,3 +298,10 @@ Low three-quarter front view of the car from the third reference image, redrawn 
 
 Behind the windshield, on the left-hand driver seat (right side of the image), Mehdi drawn as an anime character based on the face in the second reference image: slim 21-year-old young man, light skin, medium-length slightly wavy light brown hair swept back with loose strands on the forehead, thin mustache and short chin beard, calm bored half-closed eyes, black T-shirt with a small yellow chest print, thin silver chain. Ignore the yellow clock digits on the face photo. He is alone in the car.
 ```
+
+Résultat v3 : retenue l'image en haut à droite (Polo correcte, jantes Brescia, conducteur côté gauche).
+
+### Prompt B v2 — image de fin (style anime)
+
+Références (4) : 00_style_anime_voiture, 05_mehdi_visage, 08_polo_arriere_3-4_teinte, 06_mehdi_buste.
+Texte : identique à celui envoyé dans la conversation (style anime en tête, « NOT a Golf », gang + M3 en fond).
