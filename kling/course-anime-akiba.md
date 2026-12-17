@@ -24,7 +24,7 @@ Extérieur
 - Petite citadine 5 portes, noir profond très brillant (effet miroir : reflète les enseignes et le ciel).
 - Calandre noire fine avec **liseré rouge** qui la traverse d'un bout à l'autre et se prolonge dans les phares ; petit sigle **GTI** sur la calandre à gauche du logo VW chromé.
 - Phares LED étirés, intérieur noir ; bouclier avant noir avec grande grille **nid d'abeille**, antibrouillards ronds dans des inserts noirs, lame avant noire.
-- Rétroviseurs noirs, poignées couleur caisse, fine baguette de vitre ; **vitres arrière teintées** foncées.
+- Rétroviseurs noirs, poignées couleur caisse, fine baguette de vitre ; **vitres arrière latérales et lunette arrière teintées noir 95 %** (totalement opaques, noir miroir, on ne voit pas l'intérieur) ; pare-brise et vitres avant claires (on voit Mehdi).
 - Petit badge **GTI rouge** sur l'aile avant, derrière la roue avant.
 - **Toit ouvrant panoramique en verre** teinté noir (reflète le ciel et les enseignes ; vu de l'intérieur : vue sur le ciel et les buildings).
 - Arrière : grand **becquet de toit noir brillant** avec antenne fine, 3e feu stop sous le becquet, essuie-glace arrière, feux LED rouges en deux parties (carrosserie + hayon) avec clignotant orange, logo VW chromé au centre du hayon, badge **GTI rouge à liseré chromé** en bas à gauche du hayon, bouclier noir brillant, diffuseur noir nid d'abeille, **deux grosses sorties d'échappement rondes en inox poli Ø 90 mm, côte à côte, côté gauche**.
