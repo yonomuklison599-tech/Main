@@ -40,28 +40,27 @@ Intérieur
 - **Sièges sport en Alcantara noir**, ciel de toit noir, lumière du toit panoramique.
 - Rôle dans l'histoire : « une petite citadine banale » aux yeux de l'adversaire.
 
-## 3. L'adversaire — le gang du « Shiro » (choix A, modifiable)
+## 3. L'adversaire — le gang de la M3 (choix B)
 
-### La voiture : le SUV blanc (« Shiro »)
-- Énorme SUV de luxe 4 portes, deux fois plus haut que la Polo : quand il s'arrête à côté, la vitre passager du SUV est au niveau du toit de la Polo.
-- Peinture **blanc nacré** avec reflets irisés rose/bleu au soleil, ultra propre, aucune poussière.
-- **Kit carrosserie élargi** : ailes rapportées vissées (vis apparentes chromées), bas de caisse épais, grosse lame avant.
-- Énorme **calandre verticale chromée** (lamelles épaisses), sans logo de marque réelle : à la place, un emblème inventé doré en forme de couronne.
-- Phares fins et agressifs, LED bleu glacier ; **barre LED sur le toit**.
-- **Jantes dorées 23"** à multiples rayons fins, pneus taille basse avec lettrage blanc.
-- **Vitres teintées** (sauf la vitre passager avant, baissée tout le film), **éclairage d'ambiance violet** à l'intérieur qui déborde par les vitres.
-- Intérieur : sièges en cuir blanc matelassé losanges, coutures dorées, volant blanc, écran géant, **désodorisant en forme de billet de 500** qui pend au rétro, enceintes subwoofer dans le coffre.
-- Son : basses tellement fortes que **les rétros de la Polo vibrent** et la canette de Mehdi tremble.
-- Arrière : 4 sorties d'échappement rectangulaires chromées, feux en bande rouge sur toute la largeur.
+### La voiture : BMW M3 Competition (G80), berline 4 portes
+- Berline sportive basse, large et musclée : à côté, la Polo paraît minuscule et sage.
+- Peinture **gris Brooklyn mat** (« Frozen »), aspect satiné qui absorbe la lumière ; reflets doux des enseignes.
+- Face avant : la **grande calandre verticale en double haricot** (énorme, grillage noir brillant, contour carbone), logo BMW rond sur le capot, phares LED fins et agressifs, **lame avant en carbone**, larges prises d'air latérales.
+- Capot bombé avec deux nervures (« powerdomes ») ; **toit en carbone** brut (tissage visible).
+- Profil : ailes élargies, **ouïes latérales « M »** derrière les roues avant, **rétroviseurs en carbone**, bas de caisse carbone.
+- **Jantes forgées noir brillant** à doubles branches fines, 19" à l'avant / 20" à l'arrière, **étriers dorés** (freins carbone-céramique), disques énormes.
+- Arrière : **grand aileron carbone col de cygne**, feux LED fins en « L », **diffuseur carbone**, **4 sorties d'échappement rondes en titane noir bleui** (2 de chaque côté).
+- Intérieur : **sièges baquets carbone M**, logo « M3 » rétroéclairé dans les appuie-têtes, ceintures aux **couleurs M (bleu clair, bleu foncé, rouge)**, volant M en Alcantara avec **palettes rouges « M1 / M2 »**, écran incurvé, ambiance lumineuse bleue.
+- Son : au ralenti, **l'échappement pétarade** (« pop pop pop »), flammes courtes aux sorties : ça fait sursauter la canette de Mehdi et vibrer son rétro.
 - Aucune plaque visible.
-- Point faible révélé au départ : énorme et lourd → patine, roule mollement, fumée blanche des pneus qui patinent sur place.
+- Point faible au départ : trop de puissance, **les roues arrière patinent sur place** dans un nuage de fumée blanche.
 
-### Les 4 hommes
-1. **RYUJI, le chef** (passager avant, c'est lui qui parle) — 30 ans, blond décoloré racines noires, **coupe mulet**, petites **lunettes de soleil blanches** ovales, blouson **cuir noir à col fourrure blanche** sur un t-shirt léopard, **bagues dorées à tous les doigts**, **cure-dent** au coin de la bouche, sourire avec une **dent en or**. Bras accoudé à la portière, montre dorée énorme.
-2. **GORO, le conducteur** — colosse chauve, barbe courte, **débardeur blanc**, bras couverts de tatouages (vagues et carpes), **grosse chaîne en or**, une seule main sur le volant blanc, rit très fort et tape le volant.
-3. **KEN et SHO, les jumeaux** (banquette arrière) — 20 ans, identiques, cheveux teints en violet, **survêtements violets assortis** à bandes blanches, casquettes à l'envers.
-   - Ken **filme en live** avec son téléphone en coque dorée (on voit l'écran du live : cœurs et commentaires qui défilent).
-   - Sho **mange des chips** au paprika (paquet rouge), rit la bouche pleine, des miettes volent.
+### Les 4 frimeurs
+1. **DAIKI, le chef** (passager avant, c'est lui qui parle) — 28 ans, **dégradé undercut noir plaqué en arrière**, fine moustache, **lunettes de soleil remontées sur le front**, **survêtement blanc de marque** à bandes noires, **sacoche bandoulière en cuir noir** sur la poitrine, grosse **chaîne en or**, **AirPods** dans les oreilles, une clé BMW qu'il fait tourner autour de son doigt.
+2. **TAKU, le conducteur** — côtés rasés, barbe taillée au millimètre, **gants de conduite perforés**, survêtement noir, montre dorée, une seule main sur le volant M, l'autre qui fait gronder le moteur en donnant des coups d'accélérateur.
+3. **KEN et SHO, la banquette arrière** — même âge, survêtements gris et bordeaux, sacoches assorties, casquettes.
+   - Ken **filme en live** avec son téléphone (on voit l'écran : cœurs et commentaires).
+   - Sho **mange des chips** au paprika (paquet rouge), rit la bouche pleine, des miettes volent sur les sièges carbone.
 
 ## 4. Décor
 
@@ -88,25 +87,25 @@ Mehdi au volant cuir à coutures rouges, sigle GTI sur la branche basse. Sièges
 Son : petite musique douce qui sort du casque.
 
 **P3 · 4,0–6,0 s · Gros plan, contre-plongée au ras du sol**
-Une **jante dorée 23"** entre dans le champ et s'arrête à côté de la jante Brescia argentée de la Polo : la roue du SUV est presque deux fois plus grande. Le sol vibre, une petite pierre saute.
-Son : basses énormes, « boum… boum… ».
+La **jante forgée noire** de la M3 et son **étrier doré** entrent dans le champ et s'arrêtent à côté de la jante Brescia argentée de la Polo. Puis la caméra remonte vers l'arrière de la M3 : les **4 sorties titane** crachent de petites flammes.
+Son : « pop… pop pop pop », grondement du 6 cylindres.
 
 **P4 · 6,0–8,0 s · Intérieur Polo, gros plan rétroviseur**
-Le rétroviseur extérieur noir de la Polo **vibre** au rythme des basses ; dans le miroir, le SUV blanc nacré est immense. Sur la console, la canette de Mehdi tremble et avance de quelques millimètres. Mehdi lève à peine les yeux.
+Le rétroviseur extérieur noir de la Polo **vibre** à chaque pétarade ; dans le miroir, la calandre géante de la M3 grise mate remplit tout le cadre. Sur la console, la canette de Mehdi tremble et avance de quelques millimètres. Mehdi lève à peine les yeux.
 
 ### ACTE 2 — Les moqueries (8 – 22 s)
 
 **P5 · 8,0–10,0 s · Plan large latéral, depuis le trottoir**
-Les deux voitures côte à côte : la Polo, petite et noire, écrasée par le **SUV blanc** à jantes dorées, éclairage violet qui déborde des vitres teintées. La vitre passager du SUV descend lentement. Fumée de clope et lumière violette en sortent.
+Les deux voitures côte à côte : la Polo, petite et noire, à côté de la **M3 Competition gris mat**, plus large, plus basse, aileron carbone, étriers dorés. La vitre passager de la M3 descend lentement : lumière bleue d'ambiance et logos M3 rétroéclairés des baquets.
 
-**P6 · 10,0–13,0 s · Plan rapproché, Ryuji à la fenêtre**
-Ryuji, bras accoudé, bagues dorées, baisse ses lunettes blanches du bout du doigt et regarde la Polo de haut en bas, le cure-dent qui bascule d'un coin de la bouche à l'autre. Sourire narquois, dent en or qui brille (petit éclat).
-- **Ryuji** : 「おいおい…なんだそのちっちゃい車？おもちゃか？」
-- *FR : « Eh ben… C'est quoi cette petite voiture ? Un jouet ? »*
+**P6 · 10,0–13,0 s · Plan rapproché, Daiki à la fenêtre**
+Daiki, bras accoudé, fait tourner la clé BMW autour de son doigt, abaisse ses lunettes du front sur son nez et regarde la Polo de haut en bas. Sourire narquois.
+- **Daiki** : 「おいおい…ポロ？俺のM3の半分も馬力ねえだろ！」
+- *FR : « Sérieux… une Polo ? T'as même pas la moitié de mes chevaux ! »*
 
-**P7 · 13,0–15,5 s · Plan sur l'intérieur du SUV (du point de vue de Mehdi, en contre-plongée)**
-Les 4 éclatent de rire. Goro tape le volant blanc. Ken tend son téléphone à coque dorée vers la Polo (cœurs qui défilent sur le live). Sho rit la bouche pleine, des miettes de chips volent.
-- **Goro** : 「ママに借りたのかよ！」
+**P7 · 13,0–15,5 s · Plan sur l'intérieur de la M3 (du point de vue de Mehdi)**
+Les 4 éclatent de rire. Taku tape le volant M et donne un coup d'accélérateur (« pop pop »). Ken tend son téléphone vers la Polo (cœurs qui défilent sur le live). Sho rit la bouche pleine, des miettes de chips volent sur les baquets carbone.
+- **Taku** : 「ママに借りたのかよ！」
 - *FR : « Tu l'as empruntée à ta mère ?! »*
 
 **P8 · 15,5–17,5 s · Gros plan, Mehdi**
@@ -119,9 +118,9 @@ Regard innocent, yeux brillants, presque timide.
 - **Mehdi** : 「じゃあ…負けた方が、勝った方の車を洗うってのは？」
 - *FR : « Alors… le perdant lave la voiture du gagnant ? »*
 
-**P10 · 20,0–22,0 s · Gros plan, Ryuji**
-Ryuji croque son cure-dent en deux, rire arrogant, les 3 autres hurlent derrière lui.
-- **Ryuji** : 「いいぜ！ピカピカにしてもらうからな！」
+**P10 · 20,0–22,0 s · Gros plan, Daiki**
+Daiki attrape sa clé au vol, rire arrogant, les 3 autres hurlent derrière lui.
+- **Daiki** : 「いいぜ！ピカピカにしてもらうからな！」
 - *FR : « Marché conclu ! Tu vas me la faire briller ! »*
 
 ### ACTE 3 — Le retournement (22 – 28 s)
@@ -146,20 +145,20 @@ Le feu passe au vert. « Bip ».
 **P16 · 29,0–31,0 s · Plan arrière, ras du sol**
 L'arrière de la Polo : grand becquet noir, lunette teintée noir miroir, badge GTI rouge, **les deux sorties inox Ø 90 mm crachent une flamme orange**. Les pneus fument blanc, la Polo **disparaît en une fraction de seconde**, il ne reste que la fumée et un trait de lumière rouge.
 
-**P17 · 31,0–33,0 s · Intérieur SUV**
-Goro écrase l'accélérateur : le SUV **patine sur place** dans un nuage de fumée blanche. Ryuji collé à son siège, lunettes de travers, cure-dent tombé. Ken a lâché le téléphone, Sho reçoit les chips en pleine figure.
+**P17 · 31,0–33,0 s · Intérieur M3**
+Taku écrase l'accélérateur : la M3 **patine sur place**, roues arrière dans un nuage de fumée blanche, voyant d'antipatinage qui clignote. Daiki plaqué dans son baquet, lunettes de travers, clé BMW qui s'envole. Ken a lâché le téléphone, Sho reçoit les chips en pleine figure.
 
 **P18 · 33,0–36,0 s · Plan large, avenue**
-La Polo file au bout de l'avenue entre les enseignes, reflets colorés qui glissent sur la carrosserie noire, jantes en tourbillon qui tournent, étriers rouges visibles. Le SUV est loin derrière, minuscule, dans la fumée. Les piétons se retournent, un touriste prend une photo.
+La Polo file au bout de l'avenue entre les enseignes, reflets colorés qui glissent sur la carrosserie noire, jantes en tourbillon qui tournent, étriers rouges visibles. La M3 est loin derrière, minuscule, dans la fumée. Les piétons se retournent, un touriste prend une photo.
 
 ### ACTE 5 — La chute (36 – 45 s)
 
 **P19 · 36,0–39,0 s · Station de lavage, plan large**
-La Polo garée, impeccable, sous la bâche bleue. Les 4 du gang, **en sueur, en larmes (larmes en cascade style anime)**, lavent la voiture à l'éponge : Goro frotte les jantes Brescia, les jumeaux font le toit panoramique, Ryuji, lunettes cassées, polit le badge GTI.
+La Polo garée, impeccable, sous la bâche bleue. Les 4 du gang, **en sueur, en larmes (larmes en cascade style anime)**, lavent la voiture à l'éponge : Taku (gants de conduite trempés) frotte les jantes Brescia, les deux de l'arrière font le toit panoramique, Daiki, survêtement blanc couvert de mousse, sacoche encore sur la poitrine, polit le badge GTI. La M3 grise est garée derrière, avec de la mousse sur l'aileron.
 
-**P20 · 39,0–41,0 s · Gros plan, Ryuji en pleurs**
-- **Ryuji** (en sanglots) : 「ポロって…なんなんだよ…」
-- *FR : « C'est quoi… une Polo… »*
+**P20 · 39,0–41,0 s · Gros plan, Daiki en pleurs**
+- **Daiki** (en sanglots) : 「510馬力が…ポロに…」
+- *FR : « 510 chevaux… contre une Polo… »*
 
 **P21 · 41,0–43,5 s · Plan moyen, Mehdi**
 Mehdi appuyé sur la portière, casque autour du cou, boit tranquillement sa canette. Il désigne les sorties d'échappement du bout du doigt, sourire poli.
@@ -171,7 +170,7 @@ Le live tourne toujours : les commentaires défilent en masse, cœurs et rires. 
 
 ## 6. Ce qu'il faudra faire dans Kling (après validation)
 
-1. Créer les images de référence : Mehdi (à partir de ta photo, en style anime), la Polo (à partir des images sélectionnées), Ryuji, le SUV.
+1. Créer les images de référence : Mehdi (à partir de ta photo, en style anime), la Polo (à partir des images sélectionnées), Daiki, la M3.
 2. Les ajouter comme références dans Kling 4.5.
 3. Coller le prompt final (en anglais, avec les répliques JP entre guillemets).
 4. Générer d'abord en brouillon, corriger, puis en 1080p.
